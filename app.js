@@ -1919,8 +1919,7 @@ async function boot() {
 
   // Home page -> Choose Test page (no sign-in required to start any test)
   const goToChooseTest = () => {
-    renderTestGrid("chooseTimedGrid", "deferred");
-    renderTestGrid("choosePracticeGrid", "immediate");
+    renderTestGrid("chooseTestGrid");
     show("view-choose-test");
   };
   document.getElementById("homeReadyBtn").addEventListener("click", goToChooseTest);
@@ -2158,7 +2157,7 @@ function getSections() {
 
 // Renders the 12 test-set buttons (shared by the no-login Choose Test page and the
 // signed-in Dashboard) into the given container element id.
-function renderTestGrid(containerId, feedbackMode) {
+function renderTestGrid(containerId) {
   const grid = document.getElementById(containerId);
   if (!grid) return;
   grid.innerHTML = "";
@@ -2174,18 +2173,42 @@ function renderTestGrid(containerId, feedbackMode) {
       btn.innerHTML = `<div class="test-tile-num">${testSetLabel(n)}</div><div class="test-tile-sub">Coming soon</div>`;
     } else {
       btn.innerHTML = `<div class="test-tile-num">${testSetLabel(n)}</div><div class="test-tile-sub">${count} questions</div>`;
-      btn.addEventListener("click", () => startTest("testset", n, feedbackMode));
+      btn.addEventListener("click", () => openModeModal(n));
     }
     grid.appendChild(btn);
   }
+}
+
+// Mode chooser pop-up: a test tile opens it; Practice Mode starts the test with the
+// answer after each question ("immediate"), Timed Mode with the timer and answers at
+// the end ("deferred"). Cancel, clicking outside, or Escape closes it.
+function openModeModal(n) {
+  const overlay = document.getElementById("modeModalOverlay");
+  document.getElementById("modeModalTest").textContent = testSetLabel(n);
+  overlay.classList.remove("hidden");
+  const choices = [...overlay.querySelectorAll(".mode-choice")];
+  const cleanup = () => {
+    overlay.classList.add("hidden");
+    choices.forEach((b) => (b.onclick = null));
+    overlay.onclick = null;
+    document.getElementById("modeModalCancelBtn").onclick = null;
+    document.removeEventListener("keydown", onKeydown);
+  };
+  const onKeydown = (e) => { if (e.key === "Escape") cleanup(); };
+  choices.forEach((b) => {
+    b.onclick = () => { cleanup(); startTest("testset", n, b.dataset.mode); };
+  });
+  overlay.onclick = (e) => { if (e.target === overlay) cleanup(); };
+  document.getElementById("modeModalCancelBtn").onclick = cleanup;
+  document.addEventListener("keydown", onKeydown);
+  choices[0].focus();
 }
 
 function renderDashboard() {
   const user = DB.getUser();
   document.getElementById("dashGreeting").textContent = `Welcome back, ${user.name}!`;
 
-  renderTestGrid("dashTimedGrid", "deferred");
-  renderTestGrid("dashPracticeGrid", "immediate");
+  renderTestGrid("dashTestGrid");
 
   // Section buttons — topic practice always uses immediate (practice-test) feedback
   const sections = getSections();

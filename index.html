@@ -232,12 +232,12 @@
               <figcaption>The full test-taking view: question sidebar, live progress, and an at-a-glance overview grid</figcaption>
             </figure>
             <figure class="screenshot-item">
-              <img src="images/wysiwyg-practice-tests.png" alt="Grid of 12 Practice Tests with 50 questions each" loading="lazy" />
-              <figcaption>12 full-length Practice Tests, 50 questions each, with an instant explanation after every question</figcaption>
+              <img src="images/test-list.png" alt="One list of 12 Practice Tests, 50 questions each" loading="lazy" />
+              <figcaption>12 full-length Practice Tests, 50 questions each, in one list</figcaption>
             </figure>
             <figure class="screenshot-item">
-              <img src="images/wysiwyg-timed-tests.png" alt="Grid of 12 Timed Tests simulating real exam conditions" loading="lazy" />
-              <figcaption>Or work through the same 12 sets in Timed mode, about 100 minutes each, just like the real exam</figcaption>
+              <img src="images/mode-popup.png" alt="Pop-up to choose Practice Mode or Timed Mode for a test" loading="lazy" />
+              <figcaption>Pick Practice mode for an instant explanation after each question, or Timed mode, about 100 minutes each, just like the real exam</figcaption>
             </figure>
             <figure class="screenshot-item">
               <img src="images/wysiwyg-answers.png" alt="Every answer option shown with its own explanation, correct and incorrect" loading="lazy" />
@@ -458,15 +458,9 @@
       </div>
 
       <div class="card tint-blue">
-        <h2>⏱️ Timed Tests</h2>
-        <p>Simulates real exam conditions: about 100 minutes per test, answers and explanations shown only after you submit.</p>
-        <div class="test-grid" id="chooseTimedGrid"></div>
-      </div>
-
-      <div class="card tint-gold">
-        <h2>📖 Practice Tests</h2>
-        <p>Same 12 tests, but see the correct answer and full explanation right after each question, at your own pace. If you truly know the concept, you don't need to manage time. You'll spot the answer and move on.</p>
-        <div class="test-grid" id="choosePracticeGrid"></div>
+        <h2>📝 Practice Tests</h2>
+        <p>Pick a test, then choose Practice Mode or Timed Mode.</p>
+        <div class="test-grid" id="chooseTestGrid"></div>
       </div>
 
       <div class="btn-row">
@@ -517,15 +511,9 @@
       </div>
 
       <div class="card tint-blue">
-        <h2>⏱️ Timed Tests</h2>
-        <p>50 questions, about 100 minutes per test, answers shown at the end.</p>
-        <div class="test-grid" id="dashTimedGrid"></div>
-      </div>
-
-      <div class="card tint-gold">
-        <h2>📖 Practice Tests</h2>
-        <p>Same 12 tests, instant answer and explanation after each question.</p>
-        <div class="test-grid" id="dashPracticeGrid"></div>
+        <h2>📝 Practice Tests</h2>
+        <p>Pick a test, then choose Practice Mode or Timed Mode.</p>
+        <div class="test-grid" id="dashTestGrid"></div>
       </div>
 
       <div class="card">
@@ -802,6 +790,27 @@
         <button id="reportModalSubmitBtn" class="btn">Submit Report</button>
       </div>
       <p class="report-status" id="reportStatus"></p>
+    </div>
+  </div>
+
+  <!-- Mode chooser: every test tile opens this, then the test starts in the chosen mode. -->
+  <div id="modeModalOverlay" class="modal-overlay hidden">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modeModalTitle">
+      <h3 id="modeModalTitle">Choose test mode to begin test</h3>
+      <p class="modal-message" id="modeModalTest"></p>
+      <div class="mode-choices">
+        <button type="button" class="mode-choice tint-gold" data-mode="immediate">
+          <span class="mode-choice-title">📖 Practice Mode</span>
+          <span class="mode-choice-text">Same 12 tests, but see the correct answer and full explanation right after each question, at your own pace. If you truly know the concept, you don't need to manage time. You'll spot the answer and move on.</span>
+        </button>
+        <button type="button" class="mode-choice tint-blue" data-mode="deferred">
+          <span class="mode-choice-title">⏱️ Timed Mode</span>
+          <span class="mode-choice-text">Simulates real exam conditions: about 100 minutes per test, answers and explanations shown only after you submit.</span>
+        </button>
+      </div>
+      <div class="btn-row modal-actions">
+        <button type="button" id="modeModalCancelBtn" class="btn secondary">Cancel</button>
+      </div>
     </div>
   </div>
 
