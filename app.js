@@ -117,7 +117,20 @@ let ALL_QUESTIONS = [];
 let session = null; // active test session
 
 // ---------- View switching ----------
-function show(viewId) {
+// The site is a single page and each "page" is a view shown or hidden here.
+// Every switch is also written to the browser history, so the browser's Back
+// and Forward buttons move between views instead of leaving the site.
+let historyStarted = false;
+let resultsReady = false; // the results view has a finished test in it
+let leavingTestByBack = false;
+
+function currentView() {
+  const v = document.querySelector(".view.active");
+  return v ? v.id : null;
+}
+
+function show(viewId, fromHistory) {
+  const leaving = currentView();
   document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
   document.getElementById(viewId).classList.add("active");
   document.querySelector(".container").classList.toggle("wide", viewId === "view-test");
@@ -126,7 +139,67 @@ function show(viewId) {
   // (e.g. the Choose Test grid) leaves the new view rendering mid-page instead
   // of at the top.
   window.scrollTo(0, 0);
+  if (fromHistory) return;
+  const entry = { view: viewId };
+  // A running test and the paused-test screen are replaced rather than kept
+  // in the history, so Back from the results (or after Pause) goes to the
+  // page before the test, never to a test that has already ended.
+  if (!historyStarted || leaving === viewId || leaving === "view-test" || leaving === "view-paused-test") {
+    window.history.replaceState(entry, "");
+  } else {
+    window.history.pushState(entry, "");
+  }
+  historyStarted = true;
 }
+
+function closeOpenPopups() {
+  if (!document.getElementById("modeModalOverlay").classList.contains("hidden")) {
+    document.getElementById("modeModalCancelBtn").click();
+  }
+  if (!document.getElementById("reportModalOverlay").classList.contains("hidden")) closeReportModal();
+  document.querySelectorAll(".img-zoom").forEach((o) => o.click());
+}
+
+// Shows a view the browser's Back/Forward landed on. Views that only make
+// sense right after doing something (a running test, results, the paused
+// screen, the dashboard when signed out) fall back to the normal start page.
+function showViewFromHistory(viewId) {
+  const user = DB.getUser();
+  let v = viewId && document.getElementById(viewId) ? viewId : null;
+  if (v === "view-test") v = null;
+  else if (v === "view-results" && !resultsReady) v = null;
+  else if (v === "view-paused-test" && !loadPausedSession()) v = null;
+  else if (v === "view-dashboard" && !user) v = null;
+  if (!v) v = user ? "view-dashboard" : "view-home";
+  if (v === "view-dashboard") renderDashboard();
+  if (v === "view-choose-test") renderTestGrid("chooseTestGrid");
+  if (v === "view-paused-test") {
+    const saved = loadPausedSession();
+    document.getElementById("pausedTestName").textContent = saved.testName || saved.mode;
+  }
+  show(v, true);
+  if (v !== viewId) window.history.replaceState({ view: v }, "");
+}
+
+window.addEventListener("popstate", async (e) => {
+  const target = e.state && e.state.view;
+  if (currentView() === "view-test" && !leavingTestByBack) {
+    // Back pressed during a test: keep the test on screen and ask first,
+    // the same question the header Home link asks.
+    window.history.pushState({ view: "view-test" }, "");
+    if (!document.getElementById("confirmModalOverlay").classList.contains("hidden")) return;
+    closeOpenPopups();
+    if (!(await showConfirm("Leave this test? Your progress on this attempt will be lost."))) return;
+    clearInterval(session && session.timerHandle);
+    clearPausedSession();
+    leavingTestByBack = true;
+    window.history.back();
+    return;
+  }
+  leavingTestByBack = false;
+  closeOpenPopups();
+  showViewFromHistory(target);
+});
 
 // In-app replacement for the native window.confirm() dialog, which renders
 // as an unstyled, browser-chrome popup that feels jarring and inconsistent
@@ -2835,6 +2908,7 @@ function finishTest() {
   } // else: guest session (started from the home page with no sign-in) — score still shows, just isn't saved
 
   renderResults(reviewItems, attempt);
+  resultsReady = true;
   show("view-results");
 }
 
