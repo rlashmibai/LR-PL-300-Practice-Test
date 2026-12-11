@@ -808,3 +808,53 @@ th { color: var(--text-muted); font-weight: 600; }
 .mode-choice-title { font-weight: 700; font-size: 1rem; color: var(--accent-dark, var(--accent)); }
 .mode-choice-text { font-size: 0.88rem; line-height: 1.45; color: var(--text-muted); }
 @media (max-width: 520px) { .mode-choices { grid-template-columns: 1fr; } }
+
+/* ---------- Phone-only readability (640px and narrower; tablets and laptops unchanged) ---------- */
+/* "Tap to enlarge" line under question and explanation pictures (added by app.js)
+   and the full-size picture viewer it opens. */
+.tap-hint { display: none; }
+.img-zoom {
+  position: fixed; inset: 0; z-index: 1100; overflow: auto;
+  background: rgba(20, 18, 30, 0.92); padding: 60px 12px 12px; cursor: zoom-out;
+}
+.img-zoom img { display: block; margin: 0 auto; max-width: none; height: auto; background: #fff; border-radius: 8px; }
+.img-zoom-close {
+  position: fixed; top: 10px; right: 12px; width: 44px; height: 44px; border-radius: 999px;
+  border: none; background: #fff; color: var(--text); font-size: 1.4rem; line-height: 1; cursor: pointer;
+}
+@media (max-width: 640px) {
+  .tap-hint {
+    display: block; margin: -4px 0 10px; font-size: 0.875rem; font-weight: 600;
+    color: var(--accent-dark); cursor: zoom-in;
+  }
+  .question-text img, .explanation-body img, .option-expl-text img, .review-item img { cursor: zoom-in; }
+
+  /* Long DAX formulas and column names wrap instead of pushing the page sideways. */
+  .question-text, .explanation-body, .option-expl-item, .option-expl-label-text, .option > *,
+  .match-table td { overflow-wrap: anywhere; }
+
+  /* Compact one-line header: title shortened to "LR PL300". */
+  .app-header { padding: 10px 12px; gap: 8px; }
+  .app-brand { font-size: 0.95rem; min-width: 0; line-height: 1.25; white-space: nowrap; }
+  .brand-rest { display: none; }
+  .app-header-right { gap: 6px; }
+  .header-nav-btn { padding: 7px 10px; }
+
+  /* Finger-sized tap areas. */
+  .footer-link-btn { min-height: 40px; padding: 0 6px; }
+  .flag-toggle-label { min-height: 40px; }
+  .flag-toggle-label input { width: 20px; height: 20px; }
+  .btn.small { min-height: 40px; }
+  .nav-grid { grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); }
+  .nav-grid button { min-width: 0; min-height: 40px; padding: 0; }
+
+  /* Small labels raised to about 14px. */
+  .header-nav-btn, .test-tile-sub, .nav-grid button, .nav-grid-legend, .test-sidebar-header,
+  .option-expl-tag, .question-meta, .fci-desc, .testimonial-role, .copyright-note, .eyebrow,
+  .mode-badge, .badge, .flag-toggle-label, .option-expl-text .expl-heading { font-size: 0.875rem; }
+}
+@media (max-width: 360px) {
+  .app-header { padding: 8px; gap: 6px; }
+  .app-brand { font-size: 0.85rem; }
+  .header-nav-btn { padding: 6px 7px; }
+}

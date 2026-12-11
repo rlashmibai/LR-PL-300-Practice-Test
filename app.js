@@ -1901,6 +1901,70 @@ function renderExplanationBreakdown(q, given) {
   `;
 }
 
+// ---------- Picture viewer (phones only) ----------
+// On a phone, question and explanation pictures shrink to fit the screen, so
+// each gets a "Tap to enlarge" line and a tap opens the picture at a readable
+// width that can be panned and pinch-zoomed. Tablets and laptops are unchanged.
+const ZOOMABLE = ".question-text img, .explanation-body img, .option-expl-text img, .review-item img";
+const PHONE_WIDTH = window.matchMedia("(max-width: 640px)");
+
+function openImageZoom(img) {
+  const overlay = document.createElement("div");
+  overlay.className = "img-zoom";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-label", "Enlarged image");
+  const big = document.createElement("img");
+  big.src = img.src;
+  big.alt = img.alt;
+  // Never wider than the picture itself; at least screen width, at most 800px.
+  const wanted = Math.min(img.naturalWidth || 800, 800);
+  big.style.width = `${Math.max(wanted, Math.min(window.innerWidth - 24, img.naturalWidth || wanted))}px`;
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "img-zoom-close";
+  close.setAttribute("aria-label", "Close image");
+  close.textContent = "×";
+  const shut = () => {
+    overlay.remove();
+    document.removeEventListener("keydown", onKey);
+  };
+  const onKey = (e) => { if (e.key === "Escape") shut(); };
+  overlay.addEventListener("click", shut);
+  document.addEventListener("keydown", onKey);
+  overlay.append(close, big);
+  document.body.appendChild(overlay);
+  close.focus();
+}
+
+document.addEventListener("click", (e) => {
+  if (!PHONE_WIDTH.matches || !e.target.closest) return;
+  const hint = e.target.closest(".tap-hint");
+  if (hint && hint.previousElementSibling && hint.previousElementSibling.matches("img")) {
+    openImageZoom(hint.previousElementSibling);
+    return;
+  }
+  const img = e.target.closest(ZOOMABLE);
+  if (img) openImageZoom(img);
+});
+
+function addTapHints(root) {
+  root.querySelectorAll(ZOOMABLE).forEach((img) => {
+    const next = img.nextElementSibling;
+    if (next && next.classList.contains("tap-hint")) return;
+    const hint = document.createElement("span");
+    hint.className = "tap-hint";
+    hint.textContent = "🔍 Tap the picture to enlarge";
+    img.after(hint);
+  });
+}
+new MutationObserver((records) => {
+  for (const r of records) {
+    for (const n of r.addedNodes) {
+      if (n.nodeType === 1 && (n.matches("img") || n.querySelector("img"))) addTapHints(document.body);
+    }
+  }
+}).observe(document.body, { childList: true, subtree: true });
+
 // ---------- Boot ----------
 // Deter casual copying of question content: block the context menu, text
 // selection, and copy/cut/paste. Not a real security boundary (view-source
