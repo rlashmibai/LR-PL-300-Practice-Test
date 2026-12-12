@@ -1965,6 +1965,29 @@ new MutationObserver((records) => {
   }
 }).observe(document.body, { childList: true, subtree: true });
 
+// ---------- Laptop test screen: Flag / Report share the Previous / Skip line ----------
+// On laptop and desktop widths the Flag for review and Report Question controls
+// sit on the same line as the Previous / Skip buttons so the whole question fits
+// on screen without scrolling. On narrower screens they stay inside the question
+// card as before.
+const TEST_WIDE = window.matchMedia("(min-width: 1100px)");
+function placeTestControls() {
+  const flag = document.getElementById("flagToggle");
+  const prev = document.getElementById("prevQBtn");
+  const pad = document.querySelector("#view-test .q-body-pad");
+  if (!flag || !prev || !pad) return;
+  const flagRow = flag.closest(".btn-row");
+  const bottomRow = prev.parentElement;
+  if (!flagRow || !bottomRow) return;
+  if (TEST_WIDE.matches) {
+    if (flagRow.parentElement !== bottomRow) bottomRow.insertBefore(flagRow, bottomRow.firstChild);
+  } else if (flagRow.parentElement !== pad) {
+    pad.appendChild(flagRow);
+  }
+}
+if (TEST_WIDE.addEventListener) TEST_WIDE.addEventListener("change", placeTestControls);
+else if (TEST_WIDE.addListener) TEST_WIDE.addListener(placeTestControls);
+
 // ---------- Boot ----------
 // Deter casual copying of question content: block the context menu, text
 // selection, and copy/cut/paste. Not a real security boundary (view-source
@@ -1977,6 +2000,7 @@ document.addEventListener("cut", (e) => { if (!inField(e)) e.preventDefault(); }
 document.addEventListener("paste", (e) => { if (!inField(e)) e.preventDefault(); });
 
 async function boot() {
+  placeTestControls();
   // One-time opt-in so the site owner's own manual testing on the live site can be told
   // apart from real visitors in the test-start log, without collecting anything (no IP,
   // no login) from anyone else. ?lrtest=owner sets it; ?lrtest=clear removes it.
