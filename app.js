@@ -2737,6 +2737,9 @@ function updateNavGrid() {
   const grid = document.getElementById("navGrid");
   [...grid.children].forEach((btn, i) => {
     const q = session.questions[i];
+    // The grid can still hold the previous, longer test's cells (renderNavGrid
+    // rebuilds it right after the sidebar) -- there is no question for those.
+    if (!q) return;
     const given = session.answers[q.id];
     const answered = given && given.length > 0;
     btn.className = "";
