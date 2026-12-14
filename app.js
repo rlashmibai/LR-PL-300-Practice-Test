@@ -139,6 +139,7 @@ function show(viewId, fromHistory) {
   // (e.g. the Choose Test grid) leaves the new view rendering mid-page instead
   // of at the top.
   window.scrollTo(0, 0);
+  requestAnimationFrame(fitTables);
   if (fromHistory) return;
   const entry = { view: viewId };
   // A running test and the paused-test screen are replaced rather than kept
@@ -210,6 +211,7 @@ function showConfirm(message) {
   return new Promise((resolve) => {
     const overlay = document.getElementById("confirmModalOverlay");
     document.getElementById("confirmModalMessage").textContent = message;
+    const opener = document.activeElement;
     overlay.classList.remove("hidden");
 
     const okBtn = document.getElementById("confirmModalOkBtn");
@@ -221,6 +223,7 @@ function showConfirm(message) {
       cancelBtn.removeEventListener("click", onCancel);
       overlay.removeEventListener("click", onOverlayClick);
       document.removeEventListener("keydown", onKeydown);
+      if (opener && opener.focus) opener.focus({ preventScroll: true });
       resolve(result);
     };
     const onOk = () => cleanup(true);
@@ -232,8 +235,31 @@ function showConfirm(message) {
     cancelBtn.addEventListener("click", onCancel);
     overlay.addEventListener("click", onOverlayClick);
     document.addEventListener("keydown", onKeydown);
+    cancelBtn.focus();
   });
 }
+
+// Tab stays inside an open pop-up, and Escape closes the report form.
+document.addEventListener("keydown", (e) => {
+  const overlay = document.querySelector(".modal-overlay:not(.hidden)");
+  if (!overlay) return;
+  if (e.key === "Escape" && overlay.id === "reportModalOverlay") {
+    closeReportModal();
+    return;
+  }
+  if (e.key !== "Tab") return;
+  const items = [...overlay.querySelectorAll("button, input, textarea, a[href]")].filter((el) => !el.disabled);
+  if (!items.length) return;
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (!overlay.contains(document.activeElement) || (!e.shiftKey && document.activeElement === last)) {
+    e.preventDefault();
+    first.focus();
+  } else if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  }
+});
 
 function setUserChip() {
   const user = DB.getUser();
@@ -262,6 +288,7 @@ const EXPL_HEADERS = [
   // Explanation:" is extracted whole before the shorter "Explanation:"
   // gets a chance to tear it into a stray "Detailed" paragraph + heading.
   "Detailed Explanation:",
+  "Step by Step Explanation:",
   "Explanation:",
   // Must come before the bare "Exam Tips:" entry below (same
   // "longer-first" ordering rule as Detailed Explanation:/Explanation:) --
@@ -407,7 +434,7 @@ const EXPL_HEADER_PATTERNS = [
   // The "\n\n" alternative catches "References" landing right after a
   // heading EXPL_HEADERS already isolated above (e.g. "Exam Tips:" leaves
   // "\n\nExam Tips\n\n   References ..." — the colon itself is gone by now).
-  /(?:^|(?<=(?<!\d)[.:]\s+)|(?<=\n\n\s*))References\b/g,
+  /(?:^|(?<=(?<!\d)[.:]\s+)|(?<=\n\n\s*))References\b(?=\s*(?::|<a|\n|\x00|https?:|$))/g,
   /Why (?:the )?Other[s]?(?: Answers?| Options?)?\s*(?:Are|Is)\s*(?:Correct|Incorrect|Wrong|Right)\b/gi,
   // The "correct" counterpart to the "why others are incorrect" heading
   // above ("Why these are correct:", "Why this is correct") -- without its
@@ -666,6 +693,7 @@ function extractColonList(sentences) {
   for (let i = 0; i < sentences.length; i++) {
     const m = sentences[i].match(/^(.*?:)\s+(\S.*)$/);
     if (!m) continue;
+    if (/^[a-z]/.test(m[2])) continue;
     const items = [m[2], ...sentences.slice(i + 1)];
     const isShort = (s) => s.split(/\s+/).length <= 25;
     if (items.length >= 3 && items.every(isShort)) {
@@ -823,7 +851,9 @@ function formatTermList(text) {
 }
 
 function formatBlock(p) {
-  return formatNumbered(p) || formatLettered(p) || formatBullets(p) || formatTermList(p) || formatSentences(p);
+  const listed = formatNumbered(p) || formatLettered(p) || formatBullets(p) || formatTermList(p);
+  if (listed) return listed;
+  return p.split(/\n+/).map((line) => line.trim()).filter(Boolean).map((line) => formatSentences(line)).join("");
 }
 
 // Splits one side of a matching question ("A. Item, B. Item" or "item; item; item")
@@ -908,16 +938,14 @@ function formatMatchingTable(text) {
 
   const leftItems = splitMatchItems(leftRaw);
   const rightItems = splitMatchItems(rightRaw);
-  if (leftItems.length < 2 || rightItems.length < 2 || leftItems.length !== rightItems.length) return null;
+  if (leftItems.length < 2 || rightItems.length < 2) return null;
+  // Lists of different length only in a question that says it is a matching one.
+  if (leftItems.length !== rightItems.length && !/\bmatch/i.test(text)) return null;
 
-  const rows = leftItems
-    .map((l, i) => {
-      const r = rightItems[i];
-      const leftMark = l.marker || String.fromCharCode(65 + i);
-      const rightMark = r.marker || String(i + 1);
-      return `<tr><td><strong>${leftMark}.</strong> ${l.text}</td><td><strong>${rightMark}.</strong> ${r.text}</td></tr>`;
-    })
-    .join("");
+  const cell = (item, mark) => (item ? `<td><strong>${item.marker || mark}.</strong> ${item.text}</td>` : "<td></td>");
+  const rows = Array.from({ length: Math.max(leftItems.length, rightItems.length) }, (_, i) =>
+    `<tr>${cell(leftItems[i], String.fromCharCode(65 + i))}${cell(rightItems[i], String(i + 1))}</tr>`
+  ).join("");
 
   return `
     ${introText ? `<p class="match-intro">${introText}</p>` : ""}
@@ -1063,7 +1091,7 @@ function formatOutOfOrderStepsText(text) {
 // STRICTLY SEQUENTIAL "N. " markers, which essentially never happens by
 // accident in ordinary prose.
 function formatTrailingNumberedScenarios(text) {
-  const m = text.match(/^([\s\S]*?\?\s*)(\d{1,2}\.\s[\s\S]+)$/);
+  const m = text.match(/^([\s\S]*?(?:\?|true or false\.)\s*)(\d{1,2}\.\s[\s\S]+)$/i);
   if (!m) return null;
   const intro = m[1].trim();
   const rest = m[2];
@@ -1202,6 +1230,19 @@ function formatTrueFalseOptionTextInner(text) {
   if (bareTokens.length >= 2 && bareTokens.every((t) => /^(True|False|T|F|Right|Wrong)$/i.test(t))) {
     const normalizeBare = (t) => (/^t/i.test(t) ? "True" : /^f/i.test(t) ? "False" : t[0].toUpperCase() + t.slice(1).toLowerCase());
     return bareTokens.map((t, i) => `<div class="match-line"><strong>${i + 1}.</strong> ${normalizeBare(t)}</div>`).join("");
+  }
+
+  // Letter and number pairs written without restated text ("A - 3 B - 4",
+  // "1–E 2–F", "A-2 B-1"): one pair per line. A chain such as "1 - 2 - 3" or
+  // "A - B - C" is an ordering answer and is left to the rules below.
+  const pairRe = /\b([A-Za-z]|\d{1,2})\s*[-–—]\s*([A-Za-z]|\d{1,2})\b/g;
+  const pairs = [...clean.matchAll(pairRe)];
+  if (
+    pairs.length >= 2 &&
+    pairs.every((m) => /\d/.test(m[1]) !== /\d/.test(m[2])) &&
+    !clean.replace(pairRe, "").replace(/[\s,;.]/g, "")
+  ) {
+    return pairs.map((m) => `<div class="match-line"><strong>${m[1]}.</strong> ${m[2]}</div>`).join("");
   }
 
   // Same idea, but the bare answer key is space-separated pairs like
@@ -1352,7 +1393,9 @@ function formatQuestionTextInner(text) {
   // false:" already reads fine as the first thing in the stem) and always
   // renders the same way: capitalized, on its own line, with the claim
   // starting fresh on the next.
-  text = text.replace(/(\S)\s+true or false\s*[:,]\s*/i, "$1<br><br>True or False:<br><br>");
+  if (!MULTI_STATEMENT_CUE_RE.test(rawText)) {
+    text = text.replace(/(\S)\s+true or false\s*[:,]\s*/i, "$1<br><br>True or False:<br><br>");
+  }
   // A two-person dialogue opening ("Anita: ... Rohan: ...?") reads as one
   // run-on paragraph with no visual break between speakers -- inserted as a
   // preprocessing step (like the True/False rewrite above) so the rest of
@@ -1367,6 +1410,7 @@ function formatQuestionTextInner(text) {
   if (MULTI_STATEMENT_CUE_RE.test(rawText)) {
     const cued = formatCuedStatementList(text);
     if (cued) return cued;
+    return text.replace(/(true or false|right or wrong)\s*[:.]\s*/i, "$1:<br><br>");
   }
   // A genuine 1:1 matching stem that never says "match the"/"match each" at
   // all (e.g. "Functions: A. ALL B. ... Situations: 1. ... 2. ...") still
@@ -1382,8 +1426,22 @@ function formatQuestionTextInner(text) {
     formatYesNoQuestionText(text) ||
     formatMatchingTable(text) ||
     formatTrailingNumberedScenarios(text) ||
-    breakLongParagraph(text, rawText)
+    splitOffQuestion(breakLongParagraph(text, rawText))
   );
+}
+
+// Puts the question itself on a new line, apart from the situation before it.
+// Text that already has its own layout (lists, tables, line breaks) is left alone.
+function splitOffQuestion(text) {
+  if (/<br|<table|<pre|<li|<div/i.test(text)) return text;
+  const sentences = splitIntoSentences(text);
+  for (let i = sentences.length - 1; i > 0; i--) {
+    if (sentences[i].includes("?")) {
+      return `${sentences.slice(0, i).join(" ")}<br><br>${sentences.slice(i).join(" ")}`;
+    }
+  }
+  // A formula right before the question has no full stop to split on.
+  return text.replace(/\)\s+(?=(?:What|Which)\b)/, ")<br><br>");
 }
 
 // An "Exam Tips:" heading is sometimes followed by several imperative tips
@@ -1439,6 +1497,14 @@ function isStepTitleLine(p) {
 // in a period, isn't title-shaped) but isn't part of ANY step -- these
 // transition words reliably flag it so the list stops before swallowing it.
 const STEP_LIST_CONCLUDER_RE = /^(?:So,?\s|In summary\b|Overall,?\s|Thus,?\s|Therefore,?\s)/i;
+// Lines that were stored apart stay apart inside a bullet.
+function joinLines(parts) {
+  return parts.map((d) => (/^<(ul|ol)>/.test(d) ? d : linkify(d).replace(/\n+/g, "<br>"))).join("<br>");
+}
+function bulletBody(desc) {
+  if (!desc.length) return "";
+  return (desc.length > 1 ? "<br>" : " ") + joinLines(desc);
+}
 function groupStepsList(paragraphs, startIndex) {
   let j = startIndex;
   const items = [];
@@ -1455,7 +1521,7 @@ function groupStepsList(paragraphs, startIndex) {
       desc.push(paragraphs[j]);
       j++;
     }
-    items.push(`<li><strong>${title}.</strong>${desc.length ? ` ${desc.map((d) => linkify(d)).join(" ")}` : ""}</li>`);
+    items.push(`<li><strong>${title}.</strong>${bulletBody(desc)}</li>`);
   }
   if (items.length < 2) return null;
   return { html: `<ol class="expl-steps">${items.join("")}</ol>`, consumed: j - startIndex };
@@ -1513,6 +1579,7 @@ function splitTitleBeforeDash(p) {
   const m = p.match(/^([A-Z][a-zA-Z0-9 &'/-]{2,55}?)\s+-\s+(.+)$/);
   if (!m || /\n/.test(p)) return null;
   if (m[1].split(/\s+/).length > 8) return null;
+  if (/:$/.test(m[2])) return null; // a lead-in sentence, not "term - description"
   return { title: m[1].trim(), rest: m[2] };
 }
 function groupKeepInMindList(paragraphs, startIndex, isBoundary) {
@@ -1534,7 +1601,7 @@ function groupKeepInMindList(paragraphs, startIndex, isBoundary) {
         desc.push(paragraphs[j]);
         j++;
       }
-      items.push(`<li><strong>${numTitle[1]}</strong>${desc.length ? ` ${desc.map((d) => linkify(d)).join(" ")}` : ""}</li>`);
+      items.push(`<li><strong>${numTitle[1]}</strong>${bulletBody(desc)}</li>`);
       continue;
     }
     // Same idea, but the title is a bare "Term:" line by itself (nothing
@@ -1552,7 +1619,7 @@ function groupKeepInMindList(paragraphs, startIndex, isBoundary) {
         j++;
       }
       if (desc.length) {
-        items.push(`<li><strong>${bareColonTitle[1]}:</strong> ${desc.map((d) => linkify(d)).join(" ")}</li>`);
+        items.push(`<li><strong>${bareColonTitle[1]}:</strong>${bulletBody(desc)}</li>`);
         continue;
       }
       j--; // no description followed -- back out and let it fall through normally
@@ -1617,7 +1684,7 @@ function groupKeepInMindList(paragraphs, startIndex, isBoundary) {
         j++;
       }
       if (desc.length) {
-        items.push(`<li><strong>Q: ${qMatch[1]}</strong><br>A: ${desc.map((d) => linkify(d)).join(" ")}</li>`);
+        items.push(`<li><strong>Q: ${qMatch[1]}</strong><br>A: ${joinLines(desc)}</li>`);
         hasQuestionItem = true;
         continue;
       }
@@ -1631,7 +1698,7 @@ function groupKeepInMindList(paragraphs, startIndex, isBoundary) {
         desc.push(paragraphs[j]);
         j++;
       }
-      items.push(`<li><strong>${ex.title}.</strong> ${desc.map((d) => linkify(d)).join(" ")}</li>`);
+      items.push(`<li><strong>${ex.title}.</strong> ${joinLines(desc)}</li>`);
       continue;
     }
     break; // next paragraph doesn't match either known shape -- stop here
@@ -1682,7 +1749,11 @@ function formatExplanationInner(raw) {
   // sides) so they render as sub-headings rather than getting merged into body text.
   const headerNames = new Set(EXPL_HEADERS.map((h) => h.replace(/:$/, "")));
   EXPL_HEADERS.forEach((h) => {
-    text = text.split(h).join(`\n\n${h.replace(/:$/, "")}\n\n`);
+    const insert = `\n\n${h.replace(/:$/, "")}\n\n`;
+    // These two words also turn up inside ordinary sentences.
+    if (h === "DAX:") text = text.replace(/(^|\n|[.?!]\s+)DAX:/g, (_, lead) => lead + insert);
+    else if (h === "Behavior:") text = text.replace(/(^|\n)Behavior:/g, (_, lead) => lead + insert);
+    else text = text.split(h).join(insert);
   });
 
   // Same idea for headers with variable trailing content ("Advantages of Using
@@ -1834,6 +1905,7 @@ function formatExplanationInner(raw) {
   // have touching underlines with no visible gap, reading as one merged link.
   // Break each back-to-back link onto its own line.
   html = html.replace(/<\/a>\s+(?=<a )/g, "</a><br>");
+  html = html.replace(/<li>(?=\s*(?:<strong>)?\s*\d{1,2}[.)]\s)/g, '<li class="typed-num">');
 
   // Same idea for the FIRST link of a back-to-back run when the source glued
   // it straight onto the end of the preceding sentence with no blank line at
@@ -1905,7 +1977,7 @@ function renderExplanationBreakdown(q, given) {
 // On a phone, question and explanation pictures shrink to fit the screen, so
 // each gets a "Tap to enlarge" line and a tap opens the picture at a readable
 // width that can be panned and pinch-zoomed. Tablets and laptops are unchanged.
-const ZOOMABLE = ".question-text img, .explanation-body img, .option-expl-text img, .review-item img";
+const ZOOMABLE = ".question-text img, .explanation-body img, .option-expl-text img, .review-item img, .screenshot-item img";
 const PHONE_WIDTH = window.matchMedia("(max-width: 640px)");
 
 function openImageZoom(img) {
@@ -1957,10 +2029,31 @@ function addTapHints(root) {
     img.after(hint);
   });
 }
+// A table with very long names (DAX functions, say) may still be wider than the
+// screen. Only those tables are allowed to break inside a word.
+function fitTables() {
+  document.querySelectorAll(".view.active .match-table").forEach((table) => {
+    table.classList.remove("wrap-any");
+    if (table.scrollWidth > table.parentElement.clientWidth + 1) table.classList.add("wrap-any");
+  });
+}
+window.addEventListener("resize", fitTables);
+// Pictures without a description get a short neutral one for screen readers.
+function describePictures(root) {
+  root.querySelectorAll(".question-text img, .explanation-body img, .option-expl-text img").forEach((img) => {
+    if (!img.alt) img.alt = img.closest(".question-text") ? "Picture for this question" : "Picture in the explanation";
+  });
+}
 new MutationObserver((records) => {
+  if (records.some((r) => [...r.addedNodes].some((n) => n.nodeType === 1 && (n.matches(".match-table") || n.querySelector(".match-table"))))) {
+    requestAnimationFrame(fitTables);
+  }
   for (const r of records) {
     for (const n of r.addedNodes) {
-      if (n.nodeType === 1 && (n.matches("img") || n.querySelector("img"))) addTapHints(document.body);
+      if (n.nodeType === 1 && (n.matches("img") || n.querySelector("img"))) {
+        describePictures(document.body);
+        addTapHints(document.body);
+      }
     }
   }
 }).observe(document.body, { childList: true, subtree: true });
@@ -2001,6 +2094,12 @@ document.addEventListener("paste", (e) => { if (!inField(e)) e.preventDefault();
 
 async function boot() {
   placeTestControls();
+  const header = document.querySelector(".app-header");
+  const setHeaderHeight = () => document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`);
+  setHeaderHeight();
+  window.addEventListener("resize", setHeaderHeight);
+  if (window.ResizeObserver) new ResizeObserver(setHeaderHeight).observe(header);
+  addTapHints(document.body);
   // One-time opt-in so the site owner's own manual testing on the live site can be told
   // apart from real visitors in the test-start log, without collecting anything (no IP,
   // no login) from anyone else. ?lrtest=owner sets it; ?lrtest=clear removes it.
@@ -2053,10 +2152,15 @@ async function boot() {
     }
   };
   document.getElementById("appHomeLink").addEventListener("click", goHome);
+  document.getElementById("appHomeLink").addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    goHome();
+  });
 
   // Header About / Contact links, available from anywhere in the app
-  document.getElementById("headerAboutBtn").addEventListener("click", () => show("view-about"));
-  document.getElementById("headerContactBtn").addEventListener("click", () => show("view-contact"));
+  document.getElementById("headerAboutBtn").addEventListener("click", () => openPage("view-about"));
+  document.getElementById("headerContactBtn").addEventListener("click", () => openPage("view-contact"));
   document.getElementById("aboutGoHomeBtn").addEventListener("click", goHome);
   document.getElementById("contactGoHomeBtn").addEventListener("click", goHome);
   document.getElementById("contactForm").addEventListener("submit", onContactSubmit);
@@ -2064,9 +2168,9 @@ async function boot() {
   document.getElementById("reportModalSubmitBtn").addEventListener("click", onReportSubmit);
 
   // Footer legal pages, available from anywhere in the app
-  document.getElementById("footerDisclaimerBtn").addEventListener("click", () => show("view-disclaimer"));
-  document.getElementById("footerPrivacyBtn").addEventListener("click", () => show("view-privacy"));
-  document.getElementById("footerCookieBtn").addEventListener("click", () => show("view-cookies"));
+  document.getElementById("footerDisclaimerBtn").addEventListener("click", () => openPage("view-disclaimer"));
+  document.getElementById("footerPrivacyBtn").addEventListener("click", () => openPage("view-privacy"));
+  document.getElementById("footerCookieBtn").addEventListener("click", () => openPage("view-cookies"));
   document.getElementById("disclaimerGoHomeBtn").addEventListener("click", goHome);
   document.getElementById("privacyGoHomeBtn").addEventListener("click", goHome);
   document.getElementById("cookiesGoHomeBtn").addEventListener("click", goHome);
@@ -2176,6 +2280,16 @@ async function boot() {
   backToTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 }
 
+// Pages reachable from the header and footer: ask first if a test is running.
+async function openPage(viewId) {
+  if (session && currentView() === "view-test") {
+    if (!(await showConfirm("Leave this test? Your progress on this attempt will be lost."))) return;
+    clearInterval(session.timerHandle);
+    clearPausedSession();
+  }
+  show(viewId);
+}
+
 async function goHomeFromTest() {
   if (!(await showConfirm("Leave this test? Your progress on this attempt will be lost."))) return;
   clearInterval(session && session.timerHandle);
@@ -2255,6 +2369,7 @@ async function onContactSubmit(e) {
 
 // ---------- Report a question issue (same FormSubmit.co delivery as the contact form) ----------
 let reportTargetQuestion = null; // set when the modal opens; the question currently being reported
+let reportOpener = null; // gets the focus back when the pop-up closes
 
 function openReportModal(q) {
   reportTargetQuestion = q;
@@ -2262,12 +2377,16 @@ function openReportModal(q) {
   document.querySelectorAll("#reportModalOverlay input[type=checkbox]").forEach((cb) => (cb.checked = false));
   document.getElementById("reportStatus").textContent = "";
   document.getElementById("reportStatus").className = "report-status";
+  reportOpener = document.activeElement;
   document.getElementById("reportModalOverlay").classList.remove("hidden");
+  document.querySelector("#reportModalOverlay input[type=checkbox]").focus();
 }
 
 function closeReportModal() {
   document.getElementById("reportModalOverlay").classList.add("hidden");
   reportTargetQuestion = null;
+  if (reportOpener && reportOpener.focus) reportOpener.focus({ preventScroll: true });
+  reportOpener = null;
 }
 
 async function onReportSubmit() {
@@ -2399,16 +2518,16 @@ function renderDashboard() {
     document.getElementById("historyTable").style.display = "none";
   } else {
     document.getElementById("historyEmpty").style.display = "none";
-    document.getElementById("historyTable").style.display = "table";
+    document.getElementById("historyTable").style.display = "";
     history.forEach((a) => {
       const tr = document.createElement("tr");
       const pct = Math.round((a.score / a.total) * 100);
       tr.innerHTML = `
-        <td>${new Date(a.date).toLocaleDateString()} ${new Date(a.date).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</td>
-        <td>${a.mode}</td>
-        <td>${a.score}/${a.total}</td>
-        <td><span class="badge ${pct >= PASS_PERCENT ? "pass" : "fail"}">${pct}%</span></td>
-        <td>${formatDuration(a.timeTakenSec)}</td>
+        <td data-label="Date">${new Date(a.date).toLocaleDateString()} ${new Date(a.date).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</td>
+        <td data-label="Test">${a.mode}</td>
+        <td data-label="Score">${a.score}/${a.total}</td>
+        <td data-label="Result"><span class="badge ${pct >= PASS_PERCENT ? "pass" : "fail"}">${pct}%</span></td>
+        <td data-label="Time">${formatDuration(a.timeTakenSec)}</td>
       `;
       tbody.appendChild(tr);
     });
@@ -2442,6 +2561,7 @@ function isAnswerCorrect(q, given) {
 //            or "immediate" (Practice Test — check each answer as you go)
 function startTest(mode, param, feedbackMode) {
   logTestStart(mode, param);
+  if (session) clearInterval(session.timerHandle); // never two timers at once
   let questions;
   let minutes;
   let modeLabel;
@@ -2633,6 +2753,7 @@ function resumePausedTest() {
     alert("Sorry, this paused test can no longer be resumed. Please start a new test.");
     return;
   }
+  if (session) clearInterval(session.timerHandle);
   session = {
     mode: saved.mode,
     testName: saved.testName,
@@ -2661,7 +2782,16 @@ function resumePausedTest() {
 }
 
 function startOverPausedTest() {
+  const saved = loadPausedSession();
   clearPausedSession();
+  if (saved) {
+    for (let n = 1; n <= TEST_SET_COUNT; n++) {
+      if (saved.testName === testSetLabel(n)) return startTest("testset", n, saved.feedbackMode);
+    }
+    if (ALL_QUESTIONS.some((q) => q.section === saved.testName)) {
+      return startTest("section", saved.testName, saved.feedbackMode);
+    }
+  }
   showLandingView();
 }
 
@@ -2764,6 +2894,27 @@ function gotoQuestion(i) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+// Answer choices are plain boxes, so they need their own keyboard support.
+function makeChoice(div, role, checked, locked, onPick) {
+  div.setAttribute("role", role);
+  div.setAttribute("aria-checked", checked ? "true" : "false");
+  if (locked) {
+    div.setAttribute("aria-disabled", "true");
+    return;
+  }
+  div.tabIndex = 0;
+  div.addEventListener("click", onPick);
+  div.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault();
+    const at = [...div.parentElement.querySelectorAll(".option")].indexOf(div);
+    onPick();
+    // The question is redrawn on every pick: put the focus back.
+    const again = document.querySelectorAll("#questionBody .option")[at];
+    if (again) again.focus();
+  });
+}
+
 function renderQuestion() {
   const q = session.questions[session.index];
   session.visited.add(q.id);
@@ -2789,14 +2940,12 @@ function renderQuestion() {
         else if (selected.includes(opt.id)) cls += " incorrect";
       }
       div.className = cls;
-      div.innerHTML = `<input type="radio" ${selected.includes(opt.id) ? "checked" : ""} disabled /> <span class="option-text">${formatTrueFalseOptionText(opt.text)}</span>`;
-      if (!locked) {
-        div.addEventListener("click", () => {
-          session.answers[q.id] = [opt.id];
-          renderQuestion();
-          updateQuestionSidebar();
-        });
-      }
+      div.innerHTML = `<input type="radio" ${selected.includes(opt.id) ? "checked" : ""} disabled aria-hidden="true" /> <span class="option-text">${formatTrueFalseOptionText(opt.text)}</span>`;
+      makeChoice(div, "radio", selected.includes(opt.id), locked, () => {
+        session.answers[q.id] = [opt.id];
+        renderQuestion();
+        updateQuestionSidebar();
+      });
       body.appendChild(div);
     });
   } else if (q.type === "multi") {
@@ -2815,16 +2964,14 @@ function renderQuestion() {
         else if (selected.includes(opt.id)) cls += " incorrect";
       }
       div.className = cls;
-      div.innerHTML = `<input type="checkbox" ${selected.includes(opt.id) ? "checked" : ""} disabled /> <span class="option-text">${formatTrueFalseOptionText(opt.text)}</span>`;
-      if (!locked) {
-        div.addEventListener("click", () => {
-          const set = new Set(selected);
-          set.has(opt.id) ? set.delete(opt.id) : set.add(opt.id);
-          session.answers[q.id] = [...set];
-          renderQuestion();
-          updateQuestionSidebar();
-        });
-      }
+      div.innerHTML = `<input type="checkbox" ${selected.includes(opt.id) ? "checked" : ""} disabled aria-hidden="true" /> <span class="option-text">${formatTrueFalseOptionText(opt.text)}</span>`;
+      makeChoice(div, "checkbox", selected.includes(opt.id), locked, () => {
+        const set = new Set(selected);
+        set.has(opt.id) ? set.delete(opt.id) : set.add(opt.id);
+        session.answers[q.id] = [...set];
+        renderQuestion();
+        updateQuestionSidebar();
+      });
       body.appendChild(div);
     });
   } else if (q.type === "fillblank") {

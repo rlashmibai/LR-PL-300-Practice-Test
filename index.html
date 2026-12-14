@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>LR PL300 Practice Test</title>
   <meta name="description" content="Free PL-300 (Microsoft Power BI Data Analyst) practice test created by Lashmi Bai Ravindrapandian, with instant explanations and score history." />
   <meta name="robots" content="index, follow" />
@@ -47,7 +47,7 @@
     <section id="view-home" class="view active">
 
       <div class="card hero-card">
-        <h2>Welcome to LR PL300 Practice Test</h2>
+        <h1>Welcome to LR PL300 Practice Test</h1>
         <p class="hero-sub">PL-300 Microsoft Power BI Data Analyst Practice Test</p>
         <div class="hero-badges">
           <span class="hero-badge">🆓 100% Free</span>
@@ -760,7 +760,7 @@
        leave/cancel/submit-test prompts, which felt jarring and inconsistent
        with the rest of the app (especially on mobile). -->
   <div id="confirmModalOverlay" class="modal-overlay hidden">
-    <div class="modal-card">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmModalMessage">
       <p class="modal-message" id="confirmModalMessage"></p>
       <div class="btn-row modal-actions">
         <button id="confirmModalCancelBtn" class="btn secondary">Cancel</button>
@@ -772,8 +772,8 @@
   <!-- Report a question issue: lets a test-taker flag a specific question (wrong
        answer, missing explanation, etc.) straight to the site owner's inbox. -->
   <div id="reportModalOverlay" class="modal-overlay hidden">
-    <div class="modal-card">
-      <h3>Report a Question Issue</h3>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+      <h3 id="reportModalTitle">Report a Question Issue</h3>
       <p class="modal-message">Select all that apply:</p>
       <div class="report-reasons">
         <label><input type="checkbox" value="Explanation missing" /> Explanation missing</label>
@@ -783,7 +783,7 @@
         <label><input type="checkbox" value="Outdated question" /> Outdated question</label>
         <label><input type="checkbox" value="Other" /> Other</label>
       </div>
-      <textarea id="reportDetails" rows="3" placeholder="Optional: add any extra detail..."></textarea>
+      <textarea id="reportDetails" aria-label="Extra detail (optional)" rows="3" placeholder="Optional: add any extra detail..."></textarea>
       <div class="btn-row modal-actions">
         <button id="reportModalCancelBtn" class="btn secondary">Cancel</button>
         <button id="reportModalSubmitBtn" class="btn">Submit Report</button>

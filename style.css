@@ -3,7 +3,7 @@
   --accent-dark: #0b4676;
   --accent-light: #e7f1fa;
   --green: #107c10;
-  --red: #d13438;
+  --red: #b02a2e;
   --amber: #ca5010;
   --bg: #f7f9fb;
   --card: #ffffff;
@@ -59,7 +59,7 @@ input, textarea {
   font-size: 1.25rem; font-weight: 800; opacity: 0.95; text-align: center;
   flex: 1; padding: 0 16px; letter-spacing: -0.01em;
 }
-@media (max-width: 700px) {
+@media (max-width: 1100px), (max-height: 500px) {
   .app-header-title { display: none; }
 }
 
@@ -116,22 +116,9 @@ h3 { margin: 18px 0 8px; font-size: 1rem; }
 .card ul, .card ol { margin: 8px 0; padding-left: 22px; line-height: 1.55; }
 .card li { margin-bottom: 4px; }
 
-/* Justified body text throughout — even left/right edges on every paragraph.
-   Headings, buttons, badges, and short list bullets are left as-is: justify
-   only helps multi-line prose, and can leave ugly gaps in short wrapped
-   bullet items, so it's scoped to actual paragraph text. */
-.card p,
-.split-body p,
-.explanation-body p,
-.option-expl-text,
-.testimonial-text {
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: none;
-}
-
 .hero-card { background: linear-gradient(135deg, var(--accent-light), #ffffff); border-color: var(--accent); }
-.hero-card > h2, .hero-card > .hero-sub { text-align: center; }
+.hero-card > h1, .hero-card > .hero-sub { text-align: center; }
+.hero-card > h1 { margin-top: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em; }
 .hero-badges { justify-content: center; }
 .hero-grid { display: grid; grid-template-columns: minmax(240px, 360px) 1fr; gap: 28px; align-items: center; margin-bottom: 28px; }
 .hero-grid-second { margin-bottom: 20px; }
@@ -172,7 +159,7 @@ h3 { margin: 18px 0 8px; font-size: 1rem; }
 .split-body h2, .split-body h3 { color: var(--text); }
 .pair-a .split-head { background: var(--accent); }
 .pair-a .split-body { background: var(--accent-light); }
-.pair-b .split-head { background: #a86c0a; }
+.pair-b .split-head { background: #8f5b06; }
 .pair-b .split-body { background: #faf1dc; }
 
 /* Key Features: icon-card grid inside the split-card body */
@@ -283,7 +270,7 @@ h3 { margin: 18px 0 8px; font-size: 1rem; }
   padding: 7px 16px; border-radius: 999px;
   text-align: center;
 }
-.hero-badge:nth-child(even) { background: #a86c0a; }
+.hero-badge:nth-child(even) { background: #8f5b06; }
 .feature-list {
   list-style: none; padding-left: 0; margin: 8px 0 0;
   display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px;
@@ -371,7 +358,7 @@ input[type="text"], input[type="email"], textarea {
 }
 .btn.brand-a { background: var(--accent); color: #fff; }
 .btn.brand-a:hover { background: var(--accent-dark); }
-.btn.brand-b { background: #a86c0a; color: #fff; }
+.btn.brand-b { background: #8f5b06; color: #fff; }
 .btn.brand-b:hover { background: #8a5807; }
 .btn.linkedin-btn { background: #0a66c2; color: #fff; text-decoration: none; display: inline-block; }
 .btn.linkedin-btn:hover { background: #084e96; }
@@ -398,6 +385,8 @@ input[type="text"], input[type="email"], textarea {
   padding: 22px 24px;
   max-width: 380px;
   width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.3);
   animation: modal-pop 0.15s ease-out;
 }
@@ -546,7 +535,7 @@ th { color: var(--text-muted); font-weight: 600; }
 .q-body-pad { padding: 20px 24px; }
 
 .q-topic-bar {
-  background: #a86c0a; color: #fff; font-weight: 700; font-size: 0.92rem;
+  background: #8f5b06; color: #fff; font-weight: 700; font-size: 0.92rem;
   padding: 12px 20px;
 }
 .q-number-bar {
@@ -579,9 +568,10 @@ th { color: var(--text-muted); font-weight: 600; }
 }
 .match-table td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
 .match-table tr:last-child td { border-bottom: none; }
-.match-table td:first-child { padding-left: 0; }
+.match-table td:first-child, .match-table th:first-child { padding-left: 0; }
 .question-text img,
 .explanation-body img,
+.option-expl-text img,
 .review-item img {
   max-width: 100%;
   height: auto;
@@ -592,11 +582,13 @@ th { color: var(--text-muted); font-weight: 600; }
 }
 
 .option {
-  display: flex; align-items: center; gap: 10px;
+  display: flex; align-items: flex-start; gap: 10px;
   border: 1px solid var(--border); border-radius: 8px;
   padding: 12px 14px; margin-bottom: 8px; cursor: pointer;
 }
 .option:hover { border-color: var(--accent); }
+.option:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.option > input { flex-shrink: 0; margin-top: 4px; }
 /* An option formatted into several match-line divs (a numbered True/False
    or answer-key list) must land as ONE flex item next to the radio/checkbox
    input, not several -- otherwise .option's flex row lays each match-line
@@ -773,7 +765,7 @@ th { color: var(--text-muted); font-weight: 600; }
   /* Reorder so the compact overview strip renders directly under the
      progress bar and the question comes right after it — matches the order
      a phone screen can actually show without a long scroll. */
-  .test-status-grid { order: -1; width: 100%; }
+  .test-status-grid { order: 1; width: 100%; }
   .test-main { order: 0; width: 100%; }
   .test-sidebar-header { padding: 8px 16px; font-size: 0.75rem; }
   .nav-grid-legend { flex-direction: row; flex-wrap: wrap; gap: 8px 14px; padding: 6px 16px; font-size: 0.74rem; }
@@ -827,11 +819,12 @@ th { color: var(--text-muted); font-weight: 600; }
     display: block; margin: -4px 0 10px; font-size: 0.875rem; font-weight: 600;
     color: var(--accent-dark); cursor: zoom-in;
   }
-  .question-text img, .explanation-body img, .option-expl-text img, .review-item img { cursor: zoom-in; }
+  .question-text img, .explanation-body img, .option-expl-text img, .review-item img, .screenshot-item img { cursor: zoom-in; }
 
   /* Long DAX formulas and column names wrap instead of pushing the page sideways. */
-  .question-text, .explanation-body, .option-expl-item, .option-expl-label-text, .option > *,
-  .match-table td { overflow-wrap: anywhere; }
+  .question-text, .explanation-body, .option-expl-item, .option-expl-label-text, .option > * { overflow-wrap: anywhere; }
+  /* Matching tables keep words whole, so both columns get a fair width (S6). */
+  .match-table td, .match-table th { overflow-wrap: normal; word-break: normal; }
 
   /* Compact one-line header: title shortened to "LR PL300". */
   .app-header { padding: 10px 12px; gap: 8px; }
@@ -898,4 +891,46 @@ th { color: var(--text-muted); font-weight: 600; }
   /* The Overview panel no longer stretches the page: on a short window it scrolls inside itself. */
   #view-test .test-status-grid { align-self: flex-start; max-height: calc(100vh - 170px); overflow-y: auto; }
   #view-test .test-main > .btn-row > .btn-row { margin-top: 0; margin-right: auto; gap: 16px; align-items: center; }
+}
+
+.match-table.wrap-any td, .match-table.wrap-any th { overflow-wrap: anywhere !important; }
+
+/* List items that already carry a typed number get no bullet as well. */
+li.typed-num { list-style: none; }
+
+/* Phones: finger-sized controls, 14px text, a smaller back-to-top button, no name box in
+   the header, and past attempts stacked so nothing is wider than the screen. */
+@media (max-width: 640px) {
+  .app-header .user-chip { display: none; }
+  .btn.small, .explanation-title, .explanation-body .expl-heading, .option-expl-text .expl-heading,
+  .dax-code, .match-table th, .footer-link-btn, .app-footer, .stat-label, .stat-count-label,
+  .section-item .count, .screenshot-item figcaption, .test-tile-sub { font-size: 0.875rem; }
+  .back-to-top { width: 40px; height: 40px; right: 10px; bottom: 10px; opacity: 0.65; }
+  #historyTable thead { display: none; }
+  #historyTable tbody, #historyTable tr, #historyTable td { display: block; }
+  #historyTable tr { padding: 8px 0; border-bottom: 1px solid var(--border); }
+  #historyTable td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 3px 0; }
+  #historyTable td::before { content: attr(data-label); color: var(--text-muted); font-weight: 600; }
+}
+@media (max-width: 360px) {
+  .match-table { font-size: 0.875rem; }
+  .match-table td { padding: 8px 5px; }
+  .match-table th { padding: 6px 5px; letter-spacing: 0; }
+}
+
+/* Phones and tablets: taller controls and links. */
+@media (max-width: 1024px) {
+  .btn, .btn.small, .header-nav-btn, .footer-link-btn, .flag-toggle-label, .report-reasons label { min-height: 40px; }
+  .app-brand { padding: 11px 0; }
+  .order-list .order-btns button { width: 40px; height: 40px; }
+  .explanation-body a, .option-expl-text a { display: inline-block; padding: 10px 0; }
+}
+
+/* Below the laptop layout the progress row, with the timer, stays under the header. */
+@media (max-width: 1099px) {
+  #view-test .progress-row { position: sticky; top: var(--header-h, 56px); z-index: 60; }
+}
+@media (max-width: 640px) {
+  #view-test .progress-row { gap: 8px; padding: 8px 10px; }
+  #view-test .progress-bar-track { flex: 1 1 40px; min-width: 40px; }
 }
