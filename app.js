@@ -298,7 +298,7 @@ const EXPL_HEADERS = [
   "Power BI Exam Tips:",
   "Exam Tips:", "Exam Tip:",
   "Keep in Mind:", "Keep in Mind", "Study Links:", "Study links:", "Study Links", "Study links",
-  "Remember,", "Remember:", "FAQ:", "Key Takeaways.", "Key Takeaway:",
+  "Key Points to Remember:", "Points to Remember:", "Remember,", "Remember:", "FAQ:", "Key Takeaways.", "Key Takeaway:",
   "Other Roles (Incorrect Options):", "Important Limitations to Consider:",
   "Reference Links:", "Recommended Videos:", "What Environment Maker Can Do:",
   "Environments Overview:", "Roles and Security:",
@@ -1285,7 +1285,8 @@ function formatTrueFalseOptionTextInner(text) {
 
   const leadingRe = /\b(True|False)\s*-\s*/g;
   const leadingMatches = [...clean.matchAll(leadingRe)];
-  const trailingRe = /-\s*(True|False|T|F)\.?(?=\s|$)/g;
+  // (A "3 - F. Name" pair in a matching answer is not a False verdict.)
+  const trailingRe = /-\s*(True|False|(?<!\d\s*-\s*)[TF])\.?(?=\s|$)/g;
   const trailingMatches = [...clean.matchAll(trailingRe)];
 
   let items = null;
@@ -1382,7 +1383,7 @@ function formatTrueFalseOptionTextInner(text) {
 // handful the source data itself uses) first, then escapes every remaining
 // "<"/">" so a placeholder or operator displays as literal text instead of
 // disappearing or eating its neighbors.
-const REAL_TAG_RE = /<\/?(?:img|a|br|pre|strong|div|table|thead|tbody|tr|th|td|h[1-6]|p|ul|ol|li|span)(?:\s[^>]*)?>/gi;
+const REAL_TAG_RE = /<\/?(?:img|a|br|pre|strong|div|table|thead|tbody|tr|th|td|h[1-6]|p|ul|ol|li|span|figure|figcaption)(?:\s[^>]*)?>/gi;
 function escapeStrayAngleBrackets(text) {
   const protectedTags = [];
   let working = text.replace(REAL_TAG_RE, (m) => {
@@ -1628,7 +1629,7 @@ function groupKeepInMindList(paragraphs, startIndex, isBoundary) {
     // the title; here title and description are already separate paragraphs,
     // just like the numbered case right above.
     const bareColonTitle = !/\n/.test(p) && p.length <= 60 && p.match(/^([A-Z][a-zA-Z0-9 &'/-]{1,55}):$/);
-    if (bareColonTitle) {
+    if (bareColonTitle && !/^Let.?s assume\b/.test(p)) {
       j++;
       const desc = [];
       while (j < paragraphs.length && !isBoundary(paragraphs[j]) && !/:$/.test(paragraphs[j].trim()) && !/\n/.test(paragraphs[j])) {
@@ -1726,7 +1727,7 @@ function groupKeepInMindList(paragraphs, startIndex, isBoundary) {
 
 // "1. What is it?" is a title and stays bold; "A. This is a full sentence." is not.
 function boldMarkerLine(line) {
-  const m = line.match(/^((?:\d{1,2}|[A-H])\.)\s+([\s\S]+\.)$/);
+  const m = line.match(/^((?:\d{1,2}|[A-H])\.)\s+([\s\S]+(?:\.|\.\)))$/);
   return m ? `<strong>${m[1]}</strong> ${m[2]}` : `<strong>${line}</strong>`;
 }
 
@@ -1763,7 +1764,7 @@ function formatExplanationInner(raw) {
   // nesting for a block-level <pre>, and the sentence-splitting heuristics
   // would otherwise break mid-formula on any "." inside the code.
   const preTags = [];
-  text = text.replace(/<pre class="dax-code">[\s\S]*?<\/pre>|<table class="expl-table">[\s\S]*?<\/table>/g, (m) => {
+  text = text.replace(/<pre class="dax-code">[\s\S]*?<\/pre>|<table class="expl-table">[\s\S]*?<\/table>|<figure class="learn-pic">[\s\S]*?<\/figure>/g, (m) => {
     preTags.push(m);
     return `\x00PRE${preTags.length - 1}\x00`;
   });
@@ -1778,6 +1779,10 @@ function formatExplanationInner(raw) {
     // These two words also turn up inside ordinary sentences.
     if (h === "DAX:") text = text.replace(/(^|\n|[.?!]\s+)DAX:/g, (_, lead) => lead + insert);
     else if (h === "Behavior:") text = text.replace(/(^|\n)Behavior:/g, (_, lead) => lead + insert);
+    // "Points to Remember:" and "Function: DATESYTD" stay together.
+    else if (h === "Remember:") text = text.replace(/(^|\n|[.?!]\s+)Remember:/g, (_, lead) => lead + insert);
+    else if (h === "Remember,") text = text.replace(/Remember,(?=[ \t]*(?:\n|$))/g, () => insert);
+    else if (h === "Function:") text = text.replace(/(?<![A-H]\. )Function:(?=[ \t]*(?:\n|$))/g, () => insert);
     else {
       const word = h.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       text = text.replace(new RegExp(`(?<!${LIST_MARKER})${word}`, "g"), () => insert);
@@ -1920,7 +1925,7 @@ function formatExplanationInner(raw) {
     // sentence boundary and tears an already-open <strong> tag in half
     // right after it, so this short-circuit is the only safe way to bold
     // this shape.
-    if (/^(?:\d{1,2}|[A-H])\.\s.{1,130}$/.test(p) && !/\n/.test(p)) {
+    if ((/^(?:\d{1,2}|[A-H])\.\s.{1,130}$/.test(p) || /^[A-H]\.\s.{1,220}(?:\.|\.\))$/.test(p)) && !/\n/.test(p)) {
       htmlParts.push(`<p>${boldMarkerLine(p)}</p>`);
       continue;
     }
@@ -1934,8 +1939,9 @@ function formatExplanationInner(raw) {
       }
       continue;
     }
-    // A short line ending in a colon is a title.
-    if (/^[A-Z][^.!?:\n]{1,58}:$/.test(p) && p.split(/\s+/).length <= 8) {
+    // A short line ending in a colon is a title, unless it reads as a sentence leading into what follows.
+    const leadIn = /^(?:But|Consider|Imagine|Let|Lets|Suppose|So|If you|Here|Think|Next|An?|This|With|You|In this|In DAX)\b/;
+    if (/^[A-Z][^.!?:\n]{1,58}:$/.test(p) && p.split(/\s+/).length <= 8 && !leadIn.test(p)) {
       htmlParts.push(`<p><strong>${p}</strong></p>`);
       continue;
     }
@@ -1943,8 +1949,8 @@ function formatExplanationInner(raw) {
   }
   let html = htmlParts.join("");
 
-  html = html.replace(/\x00IMG(\d+)\x00/g, (_, i) => imgTags[Number(i)]);
   html = html.replace(/\x00PRE(\d+)\x00/g, (_, i) => preTags[Number(i)]);
+  html = html.replace(/\x00IMG(\d+)\x00/g, (_, i) => imgTags[Number(i)]);
 
   // Consecutive reference links separated by only a space (common in
   // "References"/"Recommended Video" sections with several links in a row)
@@ -2084,6 +2090,21 @@ function fitTables() {
   });
 }
 window.addEventListener("resize", fitTables);
+// On laptops the timer follows the reader once the top line has scrolled away (timed mode).
+function floatTimer() {
+  const timer = document.getElementById("timerDisplay");
+  const marker = document.getElementById("progressCount");
+  const header = document.querySelector(".app-header");
+  if (!timer || !marker || !header) return;
+  const away = window.innerWidth >= 1100
+    && document.getElementById("view-test").classList.contains("active")
+    && document.getElementById("modeBadge").classList.contains("timed")
+    && marker.getBoundingClientRect().bottom < header.offsetHeight;
+  timer.classList.toggle("floating", away);
+  timer.style.top = away ? `${header.offsetHeight + 8}px` : "";
+}
+window.addEventListener("scroll", floatTimer, { passive: true });
+window.addEventListener("resize", floatTimer);
 // Pictures without a description get a short neutral one for screen readers.
 function describePictures(root) {
   root.querySelectorAll(".question-text img, .explanation-body img, .option-expl-text img").forEach((img) => {
