@@ -5688,7 +5688,7 @@
     "options": [
       {
         "id": "a",
-        "text": "A – 2 B – 3 C – 1 D – 4",
+        "text": "A – 2 B – 1 C – 3 D – 4",
         "explanation": "This is correct match. <a href=\"https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-visual-calculations-overview\" target=\"_blank\" rel=\"noopener\">Using visual calculations in Power BI Desktop - Power BI | Microsoft Learn</a> <img src=\"images/questions/m2-image42.png\" alt=\"\" /> <img src=\"images/questions/m2-image43.png\" alt=\"\" />"
       },
       {
@@ -5700,7 +5700,7 @@
     "correct": [
       "a"
     ],
-    "explanation": "A. Measures - Visual calculations offer similar simplicity to this\n\nB. Calculated columns - Visual calculations are easier to write and maintain than this\n\nC. Semantic model - Visual calculations avoid complexity of this\n\nD. Filter context - Visual calculations do not rely on this unless added to the visual\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/power-bi-visual-calculations/3-create-visual-calculations\" target=\"_blank\" rel=\"noopener\">Create visual calculations - Training | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/training/modules/power-bi-visual-calculations/2-understand-visual-calculations\" target=\"_blank\" rel=\"noopener\">Understand visual calculations - Training | Microsoft Learn</a>"
+    "explanation": "A. Measures - Visual calculations are easier to write and maintain than this\n\nB. Calculated columns - Visual calculations offer similar simplicity to this\n\nC. Semantic model - Visual calculations avoid complexity of this\n\nD. Filter context - Visual calculations do not rely on this unless added to the visual\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/power-bi-visual-calculations/3-create-visual-calculations\" target=\"_blank\" rel=\"noopener\">Create visual calculations - Training | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/training/modules/power-bi-visual-calculations/2-understand-visual-calculations\" target=\"_blank\" rel=\"noopener\">Understand visual calculations - Training | Microsoft Learn</a>"
   },
   {
     "id": "q172",
@@ -6105,7 +6105,7 @@
     "testSet": 4,
     "module": 2,
     "section": "Prepare data for analysis with Power BI",
-    "text": "Match each modeling feature with its correct description. Features: Configure table and column properties; Implement role-playing dimensions; Define a relationship's cardinality and cross-filter direction; Create a common date table; Identify use cases for calculated columns and calculated tables; Hide unused fields from report view. Descriptions: A. Adds semantic meaning, formatting, and metadata to improve usability and performance. B. Allows the same dimension table to serve multiple roles in the model (e.g., OrderDate, ShipDate). C. Controls how tables relate and how filters propagate between them. D. Enables time intelligence functions and consistent date filtering across reports. E. Used to add row-level logic or create new tables based on existing data. F. Reduces clutter and improves report performance by removing irrelevant fields.",
+    "text": "Match each modeling feature with its correct description. Features: 1. Configure table and column properties; 2. Implement role-playing dimensions; 3. Define a relationship's cardinality and cross-filter direction; 4. Create a common date table; 5. Identify use cases for calculated columns and calculated tables; 6. Hide unused fields from report view. Descriptions: A. Enables time intelligence functions and consistent date filtering across reports. B. Allows the same dimension table to serve multiple roles in the model (e.g., OrderDate, ShipDate). C. Controls how tables relate and how filters propagate between them. D. Adds semantic meaning, formatting, and metadata to improve usability and performance. E. Used to add row-level logic or create new tables based on existing data. F. Reduces clutter and improves report performance by removing irrelevant fields.",
     "options": [
       {
         "id": "a",
@@ -6192,7 +6192,7 @@
     "testSet": 7,
     "module": 2,
     "section": "Prepare data for analysis with Power BI",
-    "text": "Match each modeling concept with its correct description. Concepts: 1. Use surrogate keys for relationships 2. Normalize data into fact and dimension tables 3. Configure cardinality and cross-filter direction 4. Implement calculation groups 5. Use inactive relationships with USERELATIONSHIP 6. Apply object-level security (OLS). Descriptions: A. Replaces natural keys with integer-based keys to improve join performance. B. Organizes data into a star schema to reduce redundancy and improve query efficiency. C. Defines how filters propagate between tables and whether relationships are one-to-one or one-to-many. D. Enables reusable logic across multiple measures, such as time intelligence or formatting. E. Activates dormant relationships in DAX to support alternate filtering paths. F. Controls visibility of specific columns or tables based on user roles.",
+    "text": "Match each modeling concept with its correct description. Concepts: 1. Use surrogate keys for relationships 2. Normalize data into fact and dimension tables 3. Configure cardinality and cross-filter direction 4. Implement calculation groups 5. Use inactive relationships with USERELATIONSHIP 6. Apply object-level security (OLS). Descriptions: A. Controls visibility of specific columns or tables based on user roles. B. Replaces natural keys with integer-based keys to improve join performance. C. Organizes data into a star schema to reduce redundancy and improve query efficiency. D. Enables reusable logic across multiple measures, such as time intelligence or formatting. E. Defines how filters propagate between tables and whether relationships are one-to-one or one-to-many. F. Activates dormant relationships in DAX to support alternate filtering paths.",
     "options": [
       {
         "id": "a",
@@ -6588,7 +6588,7 @@
     "testSet": 7,
     "module": 2,
     "section": "Prepare data for analysis with Power BI",
-    "text": "Match each modeling technique with its correct description. Techniques: 1. Use role-based perspectives 2. Configure data categories for columns 3. Use composite keys in relationships 4. Mark a table as a date table 5. Apply summarization settings to columns 6. Use calculated columns for slicer compatibility. Descriptions: A. Limits visible fields for specific user roles to simplify report authoring. B. Controls how a column is interpreted (e.g., as an address, image URL, or web link) for visuals and tooltips. C. Creates a relationship using multiple columns when a single key is insufficient. D. Enables time intelligence functions like YTD and MTD by identifying the official date table. E. Allows columns to be summed, averaged, or counted automatically in visuals. F. Ensures slicers work properly when filtering based on derived or transformed values.",
+    "text": "Match each modeling technique with its correct description. Techniques: 1. Use role-based perspectives 2. Configure data categories for columns 3. Use composite keys in relationships 4. Mark a table as a date table 5. Apply summarization settings to columns 6. Use calculated columns for slicer compatibility. Descriptions: A. Enables time intelligence functions like YTD and MTD by identifying the official date table. B. Controls how a column is interpreted (e.g., as an address, image URL, or web link) for visuals and tooltips. C. Creates a relationship using multiple columns when a single key is insufficient. D. Limits visible fields for specific user roles to simplify report authoring. E. Allows columns to be summed, averaged, or counted automatically in visuals. F. Ensures slicers work properly when filtering based on derived or transformed values.",
     "options": [
       {
         "id": "a",
@@ -7626,7 +7626,7 @@
     "testSet": 12,
     "module": 3,
     "section": "Model data with Power BI",
-    "text": "Match the Visual Type with Its Description. Visual Types: A. Line chart; B. Stacked column chart; C. Area chart; D. Line and stacked column chart; E. Ribbon chart. Descriptions: 1. Ideal for showing trends and values over time. 2. Compares parts of a whole across time periods using stacked bars. 3. Shows cumulative values over time with emphasis on volume. 4. Combines trend lines with category breakdowns in columns. 5. Displays rank changes over time across categories.",
+    "text": "Match the Visual Type with Its Description. Visual Types: A. Line chart; B. Stacked column chart; C. Area chart; D. Line and stacked column chart; E. Ribbon chart. Descriptions: 1. Combines trend lines with category breakdowns in columns. 2. Displays rank changes over time across categories. 3. Shows cumulative values over time with emphasis on volume. 4. Ideal for showing trends and values over time. 5. Compares parts of a whole across time periods using stacked bars.",
     "options": [
       {
         "id": "a",
@@ -7636,7 +7636,7 @@
       {
         "id": "b",
         "text": "A - 4 B - 5 C - 3 D - 1 E - 2",
-        "explanation": "The Area chart shows cumulative values over time with an emphasis on volume, matching the description \"Shows cumulative values over time with emphasis on volume.\" The Ribbon chart combines trend lines with category breakdowns in columns, which fits the description \"Combines trend lines with category breakdowns in columns.\""
+        "explanation": "The Area chart shows cumulative values over time with an emphasis on volume, matching the description \"Shows cumulative values over time with emphasis on volume.\" The Line and stacked column chart combines trend lines with category breakdowns in columns, which fits the description \"Combines trend lines with category breakdowns in columns.\""
       }
     ],
     "correct": [
@@ -8286,7 +8286,7 @@
     "testSet": 7,
     "module": 3,
     "section": "Model data with Power BI",
-    "text": "Match the Filter Type with Its Example or Use Case. Filter Types: 1. Automatic filters 2. Manual filters 3. Include/Exclude filters 4. Drill-down filters 5. Cross-drill filters 6. Drillthrough filters. Use Cases / Examples: A. Clicking a bar in a chart filters other visuals automatically. B. Set by the report designer in the Filters pane to show only FY2025 data. C. Right-click a data point and choose \"Exclude\" to remove it from the visual. D. Clicking on a year in a column chart drills down to quarters. E. Not supported directly as a filter type; handled through interactions, not filter settings. F. Right-click a product name and drill through to a detailed product page.",
+    "text": "Match the Filter Type with Its Example or Use Case. Filter Types: 1. Automatic filters 2. Manual filters 3. Include/Exclude filters 4. Drill-down filters 5. Cross-drill filters 6. Drillthrough filters. Use Cases / Examples: A. Clicking on a year in a column chart drills down to quarters. B. Right-click a product name and drill through to a detailed product page. C. Clicking a bar in a chart filters other visuals automatically. D. Right-click a data point and choose \"Exclude\" to remove it from the visual. E. Set by the report designer in the Filters pane to show only FY2025 data. F. Not supported directly as a filter type; handled through interactions, not filter settings.",
     "options": [
       {
         "id": "a",
@@ -16089,7 +16089,7 @@
     "testSet": 7,
     "module": 5,
     "section": "Manage and secure Power BI",
-    "text": "Match each advanced modeling concept with its correct definition. Concepts: A. Calculation Group; B. Composite Model; C. Aggregation Table; D. Auto Date/Time; E. Bidirectional Filtering; F. Query Reduction. Definitions: 1. Enables reuse of DAX logic across multiple measures. 2. Allows combining Import and DirectQuery sources in one model. 3. Improves performance by summarizing detailed data. 4. Automatically creates hidden date tables for time intelligence. 5. Allows filters to flow in both directions between related tables. 6. Minimizes the number of queries sent to the data source.",
+    "text": "Match each advanced modeling concept with its correct definition. Concepts: A. Calculation Group; B. Composite Model; C. Aggregation Table; D. Auto Date/Time; E. Bidirectional Filtering; F. Query Reduction. Definitions: 1. Allows combining Import and DirectQuery sources in one model. 2. Enables reuse of DAX logic across multiple measures. 3. Improves performance by summarizing detailed data. 4. Automatically creates hidden date tables for time intelligence. 5. Allows filters to flow in both directions between related tables. 6. Minimizes the number of queries sent to the data source.",
     "options": [
       {
         "id": "a",
@@ -16435,7 +16435,7 @@
     "testSet": 5,
     "module": 5,
     "section": "Manage and secure Power BI",
-    "text": "Match each AI-powered feature with its correct description. Features: Q&A; Quick Insights; Key Influencers; Decomposition Tree; Smart Narratives; AI Insights. Descriptions: A. Allows users to type natural language questions to create visuals and answers. B. Uses statistical analysis to surface the factors that most affect a selected metric. C. Provides an interactive visual that breaks a measure into nested categories for exploration. D. Automatically generates written explanations and summaries of report data. E. Scans a dataset to detect patterns, outliers, and trends, then presents findings. F. Enables execution of Azure Machine Learning models and cognitive services on datasets.",
+    "text": "Match each AI-powered feature with its correct description. Features: 1. Q&A; 2. Quick Insights; 3. Key Influencers; 4. Decomposition Tree; 5. Smart Narratives; 6. AI Insights. Descriptions: A. Automatically generates written explanations and summaries of report data. B. Uses statistical analysis to surface the factors that most affect a selected metric. C. Provides an interactive visual that breaks a measure into nested categories for exploration. D. Allows users to type natural language questions to create visuals and answers. E. Enables execution of Azure Machine Learning models and cognitive services on datasets. F. Scans a dataset to detect patterns, outliers, and trends, then presents findings.",
     "options": [
       {
         "id": "a",
@@ -17120,7 +17120,7 @@
       {
         "id": "c",
         "text": "A - 3 B - 4 C - 1 D - 2",
-        "explanation": "A. ALL Explanation: ALL clears filters from a column or table, showing everything regardless of current filter context. Tip: ALL = “reset everything.” B. ALLEXCEPT Explanation: ALLEXCEPT clears filters but keeps the ones you specify. For example, you can remove all filters except Product[Category]. Tip: ALLEXCEPT = “clear all, except chosen columns.” C. ALLSELECTED Explanation: ALLSELECTED clears filters but respects user selections in visuals. Useful for measures that need to consider slicer context. Tip: ALLSELECTED = “respect what the user picked.” D. ALLCROSSFILTERED Explanation: ALLCROSSFILTERED clears filters from both sides of a relationship, ignoring crossfiltering between related tables. Tip: ALLCROSSFILTERED = “break the relationship filters.”"
+        "explanation": "A. ALL Explanation: ALL clears filters from a column or table, showing everything regardless of current filter context. Tip: ALL = “reset everything.” B. ALLEXCEPT Explanation: ALLEXCEPT clears filters but keeps the ones you specify. For example, you can remove all filters except Product[Category]. Tip: ALLEXCEPT = “clear all, except chosen columns.” C. ALLSELECTED Explanation: ALLSELECTED clears filters but respects user selections in visuals. Useful for measures that need to consider slicer context. Tip: ALLSELECTED = “respect what the user picked.” D. ALLCROSSFILTERED Explanation: ALLCROSSFILTERED clears all filters that are applied to a table, including filters that arrive through relationships. Tip: ALLCROSSFILTERED = “break the relationship filters.”"
       }
     ],
     "correct": [
