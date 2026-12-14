@@ -1239,10 +1239,23 @@ function formatTrueFalseOptionTextInner(text) {
   const pairs = [...clean.matchAll(pairRe)];
   if (
     pairs.length >= 2 &&
-    pairs.every((m) => /\d/.test(m[1]) !== /\d/.test(m[2])) &&
+    // one letter and one number, or two numbers where the left ones count 1, 2, 3
+    (pairs.every((m) => /\d/.test(m[1]) !== /\d/.test(m[2])) ||
+      pairs.every((m, i) => Number(m[1]) === i + 1 && /^\d+$/.test(m[2]))) &&
     !clean.replace(pairRe, "").replace(/[\s,;.]/g, "")
   ) {
     return pairs.map((m) => `<div class="match-line"><strong>${m[1]}.</strong> ${m[2]}</div>`).join("");
+  }
+
+  // "1. Dashboard 2. Report 3. Report": each numbered answer on its own line.
+  const numbered = [...clean.matchAll(/(?:^|\s)(\d{1,2})\.\s+/g)];
+  if (numbered.length >= 2 && numbered[0].index === 0 && numbered.every((m, i) => Number(m[1]) === i + 1)) {
+    return numbered
+      .map((m, i) => {
+        const end = i + 1 < numbered.length ? numbered[i + 1].index : clean.length;
+        return `<div class="match-line"><strong>${m[1]}.</strong> ${clean.slice(m.index + m[0].length, end).trim()}</div>`;
+      })
+      .join("");
   }
 
   // Same idea, but the bare answer key is space-separated pairs like
@@ -1601,7 +1614,7 @@ function groupKeepInMindList(paragraphs, startIndex, isBoundary) {
         desc.push(paragraphs[j]);
         j++;
       }
-      items.push(`<li><strong>${numTitle[1]}</strong>${bulletBody(desc)}</li>`);
+      items.push(`<li><strong>${numTitle[1]}</strong>${desc.length ? `<br>${joinLines(desc)}` : ""}</li>`);
       continue;
     }
     // Same idea, but the title is a bare "Term:" line by itself (nothing
@@ -1748,12 +1761,17 @@ function formatExplanationInner(raw) {
   // Break known section headers onto their OWN isolated paragraph (blank line on both
   // sides) so they render as sub-headings rather than getting merged into body text.
   const headerNames = new Set(EXPL_HEADERS.map((h) => h.replace(/:$/, "")));
+  // a letter or number marker at the start of a line, such as "F. " or "5. "
+  const LIST_MARKER = "(?<![^\\n])(?:[A-H]|\\d{1,2})\\.[ \\t]+";
   EXPL_HEADERS.forEach((h) => {
     const insert = `\n\n${h.replace(/:$/, "")}\n\n`;
     // These two words also turn up inside ordinary sentences.
     if (h === "DAX:") text = text.replace(/(^|\n|[.?!]\s+)DAX:/g, (_, lead) => lead + insert);
     else if (h === "Behavior:") text = text.replace(/(^|\n)Behavior:/g, (_, lead) => lead + insert);
-    else text = text.split(h).join(insert);
+    else {
+      const word = h.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      text = text.replace(new RegExp(`(?<!${LIST_MARKER})${word}`, "g"), () => insert);
+    }
   });
 
   // Same idea for headers with variable trailing content ("Advantages of Using
@@ -1761,7 +1779,10 @@ function formatExplanationInner(raw) {
   // wrapped in a \x02...\x02 sentinel since the captured text varies per match
   // and can't be looked up in the fixed headerNames set below.
   EXPL_HEADER_PATTERNS.forEach((re) => {
-    text = text.replace(re, (m) => `\n\n\x02${m.trim()}\x02\n\n`);
+    text = text.replace(re, (m, ...rest) => {
+      const at = rest[rest.length - 2];
+      return new RegExp(`${LIST_MARKER}$`).test(text.slice(0, at)) ? m : `\n\n\x02${m.trim()}\x02\n\n`;
+    });
   });
 
   // A source header like "Why the other options are incorrect:" has its
