@@ -5688,19 +5688,19 @@
     "options": [
       {
         "id": "a",
-        "text": "A – 2 B – 1 C – 3 D – 4",
+        "text": "A – 2 B – 1 C – 4 D – 3",
         "explanation": "This is correct match. <a href=\"https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-visual-calculations-overview\" target=\"_blank\" rel=\"noopener\">Using visual calculations in Power BI Desktop - Power BI | Microsoft Learn</a> <img src=\"images/questions/m2-image42.png\" alt=\"\" /> <img src=\"images/questions/m2-image43.png\" alt=\"\" />"
       },
       {
         "id": "b",
-        "text": "A - 1 B - 2 C - 3 D - 4",
+        "text": "A - 1 B - 2 C - 4 D - 3",
         "explanation": "This is incorrect match."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "A. Measures - Visual calculations are easier to write and maintain than this\n\nB. Calculated columns - Visual calculations offer similar simplicity to this\n\nC. Semantic model - Visual calculations avoid complexity of this\n\nD. Filter context - Visual calculations do not rely on this unless added to the visual\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/power-bi-visual-calculations/3-create-visual-calculations\" target=\"_blank\" rel=\"noopener\">Create visual calculations - Training | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/training/modules/power-bi-visual-calculations/2-understand-visual-calculations\" target=\"_blank\" rel=\"noopener\">Understand visual calculations - Training | Microsoft Learn</a>"
+    "explanation": "A. Measures - Visual calculations are easier to write and maintain than this\n\nB. Calculated columns - Visual calculations offer similar simplicity to this\n\nC. Semantic model - Visual calculations do not rely on this unless added to the visual\n\nD. Filter context - Visual calculations avoid complexity of this\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/power-bi-visual-calculations/3-create-visual-calculations\" target=\"_blank\" rel=\"noopener\">Create visual calculations - Training | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/training/modules/power-bi-visual-calculations/2-understand-visual-calculations\" target=\"_blank\" rel=\"noopener\">Understand visual calculations - Training | Microsoft Learn</a>"
   },
   {
     "id": "q172",
