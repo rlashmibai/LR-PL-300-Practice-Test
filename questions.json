@@ -79,7 +79,7 @@
     "correct": [
       "b"
     ],
-    "explanation": "Exam Tips: Remember the distinction: Power BI Service - Cloud-based report publishing and collaboration Power BI Report Server - On-premises report hosting and management If a question specifically mentions: on-premises internal infrastructure local servers compliance restrictions no cloud hosting the correct answer is usually: Power BI Report Server Overall Explanation You can publish your Power BI reports to an on-premises location using the Power BI Report Server. Power BI Report Server is a reporting platform that provides a secure and reliable way to publish and share your Power BI reports with others. <img src=\"images/questions/m1-image1.png\" alt=\"\" /> To publish your Power BI reports to the Power BI Report Server, you will need to: Install Power BI Report Server on your on-premises server. Create a Power BI Report Server instance. Configure Power BI Report Server to connect to your Power BI data sources. Publish your Power BI reports to the Power BI Report Server. Once you have published your Power BI reports to the Power BI Report Server, other users in your company will be able to access them through a web portal. Difference between Power BI Service & Power BI Report Server: <img src=\"images/questions/m1-image2.png\" alt=\"\" />\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/power-bi/report-server/get-started\" target=\"_blank\" rel=\"noopener\">What is a Power BI Report Server? - Power BI | Microsoft Learn</a>"
+    "explanation": "Exam Tips:\n\nRemember the distinction:\n\nPower BI Service - Cloud-based report publishing and collaboration\n\nPower BI Report Server - On-premises report hosting and management\n\nIf a question specifically mentions:\n\non-premises\n\ninternal infrastructure\n\nlocal servers\n\ncompliance restrictions\n\nno cloud hosting\n\nthe correct answer is usually: Power BI Report Server\n\nOverall Explanation\n\nYou can publish your Power BI reports to an on-premises location using the Power BI Report Server. Power BI Report Server is a reporting platform that provides a secure and reliable way to publish and share your Power BI reports with others. <img src=\"images/questions/m1-image1.png\" alt=\"\" /> To publish your Power BI reports to the Power BI Report Server, you will need to:\n\nInstall Power BI Report Server on your on-premises server.\n\nCreate a Power BI Report Server instance.\n\nConfigure Power BI Report Server to connect to your Power BI data sources.\n\nPublish your Power BI reports to the Power BI Report Server. Once you have published your Power BI reports to the Power BI Report Server, other users in your company will be able to access them through a web portal.\n\nDifference between Power BI Service & Power BI Report Server: \n\n<table class=\"expl-table\"><thead><tr><th>Feature</th><th>Power BI Report Server</th><th>Power BI service</th></tr></thead><tbody><tr><td>Deployment</td><td>On-premises or hosted cloud</td><td>Cloud</td></tr><tr><td>Create Power BI reports in Power BI Desktop</td><td>Yes</td><td>Yes</td></tr><tr><td>Create Power BI reports in the browser</td><td>No</td><td>Yes</td></tr><tr><td>Paginated reports</td><td>Yes</td><td>Yes</td></tr><tr><td>Row-level security</td><td>Yes</td><td>Yes</td></tr><tr><td>Power BI mobile apps</td><td>Yes</td><td>Yes</td></tr><tr><td>Dashboards</td><td>No</td><td>Yes</td></tr><tr><td>Distribute groups of reports using apps</td><td>No</td><td>Yes</td></tr><tr><td>Real-time streaming</td><td>No</td><td>Yes</td></tr></tbody></table>\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/power-bi/report-server/get-started\" target=\"_blank\" rel=\"noopener\">What is a Power BI Report Server? - Power BI | Microsoft Learn</a>"
   },
   {
     "id": "q4",
@@ -457,7 +457,7 @@
       {
         "id": "a",
         "text": "1. No 2. No",
-        "explanation": "The Power BI published app is stored within the Team site so that others can install it. - No Published apps are stored and managed in the Power BI Service workspaces, not directly in a Team site. Users install them from the Power BI Service. One of the other project managers installs and modifies a dashboard within the Power BI published app. The changes are automatically made to the originally published app. - No Changes made locally by another user do not update the original published app. Only the app owner or workspace admin can republish updates to the app. Ref: <a href=\"https://learn.microsoft.com/en-us/power-bi/explore-reports/end-user-app-view\" target=\"_blank\" rel=\"noopener\">Install and Use Power BI Apps - Power BI | Microsoft Learn</a>"
+        "explanation": "The Power BI published app is stored within the Team site so that others can install it. - No Published apps are stored and managed in the Power BI Service workspaces, not directly in a Team site. Users install them from the Power BI Service. One of the other project managers installs and modifies a dashboard within the Power BI published app. The changes are automatically made to the originally published app. - No Changes made locally by another user do not update the original published app. Workspace Admins and Members can update and republish the app, and Contributors can if a workspace Admin allows it. Ref: <a href=\"https://learn.microsoft.com/en-us/power-bi/explore-reports/end-user-app-view\" target=\"_blank\" rel=\"noopener\">Install and Use Power BI Apps - Power BI | Microsoft Learn</a>"
       },
       {
         "id": "b",
@@ -468,7 +468,7 @@
     "correct": [
       "a"
     ],
-    "explanation": "The Power BI published app is stored within the Team site so that others can install it.\n\nAnswer: No Explanation: Power BI published apps are stored within the Power BI service, not directly within a Team site. When you publish an app, it is available within Power BI’s Apps section, where users with the appropriate permissions can install and access the reports. The app does not get installed via a SharePoint Team site.\n\nOne of the other project managers installs and modifies a dashboard within the Power BI published app. The changes are automatically made to the originally published app.\n\nAnswer: No Explanation: When a project manager installs a published app, they receive a read-only version of the app’s content. Any modifications made by the user will not automatically reflect in the originally published app. The original app remains unchanged unless an admin or author updates and republishes it. Users can create personalized views, but those changes are private and do not modify the published app for others.\n\nKeep in Mind:\n\nQ: Is a Power BI published app stored within a SharePoint Team site?\n\nA: No. Power BI published apps are stored within the Power BI service, not directly in a Team site. When an app is published, it appears in the Apps section of Power BI, where users with permissions can install and access it. It is not distributed or installed via SharePoint.\n\nQ: Can users install a Power BI app from a Team site?\n\nA: No. Apps must be installed from the Power BI service. Example: A user must go to the Power BI workspace or Apps section to install the app, not from a SharePoint link.\n\nQ: If a project manager installs and modifies a dashboard within a published app, are the changes reflected in the original app?\n\nA: No. Installed apps are read-only, and any changes made by the user are private and do not affect the original published app. Only the app author or admin can update the original app by republishing it.\n\nQ: Can users personalize views within a published Power BI app?\n\nA: Yes. Users can create personalized views, but these changes are local and do not impact the shared app content.\n\nQ: Who can update the content of a published Power BI app?\n\nA: Only the app author or workspace admin can modify and republish the app to reflect changes for all users.\n\nQ: What happens when an app is republished in Power BI?\n\nA: The updated content replaces the previous version for all users who have installed the app, ensuring consistency across the organization.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-distribute-apps\" target=\"_blank\" rel=\"noopener\">Publish an app in Power BI - Power BI | Microsoft Learn</a> Recommended YouTube Video(s) <a href=\"https://www.youtube.com/watch?v=fmyuQ2Q1HN4\" target=\"_blank\" rel=\"noopener\">How to create APPS to DISTRIBUTE Reports Dashboards AND MORE // Beginners Guide to Power BI 2022</a>"
+    "explanation": "The Power BI published app is stored within the Team site so that others can install it.\n\nAnswer: No Explanation: Power BI published apps are stored within the Power BI service, not directly within a Team site. When you publish an app, it is available within Power BI’s Apps section, where users with the appropriate permissions can install and access the reports. The app does not get installed via a SharePoint Team site.\n\nOne of the other project managers installs and modifies a dashboard within the Power BI published app. The changes are automatically made to the originally published app.\n\nAnswer: No Explanation: When a project manager installs a published app, they receive a read-only version of the app’s content. Any modifications made by the user will not automatically reflect in the originally published app. The original app remains unchanged unless someone with the right workspace role updates and republishes it. Users can create personalized views, but those changes are private and do not modify the published app for others.\n\nKeep in Mind:\n\nQ: Is a Power BI published app stored within a SharePoint Team site?\n\nA: No. Power BI published apps are stored within the Power BI service, not directly in a Team site. When an app is published, it appears in the Apps section of Power BI, where users with permissions can install and access it. It is not distributed or installed via SharePoint.\n\nQ: Can users install a Power BI app from a Team site?\n\nA: No. Apps must be installed from the Power BI service. Example: A user must go to the Power BI workspace or Apps section to install the app, not from a SharePoint link.\n\nQ: If a project manager installs and modifies a dashboard within a published app, are the changes reflected in the original app?\n\nA: No. Installed apps are read-only, and any changes made by the user are private and do not affect the original published app. Only people with the right workspace role can update the original app by republishing it.\n\nQ: Can users personalize views within a published Power BI app?\n\nA: Yes. Users can create personalized views, but these changes are local and do not impact the shared app content.\n\nQ: Who can update the content of a published Power BI app?\n\nA: Workspace Admins and Members can modify and republish the app, and Contributors can if a workspace Admin allows it.\n\nQ: What happens when an app is republished in Power BI?\n\nA: The updated content replaces the previous version for all users who have installed the app, ensuring consistency across the organization.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-distribute-apps\" target=\"_blank\" rel=\"noopener\">Publish an app in Power BI - Power BI | Microsoft Learn</a> Recommended YouTube Video(s) <a href=\"https://www.youtube.com/watch?v=fmyuQ2Q1HN4\" target=\"_blank\" rel=\"noopener\">How to create APPS to DISTRIBUTE Reports Dashboards AND MORE // Beginners Guide to Power BI 2022</a>"
   },
   {
     "id": "q16",
@@ -865,13 +865,13 @@
       },
       {
         "id": "c",
-        "text": "C. Q&A (Natural Language Queries)",
-        "explanation": "Q&A (Natural Language Queries) in Power BI allows users to ask questions in natural language and receive instant answers based on AI-powered algorithms. It uses machine learning to understand user queries and provide relevant insights from the data."
+        "text": "C. Key Influencers visual",
+        "explanation": "The Key influencers visual helps report consumers understand the factors that drive a metric. By using AI, Power BI analyzes the data, ranks the factors that matter, and presents them as key influencers."
       },
       {
         "id": "d",
-        "text": "D. Smart Narrative",
-        "explanation": "Smart Narrative in Power BI uses AI to automatically generate narratives that explain the insights and trends in the data. It helps users understand the story behind the data and communicate findings effectively."
+        "text": "D. Narrative (smart narrative) visual",
+        "explanation": "The narrative (smart narrative) visual in Power BI uses AI to automatically generate narratives that explain the insights and trends in the data. It helps users understand the story behind the data and communicate findings effectively."
       },
       {
         "id": "e",
@@ -1730,7 +1730,7 @@
     "correct": [
       "d"
     ],
-    "explanation": "The correct answer is Buttons.\n\nUsing buttons in Power BI lets you create reports that behave like apps, and thereby, create an engaging environment so users can hover, click, and further interact with Power BI content.\n\nYou can add buttons to reports in the Power BI Desktop and in the Power BI service.\n\nWhen you share your reports in the Power BI service, they provide an app-like experience for your users.\n\nTo create a button in Power BI Desktop, on the Insert ribbon, select Buttons and a drop-down menu appears, where you can select the button you want from a collection of options, as shown in the following image.\n\n<img src=\"images/questions/m1-image41.png\" alt=\"\" />\n\nIn the scenario you described, you could use buttons to allow the sales representatives to do things like:\n\nNavigate to different pages in the report\n\nRun a query to filter the data\n\nDownload a file with the data\n\nShare the report with others\n\nKeep in Mind:\n\nQ: How can buttons be used for navigation in Power BI?\n\nA: Buttons can link to different report pages or sections, allowing users to switch views easily.\n\nQ: What is the drill-through functionality with buttons?\n\nA: Buttons can trigger drill-through actions, letting users explore detailed data related to a selected category or data point.\n\nQ: Can buttons be used to apply filters in Power BI?\n\nA: Yes, buttons can apply or clear filters, helping users focus on specific data subsets or time periods.\n\nQ: What role do bookmarks play with buttons?\n\nA: Buttons can activate bookmarks to control the visibility and state of visuals, enabling interactive storytelling.\n\nQ: How can buttons help reset filters?\n\nA: Buttons can be configured to clear all filters, giving users a clean starting point for analysis.\n\nQ: Can buttons trigger custom actions in Power BI?\n\nA: Yes, buttons can be set up to perform actions like exporting data, sending emails, or opening external websites.\n\nQ: How are buttons used for parameter selection?\n\nA: Buttons can let users choose parameters that affect the data shown or the appearance of visuals.\n\nQ: Can buttons control visual interactions?\n\nA: Yes, buttons can toggle visibility, highlight visuals, or manage how visuals interact with each other.\n\nQ: Can buttons trigger custom calculations?\n\nA: Buttons can activate specific measures or calculations, allowing users to perform targeted analysis.\n\nQ: Are buttons useful for linking to external resources?\n\nA: Absolutely. they can direct users to documentation, tutorials, or external websites for more information.\n\nQ: What is a toggle switch button in Power BI?\n\nA: A button that shows or hides elements like tooltips, legends, or additional data layers.\n\nQ: Can buttons control animations in reports?\n\nA: Yes, buttons can be used to play or pause dynamic visuals or transitions.\n\nQ: How can buttons enable report downloads?\n\nA: Buttons can be linked to actions that allow users to download reports as PDF or PowerPoint files.\n\nQ: Are buttons useful in Power BI Embedded scenarios?\n\nA: Yes, they can trigger custom actions like submitting data or saving changes within embedded applications.\n\nQ: What is custom interactivity with buttons?\n\nA: Buttons allow designers to create tailored user experiences by controlling visuals, actions, and navigation.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-buttons?tabs=powerbi-desktop\" target=\"_blank\" rel=\"noopener\">Create buttons in Power BI reports - Power BI | Microsoft Learn</a>"
+    "explanation": "The correct answer is Buttons.\n\nUsing buttons in Power BI lets you create reports that behave like apps, and thereby, create an engaging environment so users can hover, click, and further interact with Power BI content.\n\nYou can add buttons to reports in the Power BI Desktop and in the Power BI service.\n\nWhen you share your reports in the Power BI service, they provide an app-like experience for your users.\n\nTo create a button in Power BI Desktop, on the Insert ribbon, select Buttons and a drop-down menu appears, where you can select the button you want from a collection of options, as shown in the following image.\n\n<img src=\"images/questions/m1-image41.png\" alt=\"\" />\n\nIn the scenario you described, you could use buttons to allow the sales representatives to do things like:\n\nNavigate to different pages in the report\n\nApply or clear all slicers\n\nOpen a bookmarked view of the report\n\nDrill through to a detail page\n\nKeep in Mind:\n\nQ: How can buttons be used for navigation in Power BI?\n\nA: Buttons can link to different report pages or sections, allowing users to switch views easily.\n\nQ: What is the drill-through functionality with buttons?\n\nA: Buttons can trigger drill-through actions, letting users explore detailed data related to a selected category or data point.\n\nQ: Can buttons be used to apply filters in Power BI?\n\nA: Yes, buttons can apply or clear filters, helping users focus on specific data subsets or time periods.\n\nQ: What role do bookmarks play with buttons?\n\nA: Buttons can activate bookmarks to control the visibility and state of visuals, enabling interactive storytelling.\n\nQ: How can buttons help reset filters?\n\nA: Buttons can be configured to clear all filters, giving users a clean starting point for analysis.\n\nQ: Can buttons trigger custom actions in Power BI?\n\nA: A button runs one of the built-in actions, such as Back, Bookmark, Drillthrough, Page navigation, Web URL or Apply all slicers. A Web URL action opens a website. A data function action can run custom code, for example to write data back or post a notification.\n\nQ: How are buttons used for parameter selection?\n\nA: Parameters are usually selected with a slicer, for example a field parameter. Buttons are not the control used to choose parameter values.\n\nQ: Can buttons control visual interactions?\n\nA: Buttons can activate bookmarks that change which visuals are visible. How visuals filter or highlight each other is set with Edit interactions.\n\nQ: Can buttons trigger custom calculations?\n\nA: A button does not run a calculation itself. It can activate a bookmark that shows visuals built on the measures you want.\n\nQ: Are buttons useful for linking to external resources?\n\nA: Absolutely. they can direct users to documentation, tutorials, or external websites for more information.\n\nQ: What is a toggle switch button in Power BI?\n\nA: Power BI has no separate toggle switch button type. A show or hide switch is built with two bookmarks and buttons.\n\nQ: Can buttons control animations in reports?\n\nA: There is no button action that plays or pauses animations.\n\nQ: How can buttons enable report downloads?\n\nA: There is no button action that downloads a report. To get a PDF or PowerPoint file, readers use the Export menu in the Power BI service.\n\nQ: Are buttons useful in Power BI Embedded scenarios?\n\nA: Yes, they can trigger custom actions like submitting data or saving changes within embedded applications.\n\nQ: What is custom interactivity with buttons?\n\nA: Buttons allow designers to create tailored user experiences by controlling visuals, actions, and navigation.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-buttons?tabs=powerbi-desktop\" target=\"_blank\" rel=\"noopener\">Create buttons in Power BI reports - Power BI | Microsoft Learn</a>"
   },
   {
     "id": "q52",
@@ -2128,7 +2128,7 @@
     "correct": [
       "b"
     ],
-    "explanation": "The correct answer is Slicers. The tool you would use to allow report readers to view your bar chart for any chosen year is Slicers.\n\nThe other options are not suitable:\n\nConditional formatting: Conditional formatting is used to apply formatting changes to visuals based on specific conditions or rules. It doesn't provide interactivity for selecting a specific year.\n\nTreemap: A tree map is a visualization type, not a tool for user interactivity to select a specific year.\n\nZ-order: Z-order refers to the order in which visuals are layered on a report canvas and does not provide functionality for selecting a specific year.\n\nSlicers, allows you to create a user-friendly filtering mechanism that lets report readers choose a specific year to view in your bar chart, providing interactivity and control over the data displayed.\n\n<img src=\"images/questions/m1-image54.png\" alt=\"\" />\n\nFeatures:\n\nFiltering: Slicers allow you to filter data in your report. You can choose specific values from a list to focus on the data that matters most.\n\nUser-Friendly: They are like interactive buttons or dropdown menus, making it easy for anyone to filter data without technical skills.\n\nMultiple Selections: Depending on the slicer type, you can select one or multiple items simultaneously for more advanced filtering.\n\nFunctionalities:\n\nSingle Select Slicers: These slicers let you pick just one item from the list, which is useful for isolating specific categories or data points.\n\nMulti-Select Slicers: With these, you can select multiple items at once, allowing you to compare and analyze several categories or data points together.\n\nSearch and Type-Ahead: Slicers often include search bars or type-ahead functionality, making it easier to find and select items, especially in long lists.\n\nSync Across Visuals: You can link slicers to multiple visuals in your report so that when you make a selection, all related visuals update accordingly.\n\nUse Cases:\n\nFilter by Date: Use slicers to filter data by specific time periods, like days, months, or years, making it easy to see trends over time.\n\nCategory Filtering: Analyze data for specific categories, such as products, regions, or customer groups, by selecting them from slicer lists.\n\nComparative Analysis: Multi-select slicers help you compare different categories or items side by side, aiding in decision-making.\n\nDrill-Down: Start with high-level data and drill down to more detailed information using slicers to explore data hierarchies.\n\nIn simple terms, slicers are like interactive buttons that let you choose what data you want to see in your reports. You can pick one or multiple items to filter your visuals, making it easier to analyze and understand your data. They're great for exploring, comparing, and focusing on specific aspects of your information.\n\n<img src=\"images/questions/m1-image55.png\" alt=\"\" />\n\nHow to Add a Slicer:\n\nOpen Power BI Desktop.\n\nClick on the \"Visualizations\" pane.\n\nSelect \"Slicer\".\n\nChoose \"Year\" as the field to filter.\n\nAdjust slicer settings to allow users to pick a specific year.\n\nExam Tips: For the PL-300 exam, focus on: Understanding slicers and their role in interactive reporting. Best practices for enabling data filtering in Power BI dashboards. Differences between slicers and other Power BI tools like filters and conditional formatting.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-slicers?tabs=powerbi-desktop\" target=\"_blank\" rel=\"noopener\">Slicers in Power BI - Power BI | Microsoft Learn</a> <a href=\"https://www.youtube.com/watch?v=xy9nmSQeUWg&t=18s\" target=\"_blank\" rel=\"noopener\">Build a Slicer Panel in Power BI and take it to the next level (2019) - YouTube</a> <a href=\"https://www.youtube.com/watch?v=NA2wlqfjX34\" target=\"_blank\" rel=\"noopener\">Power BI slicers vs the filter pane (2021) - YouTube</a>"
+    "explanation": "The correct answer is Slicers. The tool you would use to allow report readers to view your bar chart for any chosen year is Slicers.\n\nThe other options are not suitable:\n\nConditional formatting: Conditional formatting is used to apply formatting changes to visuals based on specific conditions or rules. It doesn't provide interactivity for selecting a specific year.\n\nTreemap: A tree map is a visualization type, not a tool for user interactivity to select a specific year.\n\nZ-order: Z-order refers to the order in which visuals are layered on a report canvas and does not provide functionality for selecting a specific year.\n\nSlicers, allows you to create a user-friendly filtering mechanism that lets report readers choose a specific year to view in your bar chart, providing interactivity and control over the data displayed.\n\nFeatures:\n\nFiltering: Slicers allow you to filter data in your report. You can choose specific values from a list to focus on the data that matters most.\n\nUser-Friendly: They are like interactive buttons or dropdown menus, making it easy for anyone to filter data without technical skills.\n\nMultiple Selections: Depending on the slicer type, you can select one or multiple items simultaneously for more advanced filtering.\n\nFunctionalities:\n\nSingle Select Slicers: These slicers let you pick just one item from the list, which is useful for isolating specific categories or data points.\n\nMulti-Select Slicers: With these, you can select multiple items at once, allowing you to compare and analyze several categories or data points together.\n\nSearch and Type-Ahead: Slicers often include search bars or type-ahead functionality, making it easier to find and select items, especially in long lists.\n\nSync Across Visuals: You can link slicers to multiple visuals in your report so that when you make a selection, all related visuals update accordingly.\n\nUse Cases:\n\nFilter by Date: Use slicers to filter data by specific time periods, like days, months, or years, making it easy to see trends over time.\n\nCategory Filtering: Analyze data for specific categories, such as products, regions, or customer groups, by selecting them from slicer lists.\n\nComparative Analysis: Multi-select slicers help you compare different categories or items side by side, aiding in decision-making.\n\nDrill-Down: Start with high-level data and drill down to more detailed information using slicers to explore data hierarchies.\n\nIn simple terms, slicers are like interactive buttons that let you choose what data you want to see in your reports. You can pick one or multiple items to filter your visuals, making it easier to analyze and understand your data. They're great for exploring, comparing, and focusing on specific aspects of your information.\n\n<table class=\"expl-table\"><thead><tr><th></th><th>Slicers</th><th>Filters pane</th></tr></thead><tbody><tr><td>Where it is</td><td>On the report canvas</td><td>A pane along the right side of the report canvas</td></tr><tr><td>What it applies to</td><td>By default, all other visuals on the page</td><td>A visual, a page or the whole report</td></tr><tr><td>Report readers</td><td>Filter data without opening the Filters pane</td><td>Can use filters in Reading view</td></tr><tr><td>More than one page</td><td>Use it on several pages with Sync slicers</td><td>Report-level filters apply to all pages</td></tr></tbody></table>\n\nHow to Add a Slicer:\n\nOpen Power BI Desktop.\n\nClick on the \"Visualizations\" pane.\n\nSelect \"Slicer\".\n\nChoose \"Year\" as the field to filter.\n\nAdjust slicer settings to allow users to pick a specific year.\n\nExam Tips: For the PL-300 exam, focus on: Understanding slicers and their role in interactive reporting. Best practices for enabling data filtering in Power BI dashboards. Differences between slicers and other Power BI tools like filters and conditional formatting.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-slicers?tabs=powerbi-desktop\" target=\"_blank\" rel=\"noopener\">Slicers in Power BI - Power BI | Microsoft Learn</a> <a href=\"https://www.youtube.com/watch?v=xy9nmSQeUWg&t=18s\" target=\"_blank\" rel=\"noopener\">Build a Slicer Panel in Power BI and take it to the next level (2019) - YouTube</a> <a href=\"https://www.youtube.com/watch?v=NA2wlqfjX34\" target=\"_blank\" rel=\"noopener\">Power BI slicers vs the filter pane (2021) - YouTube</a>"
   },
   {
     "id": "q64",
@@ -2485,23 +2485,23 @@
     "testSet": 3,
     "module": 1,
     "section": "Get started with Microsoft data analytics",
-    "text": "Match the correct definition of the errors you encounter while importing data into Power BI. Errors: Query Timeout; Timeout expired; Couldn't find data; Could not find the file; Data Type errors. Definitions: 1. Hardware resources are being constrained by concurrent users using the same data. 2. Indicates you pulled too much data according to your org policy. 3. Power BI expects to find data formatted as a table from Excel. 4. Caused by the file moving locations or the permissions to the file changing. 5. An error in interpreting the data type in Power BI.",
+    "text": "Match the correct definition of the errors you encounter while importing data into Power BI. Errors: 1. Query Timeout; 2. Timeout expired; 3. Couldn't find data; 4. Could not find the file; 5. Data Type errors. Definitions: A. Caused by the file moving locations or the permissions to the file changing. B. Hardware resources are being constrained by concurrent users using the same data. C. An error in interpreting the data type in Power BI. D. Indicates you pulled too much data according to your org policy. E. Power BI expects to find data formatted as a table from Excel.",
     "options": [
       {
         "id": "a",
-        "text": "1-1; 2-2; 3-3; 4-4; 5-5",
-        "explanation": "1 - 1: Query Timeout = Hardware resources are being constrained by concurrent users using the same data A \"Query Timeout\" occurs when Power BI or the data source takes too long to return data. This often happens due to heavy load on the server, slow performance, or too many users accessing the data at once. 2 - 2: Timeout Expired = Indicates you pulled too much data according to your org policy \"Timeout Expired\" means the request took longer than allowed by the organization’s data access policies. It typically occurs when trying to retrieve large datasets beyond the allowed limit. 3 - 3: Couldn't Find Data = Power BI expects to find data formatted as a table from Excel Power BI can only import data from Excel when it's in a table format. If it can’t locate a defined table, it throws this error even if the worksheet contains data. 4 - 4: Could Not Find the File = Caused by the file moving locations or the permissions to the file changing This error indicates that the file path is no longer valid or access has been revoked. Power BI can't find or read the file if it's moved, renamed, or access is restricted. 5 - 5: Data Type Errors = An error in interpreting the data type in Power BI Data type errors occur when Power BI misinterprets or can't convert data such as trying to treat text as numbers. These errors affect how data is processed and displayed."
+        "text": "1-B, 2-D, 3-E, 4-A, 5-C",
+        "explanation": "1 - B: Query Timeout = Hardware resources are being constrained by concurrent users using the same data A \"Query Timeout\" occurs when Power BI or the data source takes too long to return data. This often happens due to heavy load on the server, slow performance, or too many users accessing the data at once.\n\n2 - D: Timeout Expired = Indicates you pulled too much data according to your org policy \"Timeout Expired\" means the request took longer than allowed by the organization’s data access policies. It typically occurs when trying to retrieve large datasets beyond the allowed limit.\n\n3 - E: Couldn't Find Data = Power BI expects to find data formatted as a table from Excel Power BI can only import data from Excel when it's in a table format. If it can’t locate a defined table, it throws this error even if the worksheet contains data.\n\n4 - A: Could Not Find the File = Caused by the file moving locations or the permissions to the file changing This error indicates that the file path is no longer valid or access has been revoked. Power BI can't find or read the file if it's moved, renamed, or access is restricted.\n\n5 - C: Data Type Errors = An error in interpreting the data type in Power BI Data type errors occur when Power BI misinterprets or can't convert data such as trying to treat text as numbers. These errors affect how data is processed and displayed."
       },
       {
         "id": "b",
-        "text": "1-5; 2-4; 3-3; 4-2; 5-1",
+        "text": "1-C, 2-A, 3-E, 4-D, 5-B",
         "explanation": "This option is incorrect."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "<img src=\"images/questions/m1-image66.png\" alt=\"\" />\n\n Power BI Data Import Errors:"
+    "explanation": "Power BI Data Import Errors:\n\n<img src=\"images/questions/m1-image66.png\" alt=\"\" />"
   },
   {
     "id": "q76",
@@ -2854,28 +2854,28 @@
     "testSet": 2,
     "module": 1,
     "section": "Get started with Microsoft data analytics",
-    "text": "A client of Contoso Ltd. is building a reporting solution and wants to know why real-time streaming matters. She asks: What is the key benefit of Power BI's real-time streaming capabilities?",
+    "text": "A client of Contoso Ltd. has a report page on a DirectQuery source that shows orders as they arrive. She asks: What does automatic page refresh do?",
     "options": [
       {
         "id": "a",
-        "text": "You can stream data and update dashboards as soon as the data is logged.",
-        "explanation": "Power BI's real-time streaming capabilities allow users to continuously stream data into Power BI and update dashboards in real-time as soon as the data is logged. This enables users to make immediate decisions based on the most up-to-date information available, leading to faster insights and actions."
+        "text": "It lets the active report page query for new data at a set cadence.",
+        "explanation": "Correct. Automatic page refresh queries for new data at a predefined cadence for DirectQuery sources."
       },
       {
         "id": "b",
-        "text": "Power BI’s real-time streaming allows users to store data locally before updating dashboards",
-        "explanation": "This statement is incorrect because Power BI's real-time streaming focuses on continuously sending data directly into dashboards without delays. Data is not stored locally first it is processed and visualized immediately, ensuring that users receive insights as soon as data is logged."
+        "text": "It makes an Import mode model load new rows every few seconds.",
+        "explanation": "Incorrect. Import storage mode does not support automatic page refresh."
       },
       {
         "id": "c",
-        "text": "Power BI’s real-time streaming works only with Excel-based data sources.",
-        "explanation": "This is incorrect because Power BI can stream data from multiple sources, including IoT devices, cloud services, databases, and APIs, not just Excel. Its streaming capabilities are designed to integrate with various platforms, allowing real-time monitoring and analysis beyond simple spreadsheet data."
+        "text": "It refreshes the page every second in any Pro workspace.",
+        "explanation": "Incorrect. In shared capacity, including Pro workspaces, the lowest interval allowed is 30 minutes."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "Key Benefits of Real-Time Streaming in Power BI\n\nInstant Data Updates - Dashboards refresh dynamically as soon as data is logged, ensuring users always see the latest information.\n\nImproved Decision-Making - Businesses can react faster to changes, whether it’s monitoring sales trends, tracking system performance, or analyzing customer behavior.\n\nSeamless Integration - Supports streaming datasets, push datasets, and PubNub datasets for flexible, real-time visualization.\n\nHigh-Performance Analytics - Handles large data streams efficiently without overloading Power BI reports.\n\nIoT & Business Applications - Perfect for scenarios requiring live data, such as monitoring IoT devices, stock market fluctuations, or security alerts.\n\nYoutube Video:\n\n<a href=\"https://www.youtube.com/watch?v=_fEW4MJN4G8\" target=\"_blank\" rel=\"noopener\">Power BI real time streaming dataset</a>\n\nExam Tips:\n\nReal-Time Dashboards\n\nUpdates Instantly - As soon as new data is logged, the dashboard reflects changes.\n\nUses Streaming Datasets - Power BI connects to live data sources like IoT devices, stock market feeds, or real-time sensor data.\n\nBest for Dynamic Monitoring - Frequently changing metrics, such as sales transactions, security alerts, or live analytics, benefit from real-time dashboards.\n\nScheduled Refresh Reports\n\nData Updates at Defined Intervals - Reports refresh hourly, daily, or weekly, based on Power BI settings.\n\nBest for Historical Analysis - Ideal for insights that don't require constant updates, such as quarterly sales reports, budget tracking, or static data summaries.\n\nWorks with Imported Datasets - Used for static data stored in Power BI rather than a live stream.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/power-bi/connect-data/service-real-time-streaming\" target=\"_blank\" rel=\"noopener\">Real-time streaming in Power BI - Power BI | Microsoft Learn</a>"
+    "explanation": "There are two refresh types.\n\nFixed interval: all visuals on the page update at a constant interval.\n\nChange detection: visuals update when a change in the data is found. In the service this needs Premium capacity.\n\nOn dedicated capacity, the capacity administrator sets the lowest interval allowed.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-automatic-page-refresh\" target=\"_blank\" rel=\"noopener\">Automatic page refresh in Power BI | Microsoft Learn</a>"
   },
   {
     "id": "q87",
@@ -2888,18 +2888,18 @@
       {
         "id": "a",
         "text": "1. Dashboard 2. Report 3. Report",
-        "explanation": "A Dashboard in Power BI is a single canvas that contains visualizations from multiple reports and datasets. It allows users to see a high-level overview of their data and make quick decisions. Therefore, displaying data from multiple worksheets into one chart would be best represented in a Dashboard."
+        "explanation": "A Dashboard in Power BI is a single canvas that contains visualizations from multiple reports and semantic models. It allows users to see a high-level overview of their data and make quick decisions. This option is incorrect because the data from the worksheets must first be loaded into a semantic model before it can be charted. The goal metrics with alerts belong on a dashboard, and the filterable sales charts belong in a report."
       },
       {
         "id": "b",
-        "text": "1. Dataset 2. Dashboard 3. Report",
-        "explanation": "A Dataset in Power BI is a collection of data that is imported or connected to Power BI for analysis. By recommending a Dataset as the first component, the company can ensure that the data is properly structured and organized before creating visualizations. A Dashboard can then be used to display the top departmental goal metrics and alert users when specific thresholds are met, while a Report can be used to display Sales charts that can be filtered by region."
+        "text": "1. Semantic model 2. Dashboard 3. Report",
+        "explanation": "A semantic model in Power BI is a collection of data that is imported or connected to Power BI for analysis. By recommending a semantic model as the first component, the company can ensure that the data is properly structured and organized before creating visualizations. A Dashboard can then be used to display the top departmental goal metrics and alert users when specific thresholds are met, while a Report can be used to display Sales charts that can be filtered by region."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "1. Display data from a Microsoft Excel workbook that has multiple worksheets into one chart\n\nRecommended Component: Dataset\n\nReasoning: You import the Excel workbook into Power BI, combine data from multiple worksheets into a single dataset, and then build visuals (charts) from that dataset.\n\n2. Display the top departmental goal metrics and alert users when specific threshold targets are met\n\nRecommended Component: Dashboard (with tiles and alerts)\n\nReasoning: Dashboards are designed to show KPIs and goal metrics. You can pin visuals from reports and set data-driven alerts on dashboard tiles to notify managers when thresholds are crossed.\n\n3. Display Sales charts that can be filtered by region\n\nRecommended Component: Report\n\nReasoning: Reports allow interactive filtering and slicing. Managers can apply filters (like region) to dynamically explore sales charts.\n\nYoutube Videos:\n\n<a href=\"https://www.youtube.com/watch?v=5J-HVVLz5_w\" target=\"_blank\" rel=\"noopener\">Power BI: Report vs. Dashboard – Key Differences Explained!</a>\n\n<a href=\"https://www.youtube.com/watch?v=fqKheazewbo\" target=\"_blank\" rel=\"noopener\">POWER BI Dashboard vs Report</a>\n\nExam Tips: Datasets - For combining Excel workbook data into charts Dashboards - For top metrics and alerts Reports - For interactive charts with filters\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/power-bi/fundamentals/service-basic-concepts\" target=\"_blank\" rel=\"noopener\">Power BI service basics: key concepts and terms - Power BI | Microsoft Learn</a>"
+    "explanation": "1. Display data from a Microsoft Excel workbook that has multiple worksheets into one chart\n\nRecommended Component: Semantic model\n\nReasoning: You import the Excel workbook into Power BI, combine data from multiple worksheets into a single semantic model, and then build visuals (charts) from that semantic model.\n\n2. Display the top departmental goal metrics and alert users when specific threshold targets are met\n\nRecommended Component: Dashboard (with tiles and alerts)\n\nReasoning: Dashboards are designed to show KPIs and goal metrics. You can pin visuals from reports and set data-driven alerts on dashboard tiles to notify managers when thresholds are crossed.\n\n3. Display Sales charts that can be filtered by region\n\nRecommended Component: Report\n\nReasoning: Reports allow interactive filtering and slicing. Managers can apply filters (like region) to dynamically explore sales charts.\n\nYoutube Videos:\n\n<a href=\"https://www.youtube.com/watch?v=5J-HVVLz5_w\" target=\"_blank\" rel=\"noopener\">Power BI: Report vs. Dashboard – Key Differences Explained!</a>\n\n<a href=\"https://www.youtube.com/watch?v=fqKheazewbo\" target=\"_blank\" rel=\"noopener\">POWER BI Dashboard vs Report</a>\n\nExam Tips: Semantic models - For combining Excel workbook data into charts\n\nDashboards - For top metrics and alerts\n\nReports - For interactive charts with filters\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/power-bi/fundamentals/service-basic-concepts\" target=\"_blank\" rel=\"noopener\">Power BI service basics: key concepts and terms - Power BI | Microsoft Learn</a>"
   },
   {
     "id": "q88",
@@ -3718,7 +3718,7 @@
       {
         "id": "d",
         "text": "d. Visibility (Hidden or Shown)",
-        "explanation": "This is correct option. Visibility (Hidden or Shown) is a valid table property in Power BI Desktop that lets you control whether the table is visible or hidden in the data model view, affecting its availability for analysis and reporting."
+        "explanation": "This is correct option. Visibility (Hidden or Shown) is a valid table property in Power BI Desktop that lets you hide the table so that it isn’t listed in the Data pane for report authors. The table stays in the model and can still be used in calculations."
       },
       {
         "id": "e",
@@ -3737,7 +3737,7 @@
       "c",
       "d"
     ],
-    "explanation": "Correct Properties\n\nName - lets you rename the table (inherited from the Power Query query name).\n\nDescription - optional hovertext definition shown in the Data pane.\n\nSynonyms - allows alternate names so Q&A and Copilot can understand user input.\n\nHidden - you can hide tables from report authors if they shouldn’t be used directly.\n\nNot Valid Table Properties\n\nDefault Data Type - not a tablelevel property.\n\nBulk Relationships - not recognized at the table level.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/configure-semantic-model-power-bi/3-tables\" target=\"_blank\" rel=\"noopener\">Configure tables - Training | Microsoft Learn</a> <a href=\"https://www.youtube.com/watch?v=7fJelNnJcA8\" target=\"_blank\" rel=\"noopener\">Data Model Design || How to Configure Table & Column Properties in POWER BI Desktop</a>"
+    "explanation": "Correct Properties\n\nName - lets you rename the table (inherited from the Power Query query name).\n\nDescription - optional hovertext definition shown in the Data pane.\n\nSynonyms - allows alternate names so Copilot (and Q&A, until it goes away in February 2027) can understand user input.\n\nHidden - you can hide tables from report authors if they shouldn’t be used directly.\n\nNot Valid Table Properties\n\nDefault Data Type - not a tablelevel property.\n\nBulk Relationships - not recognized at the table level.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/configure-semantic-model-power-bi/3-tables\" target=\"_blank\" rel=\"noopener\">Configure tables - Training | Microsoft Learn</a> <a href=\"https://www.youtube.com/watch?v=7fJelNnJcA8\" target=\"_blank\" rel=\"noopener\">Data Model Design || How to Configure Table & Column Properties in POWER BI Desktop</a>"
   },
   {
     "id": "q112",
@@ -4135,7 +4135,7 @@
     "testSet": 3,
     "module": 2,
     "section": "Prepare data for analysis with Power BI",
-    "text": "Shankar: I heard Fields parameters in Power BI can make visuals more flexible and interactive. Priya: Which of the following are benefits of using a Fields parameter in this scenario? (Select all that apply)",
+    "text": "Shankar: I heard Fields parameters in Power BI can make visuals more flexible and interactive. Priya: Which of the following are benefits of using a Fields parameter? (Select all that apply)",
     "options": [
       {
         "id": "a",
@@ -4159,8 +4159,8 @@
       },
       {
         "id": "e",
-        "text": "E) It forces the report to display all three fields simultaneously.",
-        "explanation": "This is incorrect option. The Fields parameter does not force the report to display all three fields simultaneously. Instead, it provides users with the flexibility to choose which field to display, promoting a more tailored and user-centric viewing experience."
+        "text": "E) It forces the report to display all of its fields simultaneously.",
+        "explanation": "This is incorrect option. The Fields parameter does not force the report to display all of its fields simultaneously. Instead, it provides users with the flexibility to choose which field to display, promoting a more tailored and user-centric viewing experience."
       }
     ],
     "correct": [
@@ -4168,7 +4168,7 @@
       "b",
       "c"
     ],
-    "explanation": "A) It reduces the number of visuals needed and allows dynamic switching between dimensions.\n\nWhy it's correct: A Fields parameter lets you use one visual to show different fields based on user selection. This avoids cluttering the report with multiple visuals for each dimension.\n\nB) It enables users to choose which field to display using a slicer.\n\nWhy it's correct: When you add a Fields parameter to a slicer, users can interactively select which field they want to visualize. This makes the report more flexible and user-driven.\n\nC) It improves report interactivity by letting users explore different data perspectives.\n\nWhy it's correct: By allowing users to switch fields, the report becomes more engaging. Users can explore data from different angles without needing multiple pages or visuals.\n\nIncorrect Answers\n\nD) It disables filtering across other report pages.\n\nWhy it's incorrect: Fields parameters do not affect cross-page filtering. Filters and slicers still work normally across report pages unless specifically configured otherwise.\n\nE) It forces the report to display all three fields simultaneously.\n\nWhy it's incorrect: Fields parameters allow selection of one field at a time, not all at once. The purpose is to toggle between fields, not to combine them in a single view.\n\nConsider an example where a fields parameter named Product Grouping comprises four columns from the Product table: Category, Subcategory, Product, and Color. When the parameter is added to the report page, the report consumer can select which field. The corresponding bar chart places the selected field on its Y-axis.\n\n<img src=\"images/questions/m2-image24.png\" alt=\"\" />\n\nKeep in Mind:\n\nField parameters allow users to switch between different fields in a visual using a slicer.\n\nThey simplify report design by reducing the need for multiple visuals.\n\nYou create field parameters from the Modeling tab in Power BI Desktop.\n\nThey can include columns from different tables or fields of various data types.\n\nField parameters enhance interactivity by letting users control what they see.\n\nThey work seamlessly with slicers to enable dynamic field selection.\n\nA single field parameter can be reused across multiple visuals.\n\nThey are useful for comparing metrics across different dimensions.\n\nField parameters switch between fields but do not combine them.\n\nCreating field parameters is supported only in Power BI Desktop, not in the Power BI service.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/configure-semantic-model-power-bi/7-parameters\" target=\"_blank\" rel=\"noopener\">Configure parameters - Training | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters\" target=\"_blank\" rel=\"noopener\">Use Field Parameters in Power BI Reports - Power BI | Microsoft Learn</a>"
+    "explanation": "A) It reduces the number of visuals needed and allows dynamic switching between dimensions.\n\nWhy it's correct: A Fields parameter lets you use one visual to show different fields based on user selection. This avoids cluttering the report with multiple visuals for each dimension.\n\nB) It enables users to choose which field to display using a slicer.\n\nWhy it's correct: When you add a Fields parameter to a slicer, users can interactively select which field they want to visualize. This makes the report more flexible and user-driven.\n\nC) It improves report interactivity by letting users explore different data perspectives.\n\nWhy it's correct: By allowing users to switch fields, the report becomes more engaging. Users can explore data from different angles without needing multiple pages or visuals.\n\nIncorrect Answers\n\nD) It disables filtering across other report pages.\n\nWhy it's incorrect: Fields parameters do not affect cross-page filtering. Filters and slicers still work normally across report pages unless specifically configured otherwise.\n\nE) It forces the report to display all of its fields simultaneously.\n\nWhy it's incorrect: The reader decides what is shown. A slicer can allow one field or several, so showing every field is possible but never forced.\n\nConsider an example where a fields parameter named Product Grouping comprises four columns from the Product table: Category, Subcategory, Product, and Color. When the parameter is added to the report page, the report consumer can select which field. The corresponding bar chart places the selected field on its Y-axis.\n\n<img src=\"images/questions/m2-image24.png\" alt=\"\" />\n\nKeep in Mind:\n\nField parameters allow users to switch between different fields in a visual using a slicer.\n\nThey simplify report design by reducing the need for multiple visuals.\n\nYou create field parameters from the Modeling tab in Power BI Desktop.\n\nThey can include columns from different tables or fields of various data types.\n\nField parameters enhance interactivity by letting users control what they see.\n\nThey work seamlessly with slicers to enable dynamic field selection.\n\nA single field parameter can be reused across multiple visuals.\n\nThey are useful for comparing metrics across different dimensions.\n\nField parameters let readers select one field or a combination of fields.\n\nCreating field parameters is supported only in Power BI Desktop, not in the Power BI service.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/configure-semantic-model-power-bi/7-parameters\" target=\"_blank\" rel=\"noopener\">Configure parameters - Training | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-field-parameters\" target=\"_blank\" rel=\"noopener\">Use Field Parameters in Power BI Reports - Power BI | Microsoft Learn</a>"
   },
   {
     "id": "q124",
@@ -4533,7 +4533,7 @@
       {
         "id": "b",
         "text": "Add a parameter to the report to filter department",
-        "explanation": "Adding a parameter to the report to filter by department is the most efficient way to create the same report for each department. By using a parameter, you can dynamically filter the data based on the selected department without the need to create multiple reports. This approach streamlines the process and ensures consistency across all department reports. Keep in Mind: You can add a parameter on the report to filter the department. This allows you to use the same report across all departments. You should not create separate Power BI Desktop files as this is an inefficient and time-consuming way to distribute reports across 32 departments. <a href=\"https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-what-if\" target=\"_blank\" rel=\"noopener\">Use Parameters to Visualize Variables - Power BI | Microsoft Learn</a>"
+        "explanation": "Adding a parameter to the report to filter by department is the most efficient way to create the same report for each department. By using a parameter, you can dynamically filter the data based on the selected department without the need to create multiple reports. This approach streamlines the process and ensures consistency across all department reports. Keep in Mind: You can add a parameter on the report to filter the department. This allows you to use the same report across all departments. You should not create separate Power BI Desktop files as this is an inefficient and time-consuming way to distribute reports across 32 departments. <a href=\"https://learn.microsoft.com/en-us/training/modules/get-data/3b-parameters\" target=\"_blank\" rel=\"noopener\">Create dynamic reports with parameters - Training | Microsoft Learn</a>"
       },
       {
         "id": "c",
@@ -4542,14 +4542,14 @@
       },
       {
         "id": "d",
-        "text": "Create a separate dataset for each department and add a separate report",
-        "explanation": "This is incorrect option. Creating a separate dataset for each department and adding a separate report would also be inefficient. It would require duplicating datasets and reports for each department, leading to data redundancy and difficulty in managing and updating the reports. Using parameters to filter the data by department within a single report is a more efficient approach."
+        "text": "Create a separate semantic model for each department and add a separate report",
+        "explanation": "This is incorrect option. Creating a separate semantic model for each department and adding a separate report would also be inefficient. It would require duplicating semantic models and reports for each department, leading to data redundancy and difficulty in managing and updating the reports. Using parameters to filter the data by department within a single report is a more efficient approach."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "Using a parameter or a slicer to filter by department allows you to create one report that dynamically adjusts based on the selected department. This approach is scalable, reduces duplication, and simplifies maintenance. You can even publish the report to a workspace and use row-level security or dynamic filtering to control what each department sees.\n\nKeep in Mind:\n\nYou can add a parameter on the report to filter the department. This allows you to use the same report across all departments.\n\nYou should not create separate Power BI Desktop files as this is an inefficient and time-consuming way to distribute reports across 32 departments.\n\nYou should not create separate workspaces for each department as this duplicates the report and is time consuming. Workspaces are used for collaboration and there is no need for separate collaboration for every department.\n\nYou should not create a separate dataset for each department as this also duplicates the report and is time consuming.\n\nAll about Parametres:\n\nIn Power BI, parameters are a powerful feature that allows you to dynamically adjust and customize your reports and dashboards. They enable users to explore \"what-if\" scenarios, filter data, and make reports more interactive.\n\nTypes of Parameters in Power BI:\n\nWhat-If Parameters:\n\nUsed to simulate scenarios by adjusting values dynamically.\n\nExample: Changing discount rates or sales targets to see their impact on revenue.\n\nQuery Parameters:\n\nUsed to filter or modify data during the data loading process.\n\nExample: Loading data for a specific region or time period.\n\nDynamic Parameters:\n\nCreated using DAX to allow dynamic filtering or calculations.\n\nUse cases of PArameters:\n\nThe target number of students for certain courses held in different classrooms.\n\n<img src=\"images/questions/m2-image31.png\" alt=\"\" />\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-what-if\" target=\"_blank\" rel=\"noopener\">Use parameters to visualize variables - Power BI | Microsoft Learn</a>"
+    "explanation": "Using a parameter or a slicer to filter by department allows you to create one report that dynamically adjusts based on the selected department. This approach is scalable, reduces duplication, and simplifies maintenance. You can even publish the report to a workspace and use row-level security or dynamic filtering to control what each department sees.\n\nKeep in Mind:\n\nYou can add a parameter on the report to filter the department. This allows you to use the same report across all departments.\n\nYou should not create separate Power BI Desktop files as this is an inefficient and time-consuming way to distribute reports across 32 departments.\n\nYou should not create separate workspaces for each department as this duplicates the report and is time consuming. Workspaces are used for collaboration and there is no need for separate collaboration for every department.\n\nYou should not create a separate semantic model for each department as this also duplicates the report and is time consuming.\n\nAll about Parametres:\n\nIn Power BI, parameters are a powerful feature that allows you to dynamically adjust and customize your reports and dashboards. They enable users to explore \"what-if\" scenarios, filter data, and make reports more interactive.\n\nTypes of Parameters in Power BI:\n\nWhat-If Parameters:\n\nUsed to simulate scenarios by adjusting values dynamically.\n\nExample: Changing discount rates or sales targets to see their impact on revenue.\n\nQuery Parameters:\n\nUsed to filter or modify data during the data loading process.\n\nExample: Loading data for a specific region or time period.\n\nDynamic Parameters:\n\nDynamic M query parameters let report viewers use a filter or slicer to set the value of an M query parameter. They need tables in DirectQuery mode.\n\nUse cases of PArameters:\n\nThe target number of students for certain courses held in different classrooms.\n\n<img src=\"images/questions/m2-image31.png\" alt=\"\" />\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-what-if\" target=\"_blank\" rel=\"noopener\">Use parameters to visualize variables - Power BI | Microsoft Learn</a>"
   },
   {
     "id": "q136",
@@ -4938,7 +4938,7 @@
     "correct": [
       "c"
     ],
-    "explanation": "You want a calculation that counts unique customers in your reports.\n\nA measure is perfect for this because it calculates results on the fly, based on the filters in place (for example, by year, month, region). Measures are used to perform calculations on the data in the model and return a single value that can be displayed in reports. In this case, a measure can be created using DAX expressions to count the distinct values of CustomerKey and show the number of different customers who have placed orders.\n\nA calculated column would store a fixed value for each row - not what you need for a changing total.\n\nA calculated table creates a whole new table - unnecessary here for just a single total count.\n\nKeep in Mind:\n\n1. Calculated Column\n\nWhat it is: A new column you add to a table.\n\nHow it works: The formula is evaluated row by row for that table.\n\nStorage: The results are stored in the data model (takes up space).\n\nUse case: When you need a value for each row, like profit per transaction (Sales[Revenue] - Sales[Cost]).\n\nTip to spot: If the formula is written in the table view and creates a new field alongside existing columns, it’s a calculated column.\n\n2. Calculated Table\n\nWhat it is: A whole new table created with DAX.\n\nHow it works: The formula generates rows and columns for the table.\n\nStorage: The table is stored in the model like any other table.\n\nUse case: When you need a custom table for analysis, like a summary table of top customers or a filtered version of Sales.\n\nTip to spot: If the formula is written in the Model view and produces a new table in the Fields pane, it’s a calculated table.\n\n3. Measure (Calculated Measure)\n\nWhat it is: A calculation that runs on the fly when you use it in a visual.\n\nHow it works: It depends on the filter context (slicers, rows, columns in visuals).\n\nStorage: Measures are not stored; they are calculated dynamically.\n\nUse case: When you need totals, averages, percentages, or KPIs that change depending on filters (like SUM(Sales[Revenue])).\n\nTip to spot: If the formula is written in the Report view or Model view and shows up under the “Measures” section (with a calculator icon), it’s a measure.\n\n<img src=\"images/questions/m2-image16.png\" alt=\"\" />\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/dax-power-bi-write-formulas/7-check\" target=\"_blank\" rel=\"noopener\">Check your knowledge - Training | Microsoft Learn</a>"
+    "explanation": "You want a calculation that counts unique customers in your reports.\n\nA measure is perfect for this because it calculates results on the fly, based on the filters in place (for example, by year, month, region). Measures are used to perform calculations on the data in the model and return a single value that can be displayed in reports. In this case, a measure can be created using DAX expressions to count the distinct values of CustomerKey and show the number of different customers who have placed orders.\n\nA calculated column would store a fixed value for each row - not what you need for a changing total.\n\nA calculated table creates a whole new table - unnecessary here for just a single total count.\n\nKeep in Mind:\n\n1. Calculated Column\n\nWhat it is: A new column you add to a table.\n\nHow it works: The formula is evaluated row by row for that table.\n\nStorage: The results are stored in the data model (takes up space).\n\nUse case: When you need a value for each row, like profit per transaction (Sales[Revenue] - Sales[Cost]).\n\nTip to spot: If the formula is written in the table view and creates a new field alongside existing columns, it’s a calculated column.\n\n2. Calculated Table\n\nWhat it is: A whole new table created with DAX.\n\nHow it works: The formula generates rows and columns for the table.\n\nStorage: The table is stored in the model like any other table.\n\nUse case: When you need a custom table for analysis, like a summary table of top customers or a filtered version of Sales.\n\nTip to spot: If the formula is written in the Model view and produces a new table in the Data pane, it’s a calculated table.\n\n3. Measure (Calculated Measure)\n\nWhat it is: A calculation that runs on the fly when you use it in a visual.\n\nHow it works: It depends on the filter context (slicers, rows, columns in visuals).\n\nStorage: Measures are not stored; they are calculated dynamically.\n\nUse case: When you need totals, averages, percentages, or KPIs that change depending on filters (like SUM(Sales[Revenue])).\n\nTip to spot: If the formula is written in the Report view or Model view and shows in its home table in the Data pane (with a calculator icon), it’s a measure.\n\n<img src=\"images/questions/m2-image16.png\" alt=\"\" />\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/dax-power-bi-write-formulas/7-check\" target=\"_blank\" rel=\"noopener\">Check your knowledge - Training | Microsoft Learn</a>"
   },
   {
     "id": "q148",
@@ -6090,8 +6090,8 @@
       },
       {
         "id": "d",
-        "text": "D. The time used to refresh the dataset from the source",
-        "explanation": "This is incorrect option. The \"Other\" category in the visual log information is not directly related to the time used to refresh the dataset from the source. Dataset refresh activities would typically be categorized separately in the performance analysis tool. The \"Other\" category focuses on different aspects of visual rendering and background tasks within Power BI."
+        "text": "D. The time used to refresh the semantic model from the source",
+        "explanation": "This is incorrect option. The \"Other\" category in the visual log information is not directly related to the time used to refresh the semantic model from the source. Performance analyzer measures how long report elements take to respond to user actions. It doesn’t record semantic model refreshes. The \"Other\" category focuses on different aspects of visual rendering and background tasks within Power BI."
       }
     ],
     "correct": [
@@ -6894,7 +6894,7 @@
       "d",
       "e"
     ],
-    "explanation": "Why Correct\n\nThese practices ensure that users with low vision or physical disabilities can access and interact with reports effectively. They support screen readers, keyboard navigation, and visual clarity.\n\nWhy Incorrect\n\nF. Hover-only interactions exclude users who rely on keyboard navigation or touch input. Accessibility requires alternative paths for interaction beyond mouse-based actions.\n\nForm Factor:\n\n<img src=\"images/questions/m3-image3.jpeg\" alt=\"\" />\n\nKeep in Mind:\n\nAccessibility should be built into report design from the start\n\nUse fonts and visuals that are easy to read and interact with\n\nAlt text enables screen readers to describe visuals\n\nTab order allows logical keyboard navigation\n\nHigh contrast improves visibility for low-vision users\n\nAvoid relying on hover-only features\n\nDesign for a broad audience, even if accessibility needs aren’t known\n\nConsider form factor, input method, and theme when designing for accessibility\n\nTest reports with accessibility tools and screen readers\n\nPower BI supports accessibility features like alt text and tab order settings\n\nExam Tips: Know key accessibility features: alt text, tab order, font size, contrast Avoid hover-only interactions in accessible report designs Expect multi-select questions on inclusive design practices Design with keyboard and screen reader users in mind Accessibility impacts layout, navigation, and visual choices\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/power-bi-effective-requirements/4-define-interface\" target=\"_blank\" rel=\"noopener\">Define user interface requirements - Training | Microsoft Learn</a>"
+    "explanation": "Why Correct:\n\nThese practices ensure that users with low vision or physical disabilities can access and interact with reports effectively. They support screen readers, keyboard navigation, and visual clarity.\n\nWhy Incorrect:\n\nF. Hover-only interactions exclude users who rely on keyboard navigation or touch input. Accessibility requires alternative paths for interaction beyond mouse-based actions.\n\nForm Factor:\n\n<img src=\"images/questions/m3-image3.jpeg\" alt=\"\" />\n\nKeep in Mind:\n\nAccessibility should be built into report design from the start\n\nUse fonts and visuals that are easy to read and interact with\n\nAlt text enables screen readers to describe visuals\n\nTab order allows logical keyboard navigation\n\nHigh contrast improves visibility for low-vision users\n\nAvoid relying on hover-only features\n\nDesign for a broad audience, even if accessibility needs aren’t known\n\nConsider form factor, input method, and theme when designing for accessibility\n\nTest reports with accessibility tools and screen readers\n\nPower BI supports accessibility features like alt text and tab order settings\n\nExam Tips:\n\nKnow key accessibility features: alt text, tab order, font size, contrast.\n\nAvoid hover-only interactions in accessible report designs.\n\nExpect multi-select questions on inclusive design practices.\n\nDesign with keyboard and screen reader users in mind.\n\nAccessibility impacts layout, navigation, and visual choices.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/power-bi-effective-requirements/4-define-interface\" target=\"_blank\" rel=\"noopener\">Define user interface requirements - Training | Microsoft Learn</a>"
   },
   {
     "id": "q208",
@@ -7732,40 +7732,39 @@
     "testSet": 3,
     "module": 3,
     "section": "Model data with Power BI",
-    "text": "A report designer is building a Power BI report to display sales data across cities in the United States. The semantic model includes geospatial information. Which of the following visuals are appropriate for geospatial analysis in Power BI? (Select all that apply.)",
+    "text": "A retail company has a table of store sales with City and State columns, and a second table of delivery points with latitude and longitude values. You plot both with the Azure Maps visual. Which of the following statements are correct? (Select all that apply)",
     "options": [
       {
         "id": "a",
-        "text": "A. Map visual",
-        "explanation": "The Map visual in Power BI is specifically designed for geospatial analysis and allows the designer to plot data points on a map based on location information. It is ideal for displaying sales data across cities in the United States and highlighting location-based patterns. <a href=\"https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-map-visualizations-overview\" target=\"_blank\" rel=\"noopener\">Overview of Map Visualizations in Power BI - Power BI | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-map-tips-and-tricks\" target=\"_blank\" rel=\"noopener\">Tips and Tricks for maps (including Bing Maps integration) - Power BI | Microsoft Learn</a> <img src=\"images/questions/m3-image37.png\" alt=\"\" />"
+        "text": "A. Latitude values can be any number from 0 to 360.",
+        "explanation": "Incorrect. Latitude values should be between -90 and 90 in decimal degrees."
       },
       {
         "id": "b",
-        "text": "B. Filled map visual",
-        "explanation": "The Filled map visual in Power BI is another great option for geospatial analysis as it allows the designer to visualize data using shaded areas on a map. This visual can effectively highlight geographical patterns and trends in sales data across different cities. <a href=\"https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-filled-maps-choropleths?tabs=powerbi-desktop\" target=\"_blank\" rel=\"noopener\">Create and use filled maps (choropleth maps) in Power BI - Power BI | Microsoft Learn</a> <img src=\"images/questions/m3-image38.png\" alt=\"\" />"
+        "text": "B. The City and State fields can go in the Location bucket.",
+        "explanation": "Correct. Geographic data such as country or region, state and city goes in the Location bucket."
       },
       {
         "id": "c",
-        "text": "C. Line chart",
-        "explanation": "This is incorrect option. The Line chart visual in Power BI is not suitable for geospatial analysis as it is primarily used to show trends over time or relationships between data points. It does not support the display of geographical information or location-based patterns."
+        "text": "C. The visual can plot an unlimited number of data points.",
+        "explanation": "Incorrect. The visual supports up to 30,000 data points."
       },
       {
         "id": "d",
-        "text": "D. Pie chart",
-        "explanation": "The Pie chart visual in Power BI is not appropriate for geospatial analysis as it is used to show the proportion of different categories within a dataset. It does not provide a geographical representation of data points across cities in the United States."
+        "text": "D. The delivery points can use the Latitude and Longitude buckets.",
+        "explanation": "Correct. Fields with coordinate information go in the Latitude and Longitude buckets."
       },
       {
         "id": "e",
-        "text": "E. ArcGIS Maps for Power BI",
-        "explanation": "ArcGIS Maps for Power BI is a specialized mapping tool that integrates with Power BI to provide advanced geospatial analysis capabilities. It offers additional features and customization options for displaying location-based data effectively in Power BI reports. <a href=\"https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualizations-arcgis\" target=\"_blank\" rel=\"noopener\">Create an ArcGIS Map in Power BI - Power BI | Microsoft Learn</a>"
+        "text": "E. The visual accepts coordinates only, not addresses.",
+        "explanation": "Incorrect. Addresses and other location strings can also be used."
       }
     ],
     "correct": [
-      "a",
       "b",
-      "e"
+      "d"
     ],
-    "explanation": "Option A is correct: The Map visual displays bubbles at geographic coordinates, ideal for dispersed city-level data.\n\nOption B is correct: The Filled map visual shades regions based on values, suitable for broader geographic areas like states or countries.\n\nOption E is correct: ArcGIS Maps for Power BI offers advanced geospatial capabilities, including layers, clustering, and reference maps.\n\nOption C is incorrect: Line charts are used for time series analysis, not for mapping geographic data.\n\nOption D is incorrect: Pie charts show proportions, not spatial distribution.\n\nKeep in Mind:\n\nWhat are geospatial visuals?\n\nVisuals that display data based on geographic locations such as cities, states, or countries.\n\nWhat types of map visuals are available in Power BI?\n\nMap visual, Filled map visual, and ArcGIS Maps for Power BI.\n\nWhen should you use a Map visual?\n\nWhen data points are dispersed across locations, such as city-level sales.\n\nWhen is a Filled map more appropriate?\n\nWhen visualizing data aggregated by region, like state-level totals.\n\nWhat does ArcGIS Maps offer?\n\nAdvanced mapping features like heatmaps, reference layers, and spatial analysis.\n\nExam Tips: Know the difference between Map and Filled map visuals Understand when to use ArcGIS Maps for advanced geospatial needs Expect scenario-based questions involving location granularity and visual selection Recognize visuals that support formatting options for geographic data Practice using map visuals with latitude/longitude or location fields"
+    "explanation": "The Azure Maps visual shows spatial data on top of a map.\n\nThere are two ways to give it a location: geographic names or addresses in the Location bucket, or coordinates in the Latitude and Longitude buckets.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/azure/azure-maps/power-bi-visual-get-started\" target=\"_blank\" rel=\"noopener\">Get started with the Azure Maps Power BI visual | Microsoft Learn</a>"
   },
   {
     "id": "q232",
@@ -8179,7 +8178,7 @@
       "c",
       "d"
     ],
-    "explanation": "Why these are correct\n\nA: Visual-level filters can use measures to filter out groups, such as excluding items below a threshold.\n\nC: Report-level filters apply globally to all pages and visuals in the report.\n\nD: The visual-level filter section appears only when a visual is selected.\n\nWhy the others are incorrect\n\nB: Page-level filters do not override report-level filters; they add to them.\n\nE: Page-level filters apply only to visuals on the same page, not across all pages.\n\nKeep in Mind:\n\nWhat are the three sections of the Filters pane?\n\nFilters on all pages: Report-level filters that apply to all visuals and pages.\n\nFilters on this page: Page-level filters that apply only to visuals on the current page.\n\nFilters on this visual: Visual-level filters that apply only to the selected visual.\n\nCan filters from different levels be combined?\n\nYes. Filters stack from report-level to page-level to visual-level. For example, if a report-level filter limits data to India, a page-level filter to Maharashtra, and a visual-level filter to Mumbai, the final result will show only Mumbai data within Maharashtra in India.\n\nWhat is a use case for report-level filters?\n\nA company wants all pages in a report to show data only for the current fiscal year. Applying a report-level filter ensures consistency across the entire report.\n\nWhat is a use case for page-level filters?\n\nA sales dashboard has separate pages for each region. Page-level filters can restrict each page to its respective region without affecting other pages.\n\nWhat is a use case for visual-level filters?\n\nA column chart shows store performance. A visual-level filter can exclude stores with sales below ₹1,00,000 using a measure like TotalSales.\n\nCan visual-level filters use measures?\n\nYes. This is a unique capability of visual-level filters. For example, you can filter out visuals where TotalProfit < 50000 using a measure-based condition.\n\nWhen is the \"Filters on this visual\" section visible?\n\nOnly when a visual is selected in the report canvas. It allows fine-tuned filtering specific to that visual.\n\nCan filters be locked or hidden from report viewers?\n\nYes. Designers can lock filters to prevent changes or hide them from the Filters pane to simplify the viewer experience.\n\nAre filters affected by Row-Level Security (RLS)?\n\nYes. Filters operate on the data available to the user based on RLS rules. If RLS restricts a user to South India, filters will only apply within that subset.\n\nWhat happens if a filter excludes all data for a user?\n\nThe user will see blank visuals. This often happens when a slicer or filter is set to a value the user doesn’t have access to due to RLS.\n\nCan filters be applied dynamically?\n\nYes. You can use DAX measures, slicers, and bookmarks to create dynamic filtering experiences tailored to user selections.\n\nHow do filters differ from slicers?\n\nFilters are managed in the Filters pane and can be hidden or locked. Slicers are visible on the report canvas and allow users to interact directly with filtering options.\n\nExam Tips: Understand the three filter levels: report-level, page-level, and visual-level. Know how each one scopes its effect across the report. Memorize that report-level filters apply to all pages and visuals, page-level filters apply only to visuals on the current page, and visual-level filters apply only to the selected visual. Know that filters stack, not override. For example, a visual can be affected by all three levels simultaneously. Recognize that visual-level filters are the only ones that can use measures to filter groups (e.g., filter out stores with low sales). Expect scenario-based questions that test your ability to choose the correct filter level for a business need. Practice identifying when filters might result in blank visuals, especially when combined with Row-Level Security (RLS). Be familiar with how to access and configure each filter level in the Filters pane. Understand the difference between slicers and filters pane: slicers are interactive visuals on the canvas, while filters pane settings can be hidden or locked. Use Power BI Desktop to experiment with filter combinations and observe how they affect data visibility. <a href=\"https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-report-filter-types\" target=\"_blank\" rel=\"noopener\">Types of filters in Power BI reports - Power BI | Microsoft Learn</a>"
+    "explanation": "Why these are correct\n\nA: Visual-level filters can use measures to filter out groups, such as excluding items below a threshold.\n\nC: Report-level filters apply globally to all pages and visuals in the report.\n\nD: The visual-level filter section appears only when a visual is selected.\n\nWhy the others are incorrect\n\nB: Page-level filters do not override report-level filters; they add to them.\n\nE: Page-level filters apply only to visuals on the same page, not across all pages.\n\nKeep in Mind:\n\nWhat are the three sections of the Filters pane?\n\nFilters on all pages: Report-level filters that apply to all visuals and pages.\n\nFilters on this page: Page-level filters that apply only to visuals on the current page.\n\nFilters on this visual: Visual-level filters that apply only to the selected visual.\n\nCan filters from different levels be combined?\n\nYes. Filters stack from report-level to page-level to visual-level. For example, if a report-level filter limits data to India, a page-level filter to Maharashtra, and a visual-level filter to Mumbai, the final result will show only Mumbai data within Maharashtra in India.\n\nWhat is a use case for report-level filters?\n\nA company wants all pages in a report to show data only for the current fiscal year. Applying a report-level filter ensures consistency across the entire report.\n\nWhat is a use case for page-level filters?\n\nA sales dashboard has separate pages for each region. Page-level filters can restrict each page to its respective region without affecting other pages.\n\nWhat is a use case for visual-level filters?\n\nA column chart shows store performance. A visual-level filter can exclude stores with sales below ₹1,00,000 using a measure like TotalSales.\n\nCan visual-level filters use measures?\n\nYes. This is a unique capability of visual-level filters. For example, you can filter out groups where TotalProfit is less than 50000 using a measure-based condition.\n\nWhen is the \"Filters on this visual\" section visible?\n\nOnly when a visual is selected in the report canvas. It allows fine-tuned filtering specific to that visual.\n\nCan filters be locked or hidden from report viewers?\n\nYes. Designers can lock filters to prevent changes or hide them from the Filters pane to simplify the viewer experience.\n\nAre filters affected by Row-Level Security (RLS)?\n\nYes. Filters operate on the data available to the user based on RLS rules. If RLS restricts a user to South India, filters will only apply within that subset.\n\nWhat happens if a filter excludes all data for a user?\n\nThe user will see blank visuals. This often happens when a slicer or filter is set to a value the user doesn’t have access to due to RLS.\n\nCan filters be applied dynamically?\n\nYes. You can use DAX measures, slicers, and bookmarks to create dynamic filtering experiences tailored to user selections.\n\nHow do filters differ from slicers?\n\nFilters are managed in the Filters pane and can be hidden or locked. Slicers are visible on the report canvas and allow users to interact directly with filtering options.\n\nExam Tips: Understand the three filter levels: report-level, page-level, and visual-level. Know how each one scopes its effect across the report. Memorize that report-level filters apply to all pages and visuals, page-level filters apply only to visuals on the current page, and visual-level filters apply only to the selected visual. Know that filters stack, not override. For example, a visual can be affected by all three levels simultaneously. Recognize that visual-level filters are the only ones that can use measures to filter groups (e.g., filter out stores with low sales). Expect scenario-based questions that test your ability to choose the correct filter level for a business need. Practice identifying when filters might result in blank visuals, especially when combined with Row-Level Security (RLS). Be familiar with how to access and configure each filter level in the Filters pane. Understand the difference between slicers and filters pane: slicers are interactive visuals on the canvas, while filters pane settings can be hidden or locked. Use Power BI Desktop to experiment with filter combinations and observe how they affect data visibility. <a href=\"https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-report-filter-types\" target=\"_blank\" rel=\"noopener\">Types of filters in Power BI reports - Power BI | Microsoft Learn</a>"
   },
   {
     "id": "q244",
@@ -8994,48 +8993,39 @@
     "testSet": 3,
     "module": 3,
     "section": "Model data with Power BI",
-    "text": "Contoso Ltd. is preparing a Power BI solution and wants to ensure analysts understand button functionality. The BI team asks: Which of the following are valid preconfigured button actions available in Power BI Desktop? (Select all that apply)",
+    "text": "A sales report on a DirectQuery semantic model has six slicers on one page. Readers say the page feels slow because every slicer click sends queries. You also need one button that opens a different detail page depending on the region selected. Which two should you configure? (Select two)",
     "options": [
       {
         "id": "a",
-        "text": "A. Back",
-        "explanation": "The \"Back\" button action allows users to navigate back to the previous page or view in the report, providing a seamless user experience in exploring data in Power BI Desktop. <img src=\"images/questions/m3-image78.png\" alt=\"\" />"
+        "text": "A. A button with the Back action",
+        "explanation": "Incorrect. Back navigates to the previous page."
       },
       {
         "id": "b",
-        "text": "B. Q&A",
-        "explanation": "The \"Q&A\" button action enables users to ask natural language questions and receive answers based on the data in the report, enhancing interactivity and accessibility for users in Power BI Desktop."
+        "text": "B. A button with the Apply all slicers action",
+        "explanation": "Correct. Readers can make several slicer selections before any queries are sent to the semantic model."
       },
       {
         "id": "c",
-        "text": "C. Bookmark",
-        "explanation": "The \"Bookmark\" button action allows users to save and revisit specific views or states of the report, making it easier to track and compare different data perspectives in Power BI Desktop."
+        "text": "C. A button with the Bookmark action",
+        "explanation": "Incorrect. It activates the one bookmark you selected, so it cannot choose a page from the region."
       },
       {
         "id": "d",
-        "text": "D. Drillthrough",
-        "explanation": "The \"Drillthrough\" button action enables users to drill down into more detailed information related to a specific data point, providing deeper insights and analysis capabilities in Power BI Desktop."
+        "text": "D. A button with the Clear all slicers action",
+        "explanation": "Incorrect. It clears the slicers. It does not hold back queries while readers choose."
       },
       {
         "id": "e",
-        "text": "E. Page navigation",
-        "explanation": "The \"Page navigation\" button action allows users to navigate between different report pages or sections, facilitating easy exploration and comparison of data in Power BI Desktop."
-      },
-      {
-        "id": "f",
-        "text": "F. Web URL",
-        "explanation": "The \"Web URL\" button action allows users to open external web links directly from the report, enabling integration with external resources or additional information in Power BI Desktop."
+        "text": "E. A Page navigation button whose destination is a measure that returns the page name",
+        "explanation": "Correct. The destination can be a measure that returns the page name, so it follows the filter context."
       }
     ],
     "correct": [
-      "a",
       "b",
-      "c",
-      "d",
-      "e",
-      "f"
+      "e"
     ],
-    "explanation": "All six options listed are valid preconfigured button actions in Power BI:\n\nA. Back - Navigates to the previous page; useful in drillthrough scenarios.\n\nB. Q&A - Opens a natural language query window for data exploration.\n\nC. Bookmark - Activates a saved report state for guided navigation or layout changes.\n\nD. Drillthrough - Navigates to a drillthrough page based on filter context.\n\nE. Page navigation - Directs users to a specific report page, either static or dynamic via DAX.\n\nF. Web URL - Opens a URL in the default browser, which can be static or dynamically generated using a measure.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/power-bi-effective-user-experience/3-design-app-reports\" target=\"_blank\" rel=\"noopener\">Design reports that behave like apps - Training | Microsoft Learn</a>"
+    "explanation": "Apply all slicers is useful for performance.\n\nPage navigation can go to a fixed page chosen at design time, or to the page name returned by a DAX measure.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/power-bi-effective-user-experience/3-design-app-reports\" target=\"_blank\" rel=\"noopener\">Design reports that behave like apps | Microsoft Learn</a>"
   },
   {
     "id": "q268",
@@ -9378,40 +9368,34 @@
     "testSet": 2,
     "module": 3,
     "section": "Model data with Power BI",
-    "text": "The Supply Chain team wants to identify the top 10 selling products in Power BI. Which of the following methods can be used to perform Top N analysis? (Select all that apply)",
+    "text": "The Supply Chain team wants a visual that lists only the top 10 products by Cost of Sales. They also want a measure that shows how much the 10 best-selling products contribute to total sales. Which two should you use? (Select two)",
     "options": [
       {
         "id": "a",
-        "text": "A. Use the Q&A visual to ask “What are my top 10 products by sales?”",
-        "explanation": "Using the Q&A visual in Power BI allows users to ask natural language questions and get instant visualizations as answers. By asking \"What are my top 10 products by sales?\" in the Q&A visual, the Supply Chain team can quickly identify the top selling products. <img src=\"images/questions/m3-image90.png\" alt=\"\" />"
+        "text": "A. A Top N filter in the Filters pane on Product Name: show Top 10 by Cost of Sales",
+        "explanation": "Correct. Top N is a filter type in the Filters pane. You choose Top and 10, then the field to rank by."
       },
       {
         "id": "b",
-        "text": "B. Apply a Top N filter in the Filters pane using Product Name and Cost of Sales",
-        "explanation": "Applying a Top N filter in the Filters pane using Product Name and Cost of Sales allows users to filter and display only the top N products based on a specific measure, such as sales. This method is effective for identifying the top selling products in Power BI. <img src=\"images/questions/m3-image91.png\" alt=\"\" />"
+        "text": "B. A DAX measure that uses the TOPN function with SUMX",
+        "explanation": "Correct. TOPN returns the top rows of a table, and SUMX adds up their sales, so you can compare that figure with total sales."
       },
       {
         "id": "c",
-        "text": "C. Use the TOPN DAX function inside a measure or calculated table",
-        "explanation": "Using the TOPN DAX function inside a measure or calculated table in Power BI enables users to retrieve the top N values based on a specified criteria, such as sales. By utilizing this function, the Supply Chain team can easily perform Top N analysis to identify the top selling products.\n\n<pre class=\"dax-code\">Top 10 Products = SUMX ( TOPN ( 10, 'Product', 'Product'[Total Sales] ), [Total Sales] )</pre>"
+        "text": "C. A slicer on Product Name, with ten products selected by hand",
+        "explanation": "Incorrect. A hand-picked list does not change when the data changes."
       },
       {
         "id": "d",
-        "text": "D. Use a slicer to manually select the top 10 products",
-        "explanation": "Using a slicer to manually select the top 10 products may not be the most efficient method for performing Top N analysis in Power BI. This approach requires manual selection and may not provide an accurate representation of the top selling products based on objective criteria."
-      },
-      {
-        "id": "e",
-        "text": "E. Use a matrix visual with conditional formatting to highlight top performers",
-        "explanation": "Using a matrix visual with conditional formatting to highlight top performers can be a useful visualization technique, but it may not directly facilitate Top N analysis to identify the top selling products. This method focuses more on visual presentation rather than specific analysis of top N products based on sales."
+        "text": "D. Conditional formatting on a matrix to color high values",
+        "explanation": "Incorrect. It colors values but still shows every product."
       }
     ],
     "correct": [
       "a",
-      "b",
-      "c"
+      "b"
     ],
-    "explanation": "A. Q&A visual: Allows users to ask natural language questions like “top 10 products by sales” and get instant answers.\n\nB. Top N filter: Available in the Filters pane, lets you filter visuals to show the top N items based on a measure.\n\nC. TOPN function: A DAX function that returns the top N rows from a table based on a specified expression.\n\nD. Slicer: Not suitable for dynamic Top N analysis unless manually configured, which lacks scalability.\n\nE. Matrix visual: Can highlight values but doesn’t filter or rank items as Top N.\n\nTopN vs RANKX:\n\nRANKX is often used in measures to calculate rankings dynamically, which is important when building analytical reports.\n\nThe Top N filter type in the Filters pane is commonly applied to visuals, making it useful for quick insights. TOPN is the DAX function that returns the top N rows of a table.\n\n<img src=\"images/questions/m3-image92.png\" alt=\"\" />\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/perform-analytics-power-bi/2-statistical-summary\" target=\"_blank\" rel=\"noopener\">Explore statistical summary - Training | Microsoft Learn</a>"
+    "explanation": "Use a Top N filter when a visual should show only the top items.\n\nUse the TOPN function in a measure when you need the top items in another calculation, such as their share of total sales.\n\n<img src=\"images/questions/m3-image92.png\" alt=\"\" />\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/perform-analytics-power-bi/2-statistical-summary\" target=\"_blank\" rel=\"noopener\">Explore statistical summary | Microsoft Learn</a>"
   },
   {
     "id": "q279",
@@ -9444,7 +9428,7 @@
       {
         "id": "e",
         "text": "E. Should outliers always be ignored to avoid skewing the overall data analysis?",
-        "explanation": "This is incorrect option. This question addresses the importance of considering outliers in data analysis and whether they should be ignored or included in the analysis to ensure the accuracy and reliability of the insights derived from the data."
+        "explanation": "This is incorrect option. Outliers shouldn’t simply be ignored. You identify outliers to isolate data points that significantly differ from other data points, and then investigate the reasons for the differences."
       }
     ],
     "correct": [
@@ -9790,35 +9774,34 @@
     "testSet": 1,
     "module": 3,
     "section": "Model data with Power BI",
-    "text": "You are preparing for the PL300 exam and studying Power BI’s AI visuals. Microsoft Learn names three main AI visuals that help users gain deeper insights into their data. Which of the following are considered the main AI visuals in Power BI? (Select all that apply)",
+    "text": "A sales director wants two things in a Power BI report: to see which factors make an opportunity more likely to be won, and to break down revenue by product, region and owner, drilling in any order. Which two visuals should you add? (Select two)",
     "options": [
       {
         "id": "a",
         "text": "A. Key influencers",
-        "explanation": "Key influencers is one of the main AI visuals in Power BI that helps users identify the key factors that influence a particular metric or outcome. It uses machine learning algorithms to analyze data and determine the most significant contributors to a selected measure. <a href=\"https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-influencers?tabs=powerbi-desktop\" target=\"_blank\" rel=\"noopener\">Key Influencers Visualizations Tutorial - Power BI | Microsoft Learn</a> Keep in Mind: Think of the Key Influencers visual in Power BI as a tool that helps you answer two big questions: Which factors matter more than others? It doesn’t just list the factors - it compares them. So you can see if short-term contracts increase churn more than long-term ones, or if younger customers buy more than older ones. What drives the number I’m looking at? It shows you which things (like customer age, contract type, or region) have the biggest impact on the result you’re analyzing. For example, if you’re studying customer churn, it might reveal that contract length or support response time are strong influencers."
+        "explanation": "Correct. It helps report readers understand the factors that drive a metric. It ranks the factors and shows them as key influencers."
       },
       {
         "id": "b",
         "text": "B. Decomposition tree",
-        "explanation": "Decomposition tree is another main AI visual in Power BI that allows users to break down a measure by different dimensions, such as categories or attributes. It helps users understand the underlying factors that contribute to a specific metric and visualize the hierarchical relationships within the data. Keep in Mind: Think of the Decomposition visual in Power BI as a tool that helps you answer below sample questions. What makes up the number I’m looking at? It shows you how a total value (like sales, revenue, or costs) can be broken down into smaller parts. For example, if you’re analyzing total sales, you can split it by region, then by product, then by salesperson. How do different categories contribute to the whole? It lets you see the share each category adds to the total. For instance, you might discover that the North region contributes more sales than the South, and within North, electronics drive most of the revenue."
+        "explanation": "Correct. It shows data across several dimensions and lets readers drill down into them in any order."
       },
       {
         "id": "c",
-        "text": "C. Q&A",
-        "explanation": "Q&A is a main AI visual in Power BI that enables users to ask questions in natural language and receive relevant visualizations and insights based on the data. It uses natural language processing and machine learning algorithms to interpret user queries and generate appropriate responses in the form of visualizations. Check detailed description for more details about copilot in Power BI. <a href=\"https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction\" target=\"_blank\" rel=\"noopener\">Overview of Copilot for Power BI - Power BI | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-power-bi-desktop\" target=\"_blank\" rel=\"noopener\">Use Copilot in Power BI Desktop - Power BI | Microsoft Learn</a>"
+        "text": "C. Scatter chart",
+        "explanation": "Incorrect. A scatter chart compares numeric values. It does not rank the factors behind a result."
       },
       {
         "id": "d",
-        "text": "D. Scatter chart",
-        "explanation": "This is incorrect option. Scatter chart is not considered one of the main AI visuals in Power BI. While scatter charts are useful for visualizing the relationship between two numerical variables, they do not incorporate AI capabilities for advanced data analysis and insights generation like the key influencers, decomposition tree, and Q&A visuals do."
+        "text": "D. Card",
+        "explanation": "Incorrect. A card shows a single value. It cannot break a measure down by dimensions."
       }
     ],
     "correct": [
       "a",
-      "b",
-      "c"
+      "b"
     ],
-    "explanation": "Power BI includes several specialized visuals that provide considerable interactive experiences for report consumers. Often, these specialized visuals are called AI visuals because Power BI uses machine learning to discover insights from data. These visuals provide a simple way to deliver rich and interactive experiences to your report consumers.\n\nThe three main AI visuals are:\n\nKey influencers\n\nDecomposition tree\n\nQ&A\n\nUse of Copilot in Power BI:\n\nCopilot can help with: * Get Data help = Ask Copilot to explain which data source to pick (Excel, SQL, SharePoint, etc.). * Transform guidance = Get step-by-step tips for cleaning data in Power Query. * DAX formulas = Generate or explain DAX measures and calculated columns. * Modeling advice = Learn how to set relationships between tables correctly. * Visualization suggestions = Ask which chart best fits your data (bar, line, map, KPI). * Formatting tips = Get quick help on formatting visuals, labels, and axes. * Bookmark setup = Learn how to create and use bookmarks for navigation or resetting slicers. * Performance Analyzer = Ask Copilot to explain how to record and interpret performance logs. * Tooltips usage = Get guidance on enabling tooltips or adding custom explanations. * Groups and bins = Learn how to group categories or create numeric bins for analysis. * Filters vs slicers = Understand when to use filters and when slicers are better. * Drillthrough setup = Get instructions on creating drillthrough pages for detailed analysis. * Row-level security = Learn how to set up roles and restrict data access. * Themes and design = Ask Copilot for tips on applying themes and making reports look professional. * Buttons and navigation = Get help adding buttons for page navigation or actions. * Explain increase/decrease = Understand when the Analyze feature works and why it may be disabled. * Export options = Learn how to export data or visuals properly. * Publishing guidance = Get steps for publishing reports to Power BI Service. * Exam prep tips = Use Copilot to quiz yourself on interface questions (e.g., “Where is Performance Analyzer?”).\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/perform-analytics-power-bi/9-use-specialized-visuals\" target=\"_blank\" rel=\"noopener\">Use specialized visuals - Training | Microsoft Learn</a>"
+    "explanation": "Key influencers answers \"what drives this result?\". Decomposition tree answers \"how does this total break down?\" and is useful for root cause analysis.\n\nBoth are AI visuals, so Power BI uses machine learning to find insights in the data.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/perform-analytics-power-bi/9-use-specialized-visuals\" target=\"_blank\" rel=\"noopener\">Use specialized visuals | Microsoft Learn</a>"
   },
   {
     "id": "q290",
@@ -9826,32 +9809,32 @@
     "testSet": 2,
     "module": 3,
     "section": "Model data with Power BI",
-    "text": "You are building a Power BI dashboard for the HR team. They want to quickly explore data without knowing the underlying model. You add a Q&A visual to the report. An HR manager types: “Show average salary by department” and instantly sees a bar chart. Later, they ask: “Top 5 departments by headcount” and the visual updates accordingly. Which of the following statements correctly describe the Q&A visual?",
+    "text": "Your HR team's report is in a workspace on a paid Fabric capacity, and Copilot is turned on. Managers want to type questions such as \"Show average salary by department\" without building visuals. Which of the following statements are correct? (Select all that apply)",
     "options": [
       {
         "id": "a",
-        "text": "A. It uses natural language queries to generate visuals automatically.",
-        "explanation": "The Q&A visual in Power BI uses natural language queries provided by users to automatically generate visuals based on the data model. This allows users to quickly explore data without needing to know the underlying model or write complex queries."
+        "text": "A. Report viewers can ask data questions in plain language in the Copilot pane.",
+        "explanation": "Correct. Both report authors and report viewers can ask Copilot data questions about their semantic model or report."
       },
       {
         "id": "b",
-        "text": "B. It requires users to know DAX expressions to create queries.",
-        "explanation": "This is incorrect option. The Q&A visual does not require users to know DAX expressions to create queries. Instead, users can simply type their questions in natural language, and the visual will interpret and generate the appropriate visuals based on the query."
+        "text": "B. Managers must write DAX to ask a question.",
+        "explanation": "Incorrect. Questions are asked in natural language."
       },
       {
         "id": "c",
-        "text": "C. It can interpret synonyms and phrases if the model is trained with them.",
-        "explanation": "The Q&A visual in Power BI can interpret synonyms and phrases if the data model is trained with them. This means that users can use different terms or phrases to ask questions, and the visual will still be able to understand and generate the desired visuals."
+        "text": "C. The model author can improve answers by adding synonyms and using Prep data for AI.",
+        "explanation": "Correct. Synonyms clarify business terms, and Prep data for AI gives Copilot more context."
       },
       {
         "id": "d",
-        "text": "D. It only supports numeric measures and cannot display categorical breakdowns.",
-        "explanation": "This is incorrect option. The statement that the Q&A visual only supports numeric measures and cannot display categorical breakdowns is incorrect. The Q&A visual in Power BI can handle a variety of data types and can display both numeric and categorical data in the generated visuals."
+        "text": "D. A Power BI Pro license alone is enough to use Copilot.",
+        "explanation": "Incorrect. Copilot also needs a paid Fabric capacity (F2 or higher) or Power BI Premium (P1 or higher)."
       },
       {
         "id": "e",
-        "text": "E. It allows users to ask ad-hoc questions and get instant insights without building visuals manually.",
-        "explanation": "The Q&A visual in Power BI allows users to ask ad-hoc questions and get instant insights without the need to manually build visuals. This feature enables users, such as the HR team in this scenario, to quickly explore and analyze data without the need for extensive technical knowledge or visualization building skills. <a href=\"https://learn.microsoft.com/en-us/power-bi/create-reports/power-bi-tutorial-q-and-a/\" target=\"_blank\" rel=\"noopener\">Explore and create visuals in your reports using Power BI Q&A - Power BI | Microsoft Learn</a>"
+        "text": "E. Copilot can apply top N filtering to produce a visual, for example the top 5 departments by headcount.",
+        "explanation": "Correct. Copilot helps with top N filtering to produce the visual."
       }
     ],
     "correct": [
@@ -9859,7 +9842,7 @@
       "c",
       "e"
     ],
-    "explanation": "Exam Tips:\n\n<strong>Prepare Data</strong>\n\nSuggests queries in Power Query to clean and transform data. Explains applied steps in simple language to help you understand transformations. Helps create parameters for dynamic filtering during data preparation.\n\n<strong>Model Data</strong>\n\nAssists in writing DAX formulas for calculated columns and measures. Explains relationships between tables and suggests the right cardinality. Guides you in setting up hierarchies and grouping for easier analysis.\n\n<strong>Visualize and Analyze Data</strong>\n\nRecommends the best visual type for your dataset. Generates quick summaries of visuals in plain language. Helps configure Key Influencers or Decomposition Tree visuals by explaining what they show.\n\n<strong>Deploy and Maintain Assets</strong>\n\nSuggests how to publish reports to the Power BI Service. Explains workspace roles and permissions in simple terms. Guides you in setting up row-level security for controlled access. Keep in Mind: Q&A lets you type questions in plain language. It automatically creates visuals based on your query. No need to know DAX or coding. It understands synonyms if trained in the model. Works with both numbers and categories. Supports ad-hoc questions for instant insights. Helps non-technical users explore data easily. Visual updates dynamically as you change the query. <img src=\"images/questions/m3-image100.gif\" alt=\"\" /> The Q&A visual allows report consumers to ask questions of their data and receive responses as data visualizations. Similar to how web search engines parse and understand complex search requests, report consumers can write natural language questions (in English).\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/perform-analytics-power-bi/9-use-specialized-visuals\" target=\"_blank\" rel=\"noopener\">Use specialized visuals - Training | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-q-and-a?tabs=powerbi-desktop\" target=\"_blank\" rel=\"noopener\">Create a Q&A visual in a report - Power BI | Microsoft Learn</a>"
+    "explanation": "Copilot data questions work from the semantic model, so clear table, column and measure names matter.\n\nThe only supported language is English.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-ask-data-question\" target=\"_blank\" rel=\"noopener\">Ask Copilot data questions | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-introduction\" target=\"_blank\" rel=\"noopener\">Copilot for Power BI overview | Microsoft Learn</a>"
   },
   {
     "id": "q291",
@@ -9877,12 +9860,12 @@
       {
         "id": "b",
         "text": "B. The lock icon indicates that the split was suggested by AI and is optional.",
-        "explanation": "This is incorrect option. The light bulb icon signifies that the report consumer used an AI split to discover the best next split in the data. In this case, the Region split was suggested by an AI feature to help users explore the data further."
+        "explanation": "This is incorrect option. The lock icon does not indicate that the split was suggested by AI; it means that the split is fixed and cannot be removed by consumers. It is a deliberate choice made by the report author for analysis purposes."
       },
       {
         "id": "c",
         "text": "C. The light bulb icon means the report consumer used an AI split to discover the best next split.",
-        "explanation": "The lock icon does not indicate that the split was suggested by AI; it means that the split is fixed and cannot be removed by consumers. It is a deliberate choice made by the report author for analysis purposes."
+        "explanation": "The light bulb icon signifies that the report consumer used an AI split to discover the best next split in the data. In this case, the Region split was suggested by an AI feature to help users explore the data further."
       },
       {
         "id": "d",
@@ -9899,7 +9882,7 @@
       "a",
       "c"
     ],
-    "explanation": "Lock icon - Added by the report author and locked so it cannot be removed.\n\nLight bulb icon - Indicates an AI split chosen by the consumer to discover the best split.\n\nPhrase from Learning Path:\n\nFor a demonstration of the Decomposition Tree visual, watch the following video. The lock icon next to the Prod Category split means that the report author added the split and set it so that it can't be removed. Additionally, the light bulb icon next to the Region split means that the report consumer used an AI split to discover the best split.\n\n<img src=\"images/questions/m3-image101.png\" alt=\"\" />\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/perform-analytics-power-bi/9-use-specialized-visuals\" target=\"_blank\" rel=\"noopener\">Use specialized visuals - Training | Microsoft Learn</a>"
+    "explanation": "Lock icon - Added by the report author and locked so it cannot be removed.\n\nLight bulb icon - Indicates an AI split chosen by the consumer to discover the best split.\n\nPhrase from Learning Path:\n\nThe lock icon next to the Prod Category split means that the report author added the split and set it so that it can't be removed. Additionally, the light bulb icon next to the Region split means that the report consumer used an AI split to discover the best split.\n\n<img src=\"images/questions/m3-image101.png\" alt=\"\" />\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/perform-analytics-power-bi/9-use-specialized-visuals\" target=\"_blank\" rel=\"noopener\">Use specialized visuals - Training | Microsoft Learn</a>"
   },
   {
     "id": "q292",
@@ -10319,33 +10302,33 @@
     "testSet": 3,
     "module": 4,
     "section": "Design effective reports in Power BI",
-    "text": "At ABC Corporation Technologies, Arjun wants to collaborate with his teammates on building multiple reports and datasets before sharing them with business users. Which Power BI service feature should Arjun use to enable this collaboration?",
+    "text": "At ABC Corporation Technologies, Arjun wants to collaborate with his teammates on building multiple reports and semantic models before sharing them with business users. Which Power BI service feature should Arjun use to enable this collaboration?",
     "options": [
       {
         "id": "a",
         "text": "A. Apps",
-        "explanation": "This is incorrect option. Apps in Power BI are used to distribute collections of dashboards, reports, and datasets to users. They are not specifically designed for collaboration among team members during the report and dataset building process."
+        "explanation": "This is incorrect option. Apps in Power BI are used to distribute collections of dashboards, reports, and semantic models to users. They are not specifically designed for collaboration among team members during the report and semantic model building process."
       },
       {
         "id": "b",
         "text": "B. Workspaces",
-        "explanation": "Workspaces in Power BI are collaborative environments where team members can work together on building reports and datasets. They allow for sharing and editing of content before finalizing and sharing with business users, making them the ideal choice for Arjun's scenario. <a href=\"https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-the-new-workspaces?source=recommendations\" target=\"_blank\" rel=\"noopener\">Create a workspace in Power BI - Power BI | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-give-access-new-workspaces?source=recommendations\" target=\"_blank\" rel=\"noopener\">Give Users Access to Workspaces - Power BI | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces?source=recommendations\" target=\"_blank\" rel=\"noopener\">Roles in workspaces in Power BI - Power BI | Microsoft Learn</a> Checkout description for more explanation on workspaces."
+        "explanation": "Workspaces in Power BI are collaborative environments where team members can work together on building reports and semantic models. They allow for sharing and editing of content before finalizing and sharing with business users, making them the ideal choice for Arjun's scenario. <a href=\"https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-create-the-new-workspaces?source=recommendations\" target=\"_blank\" rel=\"noopener\">Create a workspace in Power BI - Power BI | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-give-access-new-workspaces?source=recommendations\" target=\"_blank\" rel=\"noopener\">Give Users Access to Workspaces - Power BI | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-roles-new-workspaces?source=recommendations\" target=\"_blank\" rel=\"noopener\">Roles in workspaces in Power BI - Power BI | Microsoft Learn</a> Checkout description for more explanation on workspaces."
       },
       {
         "id": "c",
         "text": "C. Dashboards",
-        "explanation": "This is incorrect option. Dashboards in Power BI are visual representations of data that provide a high-level overview of key metrics and insights. While they can be shared with others, they do not provide the collaborative features needed for team members to work together on building reports and datasets. <a href=\"https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards\" target=\"_blank\" rel=\"noopener\">Intro to dashboards for Power BI designers - Power BI | Microsoft Learn</a>"
+        "explanation": "This is incorrect option. Dashboards in Power BI are visual representations of data that provide a high-level overview of key metrics and insights. While they can be shared with others, they do not provide the collaborative features needed for team members to work together on building reports and semantic models. <a href=\"https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboards\" target=\"_blank\" rel=\"noopener\">Intro to dashboards for Power BI designers - Power BI | Microsoft Learn</a>"
       },
       {
         "id": "d",
         "text": "D. Semantic models",
-        "explanation": "This is incorrect option. Semantic models in Power BI are data models that define the relationships between different data sources and elements in a Power BI report. While important for data analysis and visualization, semantic models do not provide the collaboration features required for team members to work together on building reports and datasets."
+        "explanation": "This is incorrect option. Semantic models in Power BI are data models that define the relationships between different data sources and elements in a Power BI report. While important for data analysis and visualization, semantic models do not provide the collaboration features required for team members to work together on building reports and semantic models."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "Create a Workspace in Power BI\n\nWorkspaces are created in the Power BI Service (browser at app.powerbi.com), not in Desktop.\n\nWorkspace stores content like dashboards, reports, semantic models, paginated reports, and dataflows.\n\nYou can bundle workspace content into an app for wider distribution.\n\nWorkspace settings allow you to configure name, description, and image.\n\nPremium capacity settings can be applied to workspaces for dedicated performance.\n\nGive Users Access to Workspaces\n\nOnly Admins can manage access and add/remove users.\n\nWorkspace creators are automatically Admins.\n\nUsers are assigned roles (Admin, Member, Contributor, Viewer) when added.\n\nViewer role enforces row-level security for Pro users browsing content.\n\nAccess can be given to individuals or groups like Microsoft 365 groups or security groups.\n\nRoles in Workspaces\n\nAdmin: Full control - manage access, settings, and delete workspace.\n\nMember: Can publish, update, and share content but not manage access.\n\nContributor: Can create and edit reports/dashboards but cannot publish apps.\n\nViewer: Read-only access; can view and interact but not edit.\n\nKey Takeaway for PL-300 Exam\n\nWorkspaces = collaboration hub for building and staging content.\n\nAccess management = controlled by Admins with role-based permissions.\n\nRoles = define who can create, edit, publish, or just view content."
+    "explanation": "Create a Workspace in Power BI:\n\nWorkspaces are created in the Power BI Service (browser at app.powerbi.com), not in Desktop.\n\nWorkspace stores content like dashboards, reports, semantic models, paginated reports, and dataflows.\n\nYou can bundle workspace content into an app for wider distribution.\n\nWorkspace settings allow you to configure name, description, and image.\n\nPremium capacity settings can be applied to workspaces for dedicated performance.\n\nGive Users Access to Workspaces:\n\nAdmins can add or remove any user. Members can add users with the Member role or lower.\n\nWorkspace creators are automatically Admins.\n\nUsers are assigned roles (Admin, Member, Contributor, Viewer) when added.\n\nUse the Viewer role to enforce row-level security (RLS) for users who browse content in a workspace.\n\nAccess can be given to individuals or groups like Microsoft 365 groups or security groups.\n\nRoles in Workspaces:\n\nAdmin: Full control - manage access, settings, and delete workspace.\n\nMember: Can publish, update, and share content, and can add users with lower permissions.\n\nContributor: Can create and edit reports/dashboards but cannot publish apps.\n\nViewer: Read-only access; can view and interact but not edit.\n\nKey Takeaway for PL-300 Exam:\n\nWorkspaces = collaboration hub for building and staging content.\n\nAccess management = role-based. Admins have full control, and Members can add members or others with lower permissions.\n\nRoles = define who can create, edit, publish, or just view content."
   },
   {
     "id": "q304",
@@ -10732,7 +10715,7 @@
       {
         "id": "a",
         "text": "A. Version control in Power BI Desktop",
-        "explanation": "This is incorrect option. Version control in Power BI Desktop allows users to manage different versions of their reports and datasets within the Power BI Desktop application. It does not control the release of updates to end-users or determine when changes appear."
+        "explanation": "This is incorrect option. Version control in Power BI Desktop allows users to manage different versions of their reports and semantic models within the Power BI Desktop application. It does not control the release of updates to end-users or determine when changes appear."
       },
       {
         "id": "b",
@@ -10748,7 +10731,7 @@
     "correct": [
       "c"
     ],
-    "explanation": "In Power BI, when you design an app in a workspace, you can keep making changes to reports, dashboards, and datasets inside that workspace. However, those changes are not automatically visible to end users of the app. Instead:\n\nYou can edit and refine content in the workspace as much as you want.\n\nUsers of the app continue to see the last published version until you explicitly publish a new one.\n\nThis gives you full control over when updates are released, ensuring that changes are only rolled out when they’re ready and approved.\n\nIn short:\n\nWorkspace = development area (changes are ongoing).\n\nApp = controlled distribution (users only see updates when a new version is published)."
+    "explanation": "In Power BI, when you design an app in a workspace, you can keep making changes to reports, dashboards, and semantic models inside that workspace. However, those changes are not automatically visible to end users of the app. Instead:\n\nYou can edit and refine content in the workspace as much as you want.\n\nUsers of the app continue to see the last published version until you explicitly publish a new one.\n\nThis gives you full control over when updates are released, ensuring that changes are only rolled out when they’re ready and approved.\n\nIn short:\n\nWorkspace = development area (changes are ongoing).\n\nApp = controlled distribution (users only see updates when a new version is published)."
   },
   {
     "id": "q316",
@@ -11144,7 +11127,7 @@
       {
         "id": "a",
         "text": "Folders are organizational units that help manage artifacts within a workspace.",
-        "explanation": "Folders in Power BI workspaces serve as organizational units to help manage and categorize artifacts such as reports, dashboards, datasets, and dataflows. They allow users to group related items together for easier navigation and access within the workspace."
+        "explanation": "Folders in Power BI workspaces serve as organizational units to help manage and categorize artifacts such as reports, dashboards, semantic models, and dataflows. They allow users to group related items together for easier navigation and access within the workspace."
       },
       {
         "id": "b",
@@ -11159,7 +11142,7 @@
       {
         "id": "d",
         "text": "You can move single or multiple items into folders and subfolders.",
-        "explanation": "Users have the ability to move single or multiple items into folders and subfolders within a Power BI workspace. This feature enables users to group related items together, making it easier to manage and access specific artifacts within the workspace. Remember: Folders are organizational only - they don’t change permissions or security. They are available in the Power BI Service (not in Desktop). They are especially useful in large workspaces with many reports and datasets."
+        "explanation": "Users have the ability to move single or multiple items into folders and subfolders within a Power BI workspace. This feature enables users to group related items together, making it easier to manage and access specific artifacts within the workspace. Remember: Folders are organizational only - they don’t change permissions or security. They are available in the Power BI Service (not in Desktop). They are especially useful in large workspaces with many reports and semantic models."
       }
     ],
     "correct": [
@@ -11167,7 +11150,7 @@
       "b",
       "d"
     ],
-    "explanation": "Power BI now allows you to organize items (reports, datasets, dashboards, dataflows) into folders inside a workspace, making it easier to manage and navigate large collections of content.\n\nPurpose of folders:\n\nWorkspaces can quickly become cluttered as the number of reports, dashboards, and datasets grows.\n\nFolders provide a way to group related items together, improving discoverability and reducing confusion.\n\nSupported items:\n\nYou can organize reports, dashboards, datasets, and dataflows into folders.\n\nThis helps teams separate content by project, department, or function.\n\nCollaboration benefits:\n\nMultiple users working in the same workspace can easily find the content they need.\n\nRole-based access still applies - folders don’t override workspace permissions.\n\nPractical example:\n\nIn a Finance workspace, you might create folders like:\n\nMonthly Reports\n\nQuarterly Dashboards\n\nDataflows for Compliance\n\nThis way, analysts and managers can quickly locate the right content without scrolling through a flat list.\n\n<img src=\"images/questions/m4-image14.png\" alt=\"\" />\n\n<a href=\"https://learn.microsoft.com/en-us/training/modules/manage-workspaces-power-bi-service/4-explore-publishing-process\" target=\"_blank\" rel=\"noopener\">Publish to Power BI service - Training | Microsoft Learn</a>"
+    "explanation": "Power BI now allows you to organize items (reports, semantic models, dashboards, dataflows) into folders inside a workspace, making it easier to manage and navigate large collections of content.\n\nPurpose of folders:\n\nWorkspaces can quickly become cluttered as the number of reports, dashboards, and semantic models grows.\n\nFolders provide a way to group related items together, improving discoverability and reducing confusion.\n\nSupported items:\n\nYou can organize reports, dashboards, semantic models, and dataflows into folders.\n\nThis helps teams separate content by project, department, or function.\n\nCollaboration benefits:\n\nMultiple users working in the same workspace can easily find the content they need.\n\nRole-based access still applies - folders don’t override workspace permissions.\n\nPractical example:\n\nIn a Finance workspace, you might create folders like:\n\nMonthly Reports\n\nQuarterly Dashboards\n\nDataflows for Compliance\n\nThis way, analysts and managers can quickly locate the right content without scrolling through a flat list.\n\n<img src=\"images/questions/m4-image14.png\" alt=\"\" />\n\n<a href=\"https://learn.microsoft.com/en-us/training/modules/manage-workspaces-power-bi-service/4-explore-publishing-process\" target=\"_blank\" rel=\"noopener\">Publish to Power BI service - Training | Microsoft Learn</a>"
   },
   {
     "id": "q328",
@@ -11564,17 +11547,17 @@
       {
         "id": "b",
         "text": "Power BI initiates scheduled refreshes on a besteffort basis, aiming to start within 15 minutes of the scheduled time, but delays of up to one hour can occur.",
-        "explanation": "This statement is correct. Power BI initiates scheduled refreshes on a best-effort basis, aiming to start within 15 minutes of the scheduled time. However, delays of up to one hour can occur due to various factors such as system load, network issues, or dataset complexity."
+        "explanation": "This statement is correct. Power BI initiates scheduled refreshes on a best-effort basis, aiming to start within 15 minutes of the scheduled time. However, delays of up to one hour can occur due to various factors such as system load, network issues, or semantic model complexity."
       },
       {
         "id": "c",
-        "text": "Scheduled refresh can only be run manually by the dataset owner.",
-        "explanation": "This statement is incorrect. Scheduled refresh in Power BI can be automated and set up to run at specific intervals without manual intervention by the dataset owner. This automation helps ensure data is up-to-date without requiring manual intervention."
+        "text": "Scheduled refresh can only be run manually by the semantic model owner.",
+        "explanation": "This statement is incorrect. Scheduled refresh in Power BI can be automated and set up to run at specific intervals without manual intervention by the semantic model owner. This automation helps ensure data is up-to-date without requiring manual intervention."
       },
       {
         "id": "d",
         "text": "Scheduled refresh is guaranteed to complete within five minutes of the scheduled time.",
-        "explanation": "This statement is incorrect. Scheduled refresh in Power BI does not guarantee completion within five minutes of the scheduled time. The duration of the refresh process can vary depending on the size of the dataset, complexity of the data transformations, and other factors impacting data refresh."
+        "explanation": "This statement is incorrect. Scheduled refresh in Power BI does not guarantee completion within five minutes of the scheduled time. The duration of the refresh process can vary depending on the size of the semantic model, complexity of the data transformations, and other factors impacting data refresh."
       }
     ],
     "correct": [
@@ -11953,27 +11936,27 @@
     "testSet": 3,
     "module": 4,
     "section": "Design effective reports in Power BI",
-    "text": "You have defined two parameters, RangeStart and RangeEnd, in Power BI Desktop to configure incremental refresh. To correctly apply the filter on your dataset’s OrderDate column, which condition should you use in the Filter Rows window?",
+    "text": "You have defined two parameters, RangeStart and RangeEnd, in Power BI Desktop to configure incremental refresh. To correctly apply the filter on your semantic model’s OrderDate column, which condition should you use in the Filter Rows window?",
     "options": [
       {
         "id": "a",
         "text": "Keep rows where OrderDate ≥ RangeStart and OrderDate < RangeEnd.",
-        "explanation": "The correct condition for applying the filter on the dataset's OrderDate column in the Filter Rows window is to keep rows where OrderDate is greater than or equal to RangeStart and less than RangeEnd. This condition ensures that only the rows within the specified date range are included in the dataset for incremental refresh. <a href=\"https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure\" target=\"_blank\" rel=\"noopener\">Configure incremental refresh for Power BI semantic models - Power BI | Microsoft Learn</a> <img src=\"images/questions/m4-image31.png\" alt=\"\" />"
+        "explanation": "The correct condition for applying the filter on the semantic model's OrderDate column in the Filter Rows window is to keep rows where OrderDate is greater than or equal to RangeStart and less than RangeEnd. This condition ensures that only the rows within the specified date range are included in the semantic model for incremental refresh. <a href=\"https://learn.microsoft.com/en-us/power-bi/connect-data/incremental-refresh-configure\" target=\"_blank\" rel=\"noopener\">Configure incremental refresh for Power BI semantic models - Power BI | Microsoft Learn</a> <img src=\"images/questions/m4-image31.png\" alt=\"\" />"
       },
       {
         "id": "b",
         "text": "Keep rows where OrderDate ≤ RangeStart and OrderDate > RangeEnd.",
-        "explanation": "This condition is incorrect as it specifies to keep rows where OrderDate is less than or equal to RangeStart and greater than RangeEnd. This condition would not filter the dataset correctly based on the defined parameters for incremental refresh."
+        "explanation": "This condition is incorrect as it specifies to keep rows where OrderDate is less than or equal to RangeStart and greater than RangeEnd. This condition would not filter the semantic model correctly based on the defined parameters for incremental refresh."
       },
       {
         "id": "c",
         "text": "Keep rows where CustomerName ≥ RangeStart and CustomerName < RangeEnd.",
-        "explanation": "This condition is incorrect as it specifies to keep rows where CustomerName is greater than or equal to RangeStart and less than RangeEnd. Since the parameters defined for incremental refresh are related to OrderDate, using CustomerName in the filter condition would not apply the correct filter to the dataset."
+        "explanation": "This condition is incorrect as it specifies to keep rows where CustomerName is greater than or equal to RangeStart and less than RangeEnd. Since the parameters defined for incremental refresh are related to OrderDate, using CustomerName in the filter condition would not apply the correct filter to the semantic model."
       },
       {
         "id": "d",
         "text": "Keep rows where OrderDate = RangeStart OR OrderDate = RangeEnd.",
-        "explanation": "This condition is incorrect as it specifies to keep rows where OrderDate is equal to either RangeStart or RangeEnd. This condition would not capture the range of dates specified by the parameters for incremental refresh, leading to incorrect filtering of the dataset."
+        "explanation": "This condition is incorrect as it specifies to keep rows where OrderDate is equal to either RangeStart or RangeEnd. This condition would not capture the range of dates specified by the parameters for incremental refresh, leading to incorrect filtering of the semantic model."
       }
     ],
     "correct": [
@@ -12841,23 +12824,23 @@
     "testSet": 3,
     "module": 4,
     "section": "Design effective reports in Power BI",
-    "text": "State True or False: You must create a DirectQuery model that connects to the database before enabling SSO. Publishing the DirectQuery model to the Power BI Service is required before setting credentials. Enabling SSO in the Power BI Service allows Power BI to pass the user’s identity to the data source. With SSO enabled, the database enforces RLS based on the user’s identity. You must still create RLS roles in Power BI when the database already enforces RLS. SSO works only with Import mode datasets",
+    "text": "State True or False for each statement. 1. You must create a DirectQuery model that connects to the database before enabling SSO. 2. Publishing the DirectQuery model to the Power BI Service is required before setting credentials. 3. Enabling SSO in the Power BI Service allows Power BI to pass the user’s identity to the data source. 4. With SSO enabled, the database enforces RLS based on the user’s identity. 5. You must still create RLS roles in Power BI when the database already enforces RLS. 6. SSO works only with Import mode semantic models.",
     "options": [
       {
         "id": "a",
-        "text": "You must create a DirectQuery model that connects to the database before enabling SSO. - False Publishing the DirectQuery model to the Power BI Service is required before setting credentials. - False Enabling SSO in the Power BI Service allows Power BI to pass the user’s identity to the data source. - False With SSO enabled, the database enforces RLS based on the user’s identity. - True You must still create RLS roles in Power BI when the database already enforces RLS. - False SSO works only with Import mode datasets. - False",
+        "text": "False, False, False, True, False, False",
         "explanation": "This is incorrect option"
       },
       {
         "id": "b",
-        "text": "You must create a DirectQuery model that connects to the database before enabling SSO. - True Publishing the DirectQuery model to the Power BI Service is required before setting credentials. - True Enabling SSO in the Power BI Service allows Power BI to pass the user’s identity to the data source. - True With SSO enabled, the database enforces RLS based on the user’s identity. - True You must still create RLS roles in Power BI when the database already enforces RLS. - False SSO works only with Import mode datasets. - False",
+        "text": "True, True, True, True, False, False",
         "explanation": "This is correct option"
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "You must create a DirectQuery model that connects to the database before enabling SSO.\n\nTrue - First, you need a report that connects directly to the database (not imported data).\n\nPublishing the DirectQuery model to the Power BI Service is required before setting credentials.\n\nTrue - After building the report, you upload it to Power BI online before you can set up SSO.\n\nEnabling SSO in the Power BI Service allows Power BI to pass the user’s identity to the data source.\n\nTrue - When SSO is turned on, Power BI tells the database who the user is.\n\nWith SSO enabled, the database enforces RLS based on the user’s identity.\n\nTrue - The database itself decides what rows each person can see, based on their login.\n\nYou must still create RLS roles in Power BI when the database already enforces RLS.\n\nFalse, you don’t need to make roles in Power BI if the database already has them.\n\nSSO works only with Import mode datasets.\n\nFalse, SSO works with DirectQuery, not Import mode.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/row-level-security-power-bi/3a-use-single-sign-on-for-directquery\" target=\"_blank\" rel=\"noopener\">Use single sign-on (SSO) for DirectQuery sources - Training | Microsoft Learn</a>"
+    "explanation": "You must create a DirectQuery model that connects to the database before enabling SSO.\n\nTrue - First, you need a report that connects directly to the database (not imported data).\n\nPublishing the DirectQuery model to the Power BI Service is required before setting credentials.\n\nTrue - After building the report, you upload it to Power BI online before you can set up SSO.\n\nEnabling SSO in the Power BI Service allows Power BI to pass the user’s identity to the data source.\n\nTrue - When SSO is turned on, Power BI tells the database who the user is.\n\nWith SSO enabled, the database enforces RLS based on the user’s identity.\n\nTrue - The database itself decides what rows each person can see, based on their login.\n\nYou must still create RLS roles in Power BI when the database already enforces RLS.\n\nFalse, you don’t need to make roles in Power BI if the database already has them.\n\nSSO works only with Import mode semantic models.\n\nFalse, SSO isn’t limited to Import mode. It works with DirectQuery, and the on-premises data gateway also supports refresh using SSO for the Active Directory-based options.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/row-level-security-power-bi/3a-use-single-sign-on-for-directquery\" target=\"_blank\" rel=\"noopener\">Use single sign-on (SSO) for DirectQuery sources - Training | Microsoft Learn</a>"
   },
   {
     "id": "q376",
@@ -13166,28 +13149,28 @@
     "testSet": 3,
     "module": 4,
     "section": "Design effective reports in Power BI",
-    "text": "Scenario: You are analyzing sales data in Power BI Service using Quick Insights. You notice a card showing a sudden spike in revenue for a specific region. You want to drill deeper into this card to uncover related trends without rerunning insights across the entire dataset. Which action should you take?",
+    "text": "Scenario: You are analyzing sales data in Power BI Service using Quick Insights. You notice a card showing a sudden spike in revenue for a specific region. You want to drill deeper into this card to uncover related trends without rerunning insights across the entire semantic model. Which action should you take?",
     "options": [
       {
         "id": "a",
         "text": "A. Select Get insights from the card to generate scoped insights.",
-        "explanation": "Selecting \"Get insights from the card\" allows you to generate scoped insights specifically related to the data displayed on the card. This action helps you drill deeper into the sudden spike in revenue for the specific region without rerunning insights across the entire dataset, providing more focused analysis."
+        "explanation": "Selecting \"Get insights from the card\" allows you to generate scoped insights specifically related to the data displayed on the card. This action helps you drill deeper into the sudden spike in revenue for the specific region without rerunning insights across the entire semantic model, providing more focused analysis."
       },
       {
         "id": "b",
         "text": "B. Pin the card to a dashboard and configure alerts for deeper analysis.",
-        "explanation": "Pinning the card to a dashboard and configuring alerts may help in monitoring the sudden spike in revenue, but it does not directly address the need to drill deeper into the card to uncover related trends without rerunning insights across the entire dataset. This action focuses more on dashboard visualization and alerting rather than detailed analysis."
+        "explanation": "Pinning the card to a dashboard and configuring alerts may help in monitoring the sudden spike in revenue, but it does not directly address the need to drill deeper into the card to uncover related trends without rerunning insights across the entire semantic model. This action focuses more on dashboard visualization and alerting rather than detailed analysis."
       },
       {
         "id": "c",
         "text": "C. Open the card in Focus mode and apply filters to explore related trends.",
-        "explanation": "Opening the card in Focus mode and applying filters to explore related trends can help in analyzing the sudden spike in revenue for the specific region, but it does not provide the option to generate scoped insights without rerunning insights across the entire dataset. This action allows for more detailed exploration but may not be as efficient as selecting \"Get insights from the card.\""
+        "explanation": "Opening the card in Focus mode and applying filters to explore related trends can help in analyzing the sudden spike in revenue for the specific region, but it does not provide the option to generate scoped insights without rerunning insights across the entire semantic model. This action allows for more detailed exploration but may not be as efficient as selecting \"Get insights from the card.\""
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "Scoped analysis: Instead of scanning the entire dataset, Power BI narrows its analysis to the measure or value shown in the card (e.g., Revenue for Region A).\n\nEfficiency: Saves time by avoiding a full dataset rescan.\n\nContextual insights: Helps you quickly understand anomalies like a sudden spike in revenue for a particular region.\n\nActionable exploration: You can drill deeper into the reasons behind the change without leaving the context of that card.\n\nFor example,\n\nYou have a Revenue card showing ₹50M for the South Region.\n\nSelecting Get insights from the card might reveal:\n\nA sudden increase due to a new product launch.\n\nA seasonal sales surge.\n\nA large order from a single customer.\n\nIn short: Get insights from the card provides focused, contextual explanations for the value in that card, helping you drill deeper into anomalies without rerunning insights across the entire dataset."
+    "explanation": "Scoped analysis: Instead of scanning the entire semantic model, Power BI narrows its analysis to the measure or value shown in the card (e.g., Revenue for Region A).\n\nEfficiency: Saves time by avoiding a full semantic model rescan.\n\nContextual insights: Helps you quickly understand anomalies like a sudden spike in revenue for a particular region.\n\nActionable exploration: You can drill deeper into the reasons behind the change without leaving the context of that card.\n\nFor example,\n\nYou have a Revenue card showing ₹50M for the South Region.\n\nSelecting Get insights from the card might reveal:\n\nA sudden increase due to a new product launch.\n\nA seasonal sales surge.\n\nA large order from a single customer.\n\nIn short: Get insights from the card provides focused, contextual explanations for the value in that card, helping you drill deeper into anomalies without rerunning insights across the entire semantic model."
   },
   {
     "id": "q388",
@@ -13544,33 +13527,33 @@
     "testSet": 3,
     "module": 4,
     "section": "Design effective reports in Power BI",
-    "text": "Where can we set up specific refresh times to refresh data in published datasets?",
+    "text": "Where can we set up specific refresh times to refresh data in published semantic models?",
     "options": [
       {
         "id": "a",
         "text": "Data gateway",
-        "explanation": "This is incorrect option. The Data Gateway is used to connect on-premises data sources to Power BI, but it is not the place where specific refresh times for published datasets can be set up."
+        "explanation": "This is incorrect option. The Data Gateway is used to connect on-premises data sources to Power BI, but it is not the place where specific refresh times for published semantic models can be set up."
       },
       {
         "id": "b",
         "text": "Data source settings",
-        "explanation": "This is incorrect option. Data source settings allow you to configure how data is retrieved from a specific data source, but it does not provide the option to set up specific refresh times for published datasets."
+        "explanation": "This is incorrect option. Data source settings allow you to configure how data is retrieved from a specific data source, but it does not provide the option to set up specific refresh times for published semantic models."
       },
       {
         "id": "c",
         "text": "Power Query Editor",
-        "explanation": "This is incorrect option. Power Query Editor is used to transform and clean data before loading it into Power BI, but it does not offer the functionality to set up specific refresh times for published datasets."
+        "explanation": "This is incorrect option. Power Query Editor is used to transform and clean data before loading it into Power BI, but it does not offer the functionality to set up specific refresh times for published semantic models."
       },
       {
         "id": "d",
         "text": "Scheduled refresh",
-        "explanation": "Scheduled refresh is where you can set up specific refresh times for published datasets in Power BI. This feature allows you to schedule when data should be refreshed to ensure that reports and dashboards are up to date with the latest information. <img src=\"images/questions/m4-image77.png\" alt=\"\" />"
+        "explanation": "Scheduled refresh is where you can set up specific refresh times for published semantic models in Power BI. This feature allows you to schedule when data should be refreshed to ensure that reports and dashboards are up to date with the latest information."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "What Scheduled Refresh Does\n\nPurpose: Keeps reports and dashboards aligned with the latest data by automatically refreshing datasets at defined times.\n\nScope: Applies to datasets published to the Power BI Service (not Desktop).\n\nAutomation: Removes the need for manual refreshes, ensuring stakeholders always see current information.\n\n<img src=\"images/questions/m4-image78.png\" alt=\"\" />\n\nHow It Works\n\nDataset published to Power BI Service\n\nAfter you publish from Power BI Desktop, the dataset resides in the Service.\n\nConfigure refresh schedule\n\nIn the Service, go to Dataset settings - Scheduled refresh.\n\nChoose frequency (daily, weekly) and specific times.\n\nData source credentials\n\nEnsure credentials are stored and valid so Power BI can access the source automatically.\n\nFor onpremises sources, an onpremises data gateway is required.\n\nFor cloud sources (e.g., Azure SQL Database), no gateway is needed.\n\nRefresh execution\n\nAt the scheduled times, Power BI queries the source, updates the dataset, and refreshes visuals.\n\nDashboards and reports reflect the new data immediately.\n\nLimits\n\nPower BI Pro (shared capacity) - up to 8 refreshes per day.\n\nPower BI Premium (dedicated capacity) - up to 48 refreshes per day (every 30 minutes).\n\nDataset size: Pro supports up to 1 GB per dataset, Premium supports much larger datasets (up to 400 GB with large models).\n\nExample\n\nFinance team publishes a Revenue KPI dashboard.\n\nThey set a scheduled refresh at 8 AM, 12 PM, and 4 PM daily.\n\nEach refresh pulls the latest sales data, so the CFO always sees uptodate revenue numbers without manual intervention."
+    "explanation": "What Scheduled Refresh Does:\n\nPurpose: Keeps reports and dashboards aligned with the latest data by automatically refreshing semantic models at defined times.\n\nScope: Applies to semantic models published to the Power BI Service (not Desktop).\n\nAutomation: Removes the need for manual refreshes, ensuring stakeholders always see current information.\n\n<img src=\"images/questions/m4-image78.png\" alt=\"\" />\n\nHow It Works:\n\nSemantic model published to Power BI Service:\n\nAfter you publish from Power BI Desktop, the semantic model resides in the Service.\n\nConfigure refresh schedule:\n\nIn the Service, go to Semantic model settings - Scheduled refresh.\n\nChoose frequency (daily, weekly) and specific times.\n\nData source credentials:\n\nEnsure credentials are stored and valid so Power BI can access the source automatically.\n\nFor onpremises sources, an onpremises data gateway is required.\n\nFor cloud sources (e.g., Azure SQL Database), no gateway is needed.\n\nRefresh execution:\n\nAt the scheduled times, Power BI queries the source, updates the semantic model, and refreshes visuals.\n\nDashboards and reports reflect the new data immediately.\n\nLimits:\n\nPower BI Pro (shared capacity) - up to 8 refreshes per day.\n\nPower BI Premium (dedicated capacity) - up to 48 refreshes per day (every 30 minutes).\n\nSemantic model size: Pro supports up to 1 GB per semantic model, Premium supports much larger semantic models (up to 400 GB with large models).\n\nExample:\n\nFinance team publishes a Revenue KPI dashboard.\n\nThey set a scheduled refresh at 8 AM, 12 PM, and 4 PM daily.\n\nEach refresh pulls the latest sales data, so the CFO always sees uptodate revenue numbers without manual intervention."
   },
   {
     "id": "q400",
@@ -13923,28 +13906,28 @@
     "testSet": 3,
     "module": 5,
     "section": "Manage and secure Power BI",
-    "text": "A company uses Microsoft Excel workbooks to store consolidated sales data. Workbooks are stored on OneDrive for Business. Match each Power BI feature to its requirement. Requirements: 1. Enable user-friendly reporting on phone. 2. Use natural language to query and aggregate data. Features: A. Mobile Apps. B. Q&A.",
+    "text": "You placed and resized several visuals by hand on the mobile layout canvas of a report page. A colleague then selects Auto-create in the Page visuals pane. What happens?",
     "options": [
       {
         "id": "a",
-        "text": "1. Q&A 2. Mobile Apps",
-        "explanation": "Mobile Apps allow users to access and view Power BI reports on their phones, enabling user-friendly reporting on mobile devices. This feature is essential for users who need to access and interact with reports on the go."
+        "text": "Your visuals stay, and the other report visuals are added below them.",
+        "explanation": "Incorrect. Auto-create does not keep the visuals already on the mobile canvas."
       },
       {
         "id": "b",
-        "text": "1. Mobile Apps 2. Q&A",
-        "explanation": "Q&A feature in Power BI allows users to use natural language queries to ask questions and aggregate data. This feature enables users to interact with data in a more intuitive and conversational way, making it easier to derive insights and make data-driven decisions. <a href=\"https://learn.microsoft.com/en-us/power-bi/explore-reports/mobile/mobile-apps-for-mobile-devices\" target=\"_blank\" rel=\"noopener\">What Are the Power BI Mobile Apps? - Power BI | Microsoft Learn</a> <img src=\"images/questions/m5-image3.png\" alt=\"\" />"
+        "text": "The visuals on the mobile canvas are removed and a new layout is generated. Undo brings your layout back.",
+        "explanation": "Correct. Auto-create removes visuals already on the mobile canvas. Use Undo (Ctrl+Z) to go back."
       },
       {
         "id": "c",
-        "text": "1. Export to Excel 2. Get data from files",
-        "explanation": "Export to Excel allows users to export Power BI data to Excel for further analysis and manipulation. Get data from files feature enables users to connect to and import data from external files, such as Excel workbooks stored on OneDrive for Business. These features are not directly related to the requirements mentioned in the question."
+        "text": "The web layout of the page is rearranged to match the phone layout.",
+        "explanation": "Incorrect. The mobile layout is a separate view of the report page."
       }
     ],
     "correct": [
       "b"
     ],
-    "explanation": "Enable user-friendly reporting on phone - This means users should be able to view and interact with reports easily on their mobile phones without needing a computer.\n\nReports should look good, be easy to read, and allow basic actions like tapping to filter data or scrolling through charts all from a mobile app (like the Power BI mobile app).\n\nExample:\n\nA sales manager can check today’s sales numbers or performance charts from their phone while traveling.\n\nAn employee can quickly view a dashboard showing customer feedback without opening a laptop.\n\nUse natural language to query and aggregate data - This means users should be able to view and interact with reports easily on their mobile phones without needing a computer.\n\nReports should look good, be easy to read, and allow basic actions like tapping to filter data or scrolling through charts all from a mobile app (like the Power BI mobile app).\n\nExample:\n\nA sales manager can check today’s sales numbers or performance charts from their phone while traveling.\n\nAn employee can quickly view a dashboard showing customer feedback without opening a laptop.\n\n<a href=\"https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-q-and-a?tabs=powerbi-desktop\" target=\"_blank\" rel=\"noopener\">Create a Q&A Visual in a Report - Power BI | Microsoft Learn</a>\n\n<img src=\"images/questions/m5-image4.gif\" alt=\"\" />\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/power-bi/explore-reports/mobile/mobile-reports-in-the-mobile-apps\" target=\"_blank\" rel=\"noopener\">Explore Reports in the Power BI Mobile Apps - Power BI | Microsoft Learn</a>"
+    "explanation": "Auto-create is a quick way to start: it builds a mobile layout from the visuals on the report page, which you can then adjust.\n\nThe web and mobile versions are published together.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/training/modules/power-bi-effective-user-experience/9-reports-mobile\" target=\"_blank\" rel=\"noopener\">Optimize reports for mobile use | Microsoft Learn</a>"
   },
   {
     "id": "q412",
@@ -14395,7 +14378,7 @@
     "correct": [
       "b"
     ],
-    "explanation": "The statement that describes the golden ratio in analytical report design is: A layout that produces asymmetrical balance.\n\nSo what is the Golden Ratio?\n\nThe Golden Ratio is one of the tools we use to help guide how to select and layout those 12 widgets.\n\nThe gist of the layout is that the most important data you are communicating should be toward the top and to the left, with lower-priority information appearing further toward the bottom and right of your view.\n\nThe golden ratio uses a ratio that is based on the Fibonacci Sequence to produce asymmetrical balance.\n\nHere's an explanation of why the other options are incorrect:\n\nA layout that divides the report page into an invisible grid of nine equal parts is incorrect because the golden ratio does not divide the page into nine equal parts.\n\nA layout that produces symmetrical balance is incorrect because the golden ratio can be used to create both symmetrical and asymmetrical layouts. A symmetrical layout is one in which the elements on the page are mirror images of each other. An asymmetrical layout is one in which the elements on the page are not mirror images of each other, but they are still balanced.\n\nA report measure that uses the DIVIDE function is incorrect because the golden ratio is not a report measure. A report measure is a calculation that is performed on the data in a report. The golden ratio is a mathematical ratio that is used in design.\n\nRemember, The golden ratio is a powerful tool that can be used to create visually appealing and effective layouts. However, it is not the only way to create asymmetrical balance. By understanding the different principles of design, you can create layouts that are both visually appealing and effective.\n\nExam Tips: From an exam point of view, you need to understand at a high level and not in-depth how the Golden Ratio really works."
+    "explanation": "The statement that describes the golden ratio in analytical report design is: A layout that produces asymmetrical balance.\n\nSo what is the Golden Ratio?\n\nThe golden ratio is a guide you can use to produce asymmetrical balance when you lay out report objects.\n\nThe gist of the layout is that the most important data you are communicating should be toward the top and to the left, with lower-priority information appearing further toward the bottom and right of your view.\n\nThe golden ratio uses a ratio that is based on the Fibonacci Sequence to produce asymmetrical balance.\n\nHere's an explanation of why the other options are incorrect:\n\nA layout that divides the report page into an invisible grid of nine equal parts is incorrect because the golden ratio does not divide the page into nine equal parts.\n\nA layout that produces symmetrical balance is incorrect because the golden ratio is used to produce asymmetrical balance. A symmetrical layout is one in which the elements on the page are mirror images of each other. An asymmetrical layout is one in which the elements on the page are not mirror images of each other, but they are still balanced.\n\nA report measure that uses the DIVIDE function is incorrect because the golden ratio is not a report measure. A report measure is a calculation that is performed on the data in a report. The golden ratio is a mathematical ratio that is used in design.\n\nRemember, The golden ratio is a powerful tool that can be used to create visually appealing and effective layouts. However, it is not the only way to create asymmetrical balance. By understanding the different principles of design, you can create layouts that are both visually appealing and effective.\n\nExam Tips: From an exam point of view, you need to understand at a high level and not in-depth how the Golden Ratio really works."
   },
   {
     "id": "q424",
@@ -14787,21 +14770,21 @@
     "testSet": 3,
     "module": 5,
     "section": "Manage and secure Power BI",
-    "text": "You create a Power BI dashboard. Match the task to the below statements. Statements: Ensure that coworkers can see the dashboard; Display data from Microsoft Excel in the dashboard; A report title is viewed in the dashboard. Tasks: A. Share. B. Get data. C. Pin.",
+    "text": "You create a Power BI dashboard. Match the task to the below statements. Statements: 1. Ensure that coworkers can see the dashboard; 2. Display data from Microsoft Excel in the dashboard; 3. A report title is viewed in the dashboard. Tasks: A. Pin. B. Embed. C. Share. D. Get data.",
     "options": [
       {
         "id": "a",
-        "text": "1. Share 2. Get data 3. Pin",
-        "explanation": "Ensure that coworkers can see the dashboard - Share Display data from Microsoft Excel in the dashboard - Get data A report title is viewed in the dashboard - Pin <a href=\"https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-share-dashboards\" target=\"_blank\" rel=\"noopener\">Collaborate and share in Power BI - Power BI | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboard-pin-live-tile-from-report\" target=\"_blank\" rel=\"noopener\">Pin an Entire Report Page to a Power BI Dashboard - Power BI | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/power-bi/connect-data/service-get-data\" target=\"_blank\" rel=\"noopener\">Data sources for the Power BI service - Power BI | Microsoft Learn</a>"
+        "text": "1-C, 2-D, 3-A",
+        "explanation": "Ensure that coworkers can see the dashboard - Share\n\nDisplay data from Microsoft Excel in the dashboard - Get data\n\nA report title is viewed in the dashboard - Pin <a href=\"https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-share-dashboards\" target=\"_blank\" rel=\"noopener\">Collaborate and share in Power BI - Power BI | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/power-bi/create-reports/service-dashboard-pin-live-tile-from-report\" target=\"_blank\" rel=\"noopener\">Pin an Entire Report Page to a Power BI Dashboard - Power BI | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/power-bi/connect-data/service-get-data\" target=\"_blank\" rel=\"noopener\">Data sources for the Power BI service - Power BI | Microsoft Learn</a>"
       },
       {
         "id": "b",
-        "text": "1. Get data 2. Pin 3. Embed",
+        "text": "1-D, 2-A, 3-B",
         "explanation": "This is incorrect option."
       },
       {
         "id": "c",
-        "text": "1. Pin 2. Embed 3. Get data",
+        "text": "1-A, 2-B, 3-D",
         "explanation": "This is incorrect option."
       }
     ],
@@ -15148,16 +15131,16 @@
     "testSet": 3,
     "module": 5,
     "section": "Manage and secure Power BI",
-    "text": "Match the right option. Terms: Bookmarks; Buttons; Selections. Definitions: A. Capture the configured view of a report page so that you can return to that view later. B. Create a more interactive experience for the report users. C. Determine what items in the report are visible and what items are hidden.",
+    "text": "Match the right option. Terms: 1. Bookmarks; 2. Buttons; 3. Selections. Definitions: A. Create a more interactive experience for the report users. B. Determine what items in the report are visible and what items are hidden. C. Capture the configured view of a report page so that you can return to that view later.",
     "options": [
       {
         "id": "a",
-        "text": "1-1, 2-2, 3-3",
+        "text": "1-C, 2-A, 3-B",
         "explanation": "Choice A is correct because bookmarks are used to capture the configured view of a report page for later use, buttons are used to create a more interactive experience for report users, and selections are used to determine the visibility of items in the report. Each option corresponds correctly to its respective feature."
       },
       {
         "id": "b",
-        "text": "1-2, 2-3, 3-1",
+        "text": "1-A, 2-B, 3-C",
         "explanation": "This is incorrect option."
       }
     ],
@@ -16369,7 +16352,7 @@
       {
         "id": "a",
         "text": "Create a new workspace",
-        "explanation": "Creating a new workspace in Power BI allows users to organize and manage their reports, dashboards, and datasets in a separate environment. This is essential for collaboration and keeping related content together."
+        "explanation": "Creating a new workspace in Power BI allows users to organize and manage their reports, dashboards, and semantic models in a separate environment. This is essential for collaboration and keeping related content together."
       },
       {
         "id": "b",
@@ -16393,7 +16376,7 @@
       "c",
       "d"
     ],
-    "explanation": "Creating a New Workspace:\n\nNavigate to the Power BI service.\n\nClick on the “Create” button.\n\nSelect “Workspace”.\n\nProvide a name for the workspace and click “Create”.\n\nDeleting a Workspace:\n\nNavigate to the workspace you want to delete.\n\nClick on the “More options” (ellipsis) button.\n\nSelect “Delete workspace”.\n\nConfirm the deletion.\n\nRenaming a Workspace:\n\nNavigate to the workspace you want to rename.\n\nClick on the “More options” (ellipsis) button.\n\nSelect “Rename workspace”.\n\nEnter a new name for the workspace and click “Save”.\n\nSharing a Workspace:\n\nNavigate to the workspace you want to share.\n\nClick on the “Access” button.\n\nAdd users or groups to the workspace and assign them appropriate roles (Admin, Member, Contributor, or Viewer).\n\nClick “Add”.\n\nBy following these steps, you can effectively manage workspaces in Power BI, ensuring collaboration and security within your organization.\n\n<img src=\"images/questions/m5-image79.png\" alt=\"\" />\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-new-workspaces\" target=\"_blank\" rel=\"noopener\">Workspaces in Power BI - Power BI | Microsoft Learn</a> <a href=\"https://www.youtube.com/watch?v=8bA737rur_M\" target=\"_blank\" rel=\"noopener\">Copy Power BI reports to other workspaces MADE EASY!</a>"
+    "explanation": "Creating a New Workspace:\n\nNavigate to the Power BI service.\n\nClick on the “Create” button.\n\nSelect “Workspace”.\n\nProvide a name for the workspace and click “Create”.\n\nDeleting a Workspace:\n\nOpen the workspace you want to delete.\n\nSelect Workspace settings.\n\nScroll to the bottom and select Remove this workspace.\n\nConfirm the deletion.\n\nRenaming a Workspace:\n\nNavigate to the workspace you want to rename.\n\nSelect Workspace settings.\n\nIn the general settings, enter a new name for the workspace and save.\n\nSharing a Workspace:\n\nNavigate to the workspace you want to share.\n\nSelect Manage access.\n\nSelect + Add people or groups, enter the users or groups, and assign them appropriate roles (Admin, Member, Contributor, or Viewer).\n\nSelect “Add”.\n\nBy following these steps, you can effectively manage workspaces in Power BI, ensuring collaboration and security within your organization.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-new-workspaces\" target=\"_blank\" rel=\"noopener\">Workspaces in Power BI - Power BI | Microsoft Learn</a>"
   },
   {
     "id": "q484",
@@ -16725,23 +16708,28 @@
     "testSet": 3,
     "module": 5,
     "section": "Manage and secure Power BI",
-    "text": "Match each administrative interface or API with its primary capability. Interfaces: A. PowerShell Cmdlets; B. REST Admin APIs; C. Audit Log Export; D. Tenant Settings API; E. Capacity Metrics API; F. Azure Purview Connector. Capabilities: 1. Retrieves Premium capacity usage and health metrics programmatically. 2. Exposes and modifies organization's tenant settings via API calls. 3. Scripts user, group, workspace, and capacity management tasks. 4. Streams audit events to Azure storage or SIEM solutions. 5. Provides programmatic endpoints for Power BI admin operations. 6. Integrates Power BI metadata into enterprise data governance catalog.",
+    "text": "Match each requirement to the tool. Requirements: 1. See which items in a workspace depend on a semantic model before you change it; 2. Find how many unique viewers a report has; 3. Check whether last night's scheduled refresh failed; 4. Monitor capacity consumption to decide whether to scale up. Tools: A. Refresh history. B. Microsoft Fabric Capacity Metrics app. C. Lineage view. D. Usage metrics report.",
     "options": [
       {
         "id": "a",
-        "text": "A - 3 B - 5 C - 4 D - 2 E - 1 F - 6",
-        "explanation": "This is correct match."
+        "text": "1-D, 2-C, 3-A, 4-B",
+        "explanation": "Incorrect match."
       },
       {
         "id": "b",
-        "text": "A - 2 B - 6 C - 4 D - 3 E - 1 F - 5",
-        "explanation": "This is incorrect match."
+        "text": "1-C, 2-D, 3-A, 4-B",
+        "explanation": "Correct match."
+      },
+      {
+        "id": "c",
+        "text": "1-C, 2-D, 3-B, 4-A",
+        "explanation": "Incorrect match."
       }
     ],
     "correct": [
-      "a"
+      "b"
     ],
-    "explanation": "A matches with 3 because PowerShell cmdlets automate admin tasks.\n\nB matches with 5 because REST Admin APIs offer endpoints for admin operations.\n\nC matches with 4 because Audit Log Export streams user and activity logs.\n\nD matches with 2 because Tenant Settings API lets you get or update tenant flags.\n\nE matches with 1 because Capacity Metrics API returns health and usage stats.\n\nF matches with 6 because the Purview connector syncs Power BI metadata into the data catalog."
+    "explanation": "1 - C: Lineage view shows the relationships between all the items in a workspace and its external dependencies.\n\n2 - D: Usage metrics reports show report views, unique viewers and performance trends.\n\n3 - A: Refresh history shows whether past refreshes succeeded or failed.\n\n4 - B: The Capacity Metrics app monitors capacity consumption.\n\nReferences: <a href=\"https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-data-lineage\" target=\"_blank\" rel=\"noopener\">Data lineage | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/training/modules/choose-content-distribution-method/5-track-report-usage\" target=\"_blank\" rel=\"noopener\">Track report or dashboard usage | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/power-bi/connect-data/refresh-data\" target=\"_blank\" rel=\"noopener\">Data refresh in Power BI | Microsoft Learn</a> <a href=\"https://learn.microsoft.com/en-us/fabric/enterprise/metrics-app\" target=\"_blank\" rel=\"noopener\">Microsoft Fabric Capacity Metrics app | Microsoft Learn</a>"
   },
   {
     "id": "q496",
@@ -17172,8 +17160,8 @@
     "options": [
       {
         "id": "a",
-        "text": "IF('Date'[Year] < 2015, [Sales Amount]*0.1, [Sales Amount]*0.2)",
-        "explanation": "This choice correctly uses the IF function to check if the year is before 2015. If the condition is true, it multiplies the sales amount by 10%, and if false, it multiplies by 20%. This logic aligns with the requirement of the question."
+        "text": "SUMX(VALUES('Date'[Year]), IF('Date'[Year] < 2015, [Sales Amount]*0.1, [Sales Amount]*0.2))",
+        "explanation": "This choice uses SUMX to go through each year in the filter context and IF to check whether that year is before 2015. If the condition is true, it multiplies that year’s sales by 10%, and if false, by 20%. A measure can’t reference a column directly, so the year has to come from an iterator such as SUMX."
       },
       {
         "id": "b",
@@ -17189,7 +17177,7 @@
     "correct": [
       "a"
     ],
-    "explanation": "IF is the simplest way to apply conditional logic based on year.\n\nStepbystep explanation:\n\nIF function\n\nWorks just like in Excel: it checks a condition and returns one value if true, another if false.\n\nHere, the condition is 'Date'[Year] < 2015.\n\nCondition: 'Date'[Year] < 2015\n\nThis looks at the year from your Date table.\n\nIf the year is before 2015, the condition is TRUE.\n\nIf the year is 2015 or later, the condition is FALSE.\n\nResult if TRUE: [Sales Amount]*0.1\n\nFor years before 2015, it multiplies sales by 0.1 (10%).\n\nExample: If sales = 1000, result = 100.\n\nResult if FALSE: [Sales Amount]*0.2\n\nFor years 2015 and later, it multiplies sales by 0.2 (20%).\n\nExample: If sales = 1000, result = 200.\n\nThink of it like a discount rule:\n\nIf the year is before 2015, apply a 10% rate.\n\nIf the year is 2015 or later, apply a 20% rate.\n\nIt’s like saying: “Check the year. If it’s old data, use 10%. If it’s newer data, use 20%.”"
+    "explanation": "SUMX goes through each year, and IF applies the 10% or 20% rate to that year’s sales.\n\nStepbystep explanation:\n\nIF function\n\nWorks just like in Excel: it checks a condition and returns one value if true, another if false.\n\nHere, the condition is 'Date'[Year] < 2015.\n\nCondition: 'Date'[Year] < 2015\n\nThis looks at the year from your Date table.\n\nIf the year is before 2015, the condition is TRUE.\n\nIf the year is 2015 or later, the condition is FALSE.\n\nResult if TRUE: [Sales Amount]*0.1\n\nFor years before 2015, it multiplies sales by 0.1 (10%).\n\nExample: If sales = 1000, result = 100.\n\nResult if FALSE: [Sales Amount]*0.2\n\nFor years 2015 and later, it multiplies sales by 0.2 (20%).\n\nExample: If sales = 1000, result = 200.\n\nThink of it like a discount rule:\n\nIf the year is before 2015, apply a 10% rate.\n\nIf the year is 2015 or later, apply a 20% rate.\n\nIt’s like saying: “Check the year. If it’s old data, use 10%. If it’s newer data, use 20%.”"
   },
   {
     "id": "q508",
@@ -17551,18 +17539,18 @@
       {
         "id": "b",
         "text": "<pre class=\"dax-code\">TotalSales_LastDate =\nCALCULATE (\n    SUM ( Sales[Sales Amount] ),\n    FILTER ( Sales, Sales[OrderDateKey] = MIN ( Sales[OrderDateKey] ) )\n)</pre>",
-        "explanation": "The DAX measure TotalSales_LastDate does not correctly calculate total sales on the last selected date. The FILTER function in this measure filters the Sales table based on the minimum OrderDateKey value, which does not represent the last selected date. This measure will provide the total sales amount for the earliest date in the dataset, not the most recent one."
+        "explanation": "The DAX measure TotalSales_LastDate does not correctly calculate total sales on the last selected date. The FILTER function in this measure filters the Sales table based on the minimum OrderDateKey value, which does not represent the last selected date. This measure will provide the total sales amount for the earliest date in the current filter context, not the most recent one."
       },
       {
         "id": "c",
         "text": "<pre class=\"dax-code\">TotalSales_LastDate =\nCALCULATE (\n    SUM ( Sales[Sales Amount] ),\n    ALL ( Sales[OrderDateKey] )\n)</pre>",
-        "explanation": "The DAX measure TotalSales_LastDate does not correctly calculate total sales on the last selected date. The ALL function used in this measure removes any filters applied to the OrderDateKey column, resulting in the total sales amount being calculated across all dates in the dataset, not just the last selected date. This measure does not provide the specific total sales figure for the latest date."
+        "explanation": "The DAX measure TotalSales_LastDate does not correctly calculate total sales on the last selected date. The ALL function used in this measure removes any filters applied to the OrderDateKey column, and adds no filter for the latest date, so the total isn’t limited to the last selected date. This measure does not provide the specific total sales figure for the latest date."
       }
     ],
     "correct": [
       "a"
     ],
-    "explanation": "Answer:\n\nA. The correct measure uses MAX(Sales[OrderDateKey]) inside CALCULATE to filter the table to the last selected date.\n\nWhy the others are wrong:\n\nOption B uses MIN instead of MAX, so it returns sales for the first selected date, not the last.\n\nOption C removes all filters on OrderDateKey, so it returns total sales across all dates, not just the last selected one.\n\nStep by Step Explanation:\n\nSUM(Sales[Sales Amount]) - adds up all sales amounts.\n\nFILTER(Sales, Sales[OrderDateKey] = MAX(Sales[OrderDateKey])) - keeps only rows where the OrderDateKey equals the latest date in the current filter context.\n\nCALCULATE - changes the filter context so that the SUM only considers those rows.\n\nSuppose your Sales table looks like this:\n\n<img src=\"images/questions/m6-image5.png\" alt=\"\" />\n\nMAX(Sales[OrderDateKey]) = 20250103 (latest date).\n\nThe filter keeps only that row.\n\nSUM = 1500.\n\nSo the measure returns 1500, which is the total sales on the last date."
+    "explanation": "Answer:\n\nA. The correct measure uses MAX(Sales[OrderDateKey]) inside CALCULATE to filter the table to the last selected date.\n\nWhy the others are wrong:\n\nOption B uses MIN instead of MAX, so it returns sales for the first selected date, not the last.\n\nOption C removes all filters on OrderDateKey, and adds no filter for the latest date, so it isn’t limited to the last selected one.\n\nStep by Step Explanation:\n\nSUM(Sales[Sales Amount]) - adds up all sales amounts.\n\nSales[OrderDateKey] = MAX(Sales[OrderDateKey]) - a filter condition inside CALCULATE that keeps only rows where the OrderDateKey equals the latest date in the current filter context.\n\nCALCULATE - changes the filter context so that the SUM only considers those rows.\n\nSuppose your Sales table looks like this:\n\n<img src=\"images/questions/m6-image5.png\" alt=\"\" />\n\nMAX(Sales[OrderDateKey]) = 20250103 (latest date).\n\nThe filter keeps only that row.\n\nSUM = 1500.\n\nSo the measure returns 1500, which is the total sales on the last date."
   },
   {
     "id": "q520",
@@ -18308,13 +18296,13 @@
       {
         "id": "d",
         "text": "4",
-        "explanation": "Upon applying the formula to Employee 101, the outcome will be 4 as Employee 101 is at the first level, their manager (Manager 201) is at the second level, the director (Director 301) is at the third level, and the VP (VP 401) is at the fourth level, summing up to 4 levels."
+        "explanation": "Upon applying the formula to Employee 101, the outcome will be 4 because the path has four items, listed from the top of the hierarchy down: the VP (401), the director (301), the manager (201) and Employee 101."
       }
     ],
     "correct": [
       "d"
     ],
-    "explanation": "<img src=\"images/questions/m6-image19.png\" alt=\"\" />\n\nUpon applying the formula to Employee 101, the outcome will be 4 as Employee 101 is at the first level, their manager (Manager 201) is at the second level, the director (Director 301) is at the third level, and the VP (VP 401) is at the fourth level, summing up to 4 levels.\n\nSo the path string generated by:\n\n<pre class=\"dax-code\">PATH (Employee[EmployeeKey], Employee[ParentEmployeeKey] )</pre>\n\nwould be:\n\n\"101|201|301|401\"\n\nAnd applying:\n\n<pre class=\"dax-code\">PATHLENGTH (PATH (Employee[EmployeeKey], Employee[ParentEmployeeKey] ) )</pre>\n\ncounts the items in that path - 4 levels."
+    "explanation": "<table class=\"expl-table\"><thead><tr><th>Employee​Key</th><th>Parent​Employee​Key</th><th>PATH</th><th>PATH​LENGTH</th></tr></thead><tbody><tr><td>101</td><td>201</td><td>401|​301|​201|​101</td><td>4</td></tr><tr><td>201</td><td>301</td><td>401|​301|​201</td><td>3</td></tr><tr><td>301</td><td>401</td><td>401|​301</td><td>2</td></tr><tr><td>401</td><td>(blank)</td><td>401</td><td>1</td></tr></tbody></table>\n\nUpon applying the formula to Employee 101, the outcome will be 4 because the path has four items, listed from the top of the hierarchy down: the VP (401), the director (301), the manager (201) and Employee 101.\n\nSo the path string generated by:\n\n<pre class=\"dax-code\">PATH (Employee[EmployeeKey], Employee[ParentEmployeeKey] )</pre>\n\nwould be:\n\n\"401|301|201|101\"\n\nAnd applying:\n\n<pre class=\"dax-code\">PATHLENGTH (PATH (Employee[EmployeeKey], Employee[ParentEmployeeKey] ) )</pre>\n\ncounts the items in that path - 4 levels."
   },
   {
     "id": "q544",
@@ -18677,7 +18665,7 @@
       {
         "id": "c",
         "text": "C. USERELATIONSHIP requires that the relationship between the columns be active; it cannot work with inactive relationships.",
-        "explanation": "USERELATIONSHIP requires that the relationship between the columns be active in the data model. It cannot work with inactive relationships, as it relies on the existing connections between tables to function correctly."
+        "explanation": "This statement is incorrect. In USERELATIONSHIP, the status of a relationship is not important. Even if the relationship is inactive, it will be used."
       },
       {
         "id": "d",
@@ -19101,8 +19089,8 @@
       },
       {
         "id": "c",
-        "text": "C. Split the Logged column using “at” as the delimiter.",
-        "explanation": "Splitting the Logged column using \"at\" as the delimiter may not be the most efficient approach as it only separates the date and time components without converting them to a proper date format. This method does not address the need to extract and format the date information for analysis."
+        "text": "C. Split the Logged column using a hyphen as the delimiter.",
+        "explanation": "Splitting the Logged column at each hyphen breaks the date into separate pieces. It does not give one date column, so Power BI cannot build the date hierarchy."
       },
       {
         "id": "d",
@@ -19113,7 +19101,7 @@
     "correct": [
       "a"
     ],
-    "explanation": "The Logged column has values like 2018-12-31 at 08:59.\n\nPower BI can only build a date hierarchy if the column is recognized as a proper Date.\n\nThe extra text \" at 08:59\" prevents Power BI from reading it as a date.\n\nTo fix this, you should extract the first 10 characters (2018-12-31) because that part is already in a valid date format.\n\nLoggedDate =\n\nDATEVALUE (\n\n    LEFT ( TableName[Logged], 10 )\n\n)\n\nOnce extracted, change the column’s data type to Date.\n\nNow Power BI will automatically give you the builtin hierarchy (Year, Quarter, Month, Day)"
+    "explanation": "The Logged column has values like 2018-12-31 at 08:59.\n\nPower BI can only build a date hierarchy if the column is recognized as a proper Date.\n\nThe extra text \" at 08:59\" prevents Power BI from reading it as a date.\n\nTo fix this, you should extract the first 10 characters (2018-12-31) because that part is already in a valid date format.\n\n<pre class=\"dax-code\">LoggedDate =\nDATEVALUE (\n    LEFT ( TableName[Logged], 10 )\n)</pre>\n\nOnce extracted, change the column’s data type to Date.\n\nNow Power BI will automatically give you the builtin hierarchy (Year, Quarter, Month, Day)"
   },
   {
     "id": "q568",
@@ -19460,7 +19448,7 @@
     "testSet": 3,
     "module": 6,
     "section": "Complete DAX Mastery",
-    "text": "Match each description to the correct statement about Row Context and Filter Context in DAX. Descriptions: 1. What does row context mean in DAX? 2. Which functions typically create row context? 3. What does filter context mean in DAX? 4. Which function is most commonly used to modify filter context? 5. If you write SUMX(Sales, Sales[Quantity] times Sales[Price]), which contexts are being used? 6. Which statement is true about row and filter context? 7. Which context is automatically created when a measure is placed in a visual with slicers applied? 8. Which context is created when iterating through each row of a table? 9. Which function can convert row context into filter context? 10. Which context is primarily responsible for restricting data shown in visuals? Answers: A. Current row being evaluated. B. SUMX, AVERAGEX. C. Filters applied to columns/tables before evaluation. D. CALCULATE. E. Both row context and filter context. F. Row context can be converted into filter context using CALCULATE. G. Filter context. H. Row context. I. CALCULATE. J. Filter context.",
+    "text": "Match each description to the correct statement about Row Context and Filter Context in DAX. Descriptions: 1. What does row context mean in DAX? 2. Which functions typically create row context? 3. What does filter context mean in DAX? 4. Which function is most commonly used to modify filter context? 5. If you write SUMX(Sales, Sales[Quantity] times Sales[Price]), which contexts are being used? 6. Which statement is true about row and filter context? 7. Which context is automatically created when a measure is placed in a visual with slicers applied? 8. Which context is created when iterating through each row of a table? 9. Which function can convert row context into filter context? 10. Which context is primarily responsible for restricting data shown in visuals? Answers: A. CALCULATE. B. Both row context and filter context. C. Filter context. D. SUMX, AVERAGEX. E. Row context can be converted into filter context using CALCULATE. F. Current row being evaluated. G. Row context. H. Filters applied to columns/tables before evaluation. I. Filter context. J. CALCULATE.",
     "options": [
       {
         "id": "a",
@@ -19868,7 +19856,7 @@
       {
         "id": "c",
         "text": "C) \"Category Report: \" & VALUES(Sales[Category])",
-        "explanation": "The VALUES function returns a single value that represents the list of unique values in a column. This expression will not dynamically show the selected product category from the slicer in the subtitle."
+        "explanation": "The VALUES function returns a one-column table of the distinct values, not a single value. When more than one category is in the filter context, using it in a text expression returns an error, so it can’t reliably show the slicer selection in the subtitle."
       },
       {
         "id": "d",
@@ -19879,7 +19867,7 @@
     "correct": [
       "b"
     ],
-    "explanation": "SELECTEDVALUE returns the slicer selection or a default if none is chosen, making it ideal for dynamic titles.\n\nMAX (Option A) might return a value but doesn’t reflect slicer context correctly when multiple categories are selected.\n\nVALUES (Option C) returns a table of distinct values, which cannot be concatenated directly into text.\n\nThere isn’t a DAX function simply called SELECTED.\n\nKeep in Mind:\n\nSELECTEDVALUE(column, alternateResult) returns the value of a column when a single value is selected in the current filter context.\n\nIf multiple values are selected, it returns the optional alternateResult you specify (for example, \"All Years\").\n\nIt’s commonly used for dynamic titles, labels, or conditional logic in measures."
+    "explanation": "SELECTEDVALUE returns the slicer selection or a default if none is chosen, making it ideal for dynamic titles.\n\nMAX (Option A) might return a value but doesn’t reflect slicer context correctly when multiple categories are selected.\n\nVALUES (Option C) returns a one-column table. When more than one category is in the filter context, concatenating it into text returns an error.\n\nThere isn’t a DAX function simply called SELECTED.\n\nKeep in Mind:\n\nSELECTEDVALUE(column, alternateResult) returns the value of a column when a single value is selected in the current filter context.\n\nIf multiple values are selected, it returns the optional alternateResult you specify (for example, \"All Years\").\n\nIt’s commonly used for dynamic titles, labels, or conditional logic in measures."
   },
   {
     "id": "q592",

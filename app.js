@@ -326,7 +326,7 @@ const EXPL_HEADERS = [
   "Example Use Case:", "Use Case:",
   "Admin Role:", "Role:",
   "Purpose:", "Recommended Component:", "Reasoning:", "Mistake:",
-  "Storage:", "Ask:", "Limitation:",
+  "Ask:", "Limitation:",
   "Situation:", "Memory Hook:", "Result:", "Consequence:",
   "Definition:", "Effect:", "Function:",
   // Added from spot-checking a batch of explanations with an option-by-option
@@ -1105,7 +1105,7 @@ function formatTrailingNumberedScenarios(text) {
     return rest.slice(start, end).trim();
   });
   const itemsHtml = items.map((it, i) => `<div class="match-line"><strong>${i + 1}.</strong> ${it}</div>`).join("");
-  return `<p class="match-intro">${intro}</p>${itemsHtml}`;
+  return `<p class="match-intro">${splitOffQuestion(intro)}</p>${itemsHtml}`;
 }
 
 // A handful of stems open with a two-person dialogue ("Anita: I noticed the
@@ -1606,6 +1606,10 @@ function groupKeepInMindList(paragraphs, startIndex, isBoundary) {
   let hasQuestionItem = false;
   while (j < paragraphs.length && !isBoundary(paragraphs[j])) {
     const p = paragraphs[j];
+    // "For example," leads into what follows, and a short line right before
+    // "Term - text" lines is their sub-heading. Neither is a bullet.
+    if (/^For example[,:]?$/i.test(p)) break;
+    if (p.length <= 45 && !/[.:?]$/.test(p) && splitTitleBeforeDash(paragraphs[j + 1] || "") && splitTitleBeforeDash(paragraphs[j + 2] || "") && !splitTitleBeforeDash(p)) break;
     const numTitle = !/\n/.test(p) && p.match(/^(\d{1,2}\.\s.{1,130})$/);
     if (numTitle) {
       j++;
@@ -1614,7 +1618,7 @@ function groupKeepInMindList(paragraphs, startIndex, isBoundary) {
         desc.push(paragraphs[j]);
         j++;
       }
-      items.push(`<li><strong>${numTitle[1]}</strong>${desc.length ? `<br>${joinLines(desc)}` : ""}</li>`);
+      items.push(`<li>${boldMarkerLine(numTitle[1])}${desc.length ? `<br>${joinLines(desc)}` : ""}</li>`);
       continue;
     }
     // Same idea, but the title is a bare "Term:" line by itself (nothing
@@ -1640,7 +1644,7 @@ function groupKeepInMindList(paragraphs, startIndex, isBoundary) {
     const dash = splitTitleBeforeDash(p);
     if (dash) {
       j++;
-      items.push(`<li><strong>${dash.title}.</strong> ${linkify(dash.rest)}</li>`);
+      items.push(`<li><strong>${dash.title}</strong> - ${linkify(dash.rest)}</li>`);
       continue;
     }
     const colon = splitTermColon(p);
@@ -1720,6 +1724,12 @@ function groupKeepInMindList(paragraphs, startIndex, isBoundary) {
   return { html: `<ul class="expl-steps">${items.join("")}</ul>`, consumed: j - startIndex };
 }
 
+// "1. What is it?" is a title and stays bold; "A. This is a full sentence." is not.
+function boldMarkerLine(line) {
+  const m = line.match(/^((?:\d{1,2}|[A-H])\.)\s+([\s\S]+\.)$/);
+  return m ? `<strong>${m[1]}</strong> ${m[2]}` : `<strong>${line}</strong>`;
+}
+
 function formatExplanation(raw) {
   return escapeStrayAngleBrackets(formatExplanationInner(raw));
 }
@@ -1753,7 +1763,7 @@ function formatExplanationInner(raw) {
   // nesting for a block-level <pre>, and the sentence-splitting heuristics
   // would otherwise break mid-formula on any "." inside the code.
   const preTags = [];
-  text = text.replace(/<pre class="dax-code">[\s\S]*?<\/pre>/g, (m) => {
+  text = text.replace(/<pre class="dax-code">[\s\S]*?<\/pre>|<table class="expl-table">[\s\S]*?<\/table>/g, (m) => {
     preTags.push(m);
     return `\x00PRE${preTags.length - 1}\x00`;
   });
@@ -1911,6 +1921,21 @@ function formatExplanationInner(raw) {
     // right after it, so this short-circuit is the only safe way to bold
     // this shape.
     if (/^(?:\d{1,2}|[A-H])\.\s.{1,130}$/.test(p) && !/\n/.test(p)) {
+      htmlParts.push(`<p>${boldMarkerLine(p)}</p>`);
+      continue;
+    }
+    // A short line right before "Term - text" lines is their sub-heading.
+    if (p.length <= 45 && !/[.:?\n()=<>\x00]/.test(p) && !splitTitleBeforeDash(p) && splitTitleBeforeDash(paragraphs[i + 1] || "") && splitTitleBeforeDash(paragraphs[i + 2] || "")) {
+      htmlParts.push(`<p><strong>${p}</strong></p>`);
+      const grouped = groupKeepInMindList(paragraphs, i + 1, isBoundary);
+      if (grouped) {
+        htmlParts.push(grouped.html);
+        i += grouped.consumed;
+      }
+      continue;
+    }
+    // A short line ending in a colon is a title.
+    if (/^[A-Z][^.!?:\n]{1,58}:$/.test(p) && p.split(/\s+/).length <= 8) {
       htmlParts.push(`<p><strong>${p}</strong></p>`);
       continue;
     }
