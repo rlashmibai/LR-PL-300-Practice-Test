@@ -974,6 +974,8 @@ li.typed-num { list-style: none; }
   border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
 }
+/* Narrower laptops: a smaller timer at the very edge, clear of the question grid */
+@media (max-width: 1365px) { #view-test .timer.floating { right: 4px; padding: 4px 8px; } }
 /* Keep the footer links clear of the back-to-top button on wide screens */
 @media (min-width: 900px) { .app-footer { padding-right: 72px; } }
 /* Matching tables with long names: give the right-hand column room on phones */

@@ -525,6 +525,7 @@ function formatBullets(text) {
   // heading that gets isolated onto its own paragraph upstream (EXPL_HEADERS/
   // EXPL_HEADER_PATTERNS) can leave the bullet text starting right at "* Item"
   // with nothing before it to anchor the original \s requirement to.
+  if (!/^\s*\*\s/.test(text)) return null; // "?" and "*" wildcards, or a multiply sign, are not bullets
   const parts = text.split(/(?:^|\s)\*\s(?=\S)/);
   if (parts.length < 3) return null; // need at least 2 real bullet items
   const before = parts.shift().trim();
@@ -950,7 +951,7 @@ function formatMatchingTable(text) {
   return `
     ${introText ? `<p class="match-intro">${introText}</p>` : ""}
     <table class="match-table">
-      <thead><tr><th>Left: ${leftLabel}</th><th>Right: ${rightLabel}</th></tr></thead>
+      <thead><tr><th>${/^left\b/i.test(leftLabel) ? leftLabel : `Left: ${leftLabel}`}</th><th>${/^right\b/i.test(rightLabel) ? rightLabel : `Right: ${rightLabel}`}</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>
   `;
@@ -1489,7 +1490,14 @@ function splitRunOnTips(text) {
     .map((s) => s.trim().replace(/\.$/, ""))
     .filter(Boolean);
   if (parts.length < 2) return null; // need at least 2 real tips to trust this was actually a run-on list
-  return parts.map((p) => p + ".").join(" ");
+  // The full stop goes before a picture that ends a tip, never after it.
+  return parts
+    .map((p) => {
+      const pic = p.match(/^([\s\S]*?)((?:\s*\x00IMG\d+\x00)+)$/);
+      if (!pic) return p + ".";
+      return pic[1] ? `${pic[1].trim().replace(/\.$/, "")}.${pic[2]}` : pic[2].trim();
+    })
+    .join(" ");
 }
 
 // A "Steps to Configure X:" heading is sometimes followed by short title-only
@@ -1778,6 +1786,7 @@ function formatExplanationInner(raw) {
     const insert = `\n\n${h.replace(/:$/, "")}\n\n`;
     // These two words also turn up inside ordinary sentences.
     if (h === "DAX:") text = text.replace(/(^|\n|[.?!]\s+)DAX:/g, (_, lead) => lead + insert);
+    else if (h === "Tip:") text = text.replace(/(?<!Layman[’']s )Tip:/g, () => insert);
     else if (h === "Behavior:") text = text.replace(/(^|\n)Behavior:/g, (_, lead) => lead + insert);
     // "Points to Remember:" and "Function: DATESYTD" stay together.
     else if (h === "Remember:") text = text.replace(/(^|\n|[.?!]\s+)Remember:/g, (_, lead) => lead + insert);
@@ -3020,7 +3029,7 @@ function renderQuestion() {
     hint.className = "question-meta";
     hint.style.marginBottom = "8px";
     hint.textContent = "Select all that apply";
-    body.appendChild(hint);
+    if (!/select all that apply/i.test(q.text)) body.appendChild(hint);
     q.options.forEach((opt) => {
       const div = document.createElement("div");
       let cls = "option";
