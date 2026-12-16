@@ -915,7 +915,8 @@ li.typed-num { list-style: none; }
 /* Phones: the two matching columns get the same width. */
 @media (max-width: 640px) {
   .match-table { table-layout: fixed; }
-  .match-table th, .match-table td { width: 50%; }
+  /* A word too long for its column (a DAX name on a 320px phone) breaks instead of spilling over. */
+  .match-table th, .match-table td { width: 50%; overflow-wrap: break-word; }
 }
 @media (max-width: 360px) {
   .match-table { font-size: 0.875rem; }
