@@ -22,9 +22,9 @@ The practice application is designed to help you test your Power BI knowledge, i
 
 ### 100% Free, Always
 
-- No sign-up needed: no username, password or email address required (PL-300 has an optional name and email sign-in, only to save your score history)
+- No sign-up needed: no username, password or email address required
 - No ads, subscriptions or hidden costs
-- Installable app, no bookmark needed: create a shortcut on your desktop or phone home screen. PL-900 has an Install App button; on PL-300 use your browser's install option. On iPhone, tap Share, then Add to Home Screen
+- Installable app, no bookmark needed: create a shortcut on your desktop or phone home screen (on iPhone, tap Share, then Add to Home Screen)
 
 ### Diverse Question Formats
 
@@ -45,12 +45,12 @@ The practice application is designed to help you test your Power BI knowledge, i
 
 - Overall test scores and a breakdown by topic
 - Detailed post-test answer review
-- Saved practice history to track progress and find weak areas (on PL-300 this needs the optional sign-in)
+- Saved practice history to track progress and find weak areas
 
 ### Accessibility & User Experience
 
 - Works on mobile, tablet and desktop
-- Practice history stays in your own browser, and you can clear it any time (PL-900 has a Clear my history button; for PL-300, clear your browser data)
+- Practice history stays in your own browser, with an option to clear it any time
 - Built-in option to report a question issue
 
 ## What This Practice Test Covers
