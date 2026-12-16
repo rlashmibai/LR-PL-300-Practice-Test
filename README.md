@@ -6,6 +6,53 @@ A free online PL-300 practice test created by Lashmi Bai Ravindrapandian to help
 
 The practice application is designed to help you test your Power BI knowledge, identify areas that need more attention, and build confidence before taking the actual exam.
 
+## Two Free Practice Tests
+
+- **PL-900** Microsoft Power Platform Fundamentals: [open the PL-900 practice test](https://tinyurl.com/LR-PL-900-Practice-Test)
+- **PL-300** Microsoft Power BI Data Analyst: [open the PL-300 practice test](https://rlashmibai.github.io/LR-PL-300-Practice-Test/)
+
+## What You Get (PL-900 and PL-300)
+
+### Practice Tests & Learning Modes
+
+- 600 practice questions in each, organised into 12 tests of 50 questions
+- Timed mode to simulate real exam conditions
+- Practice mode with instant feedback and explanations
+- Topic-based practice covering the major exam topics
+
+### 100% Free, Always
+
+- No sign-up needed: no username, password or email address required (PL-300 has an optional name and email sign-in, only to save your score history)
+- No ads, subscriptions or hidden costs
+- Installable app, no bookmark needed: create a shortcut on your desktop or phone home screen. PL-900 has an Install App button; on PL-300 use your browser's install option. On iPhone, tap Share, then Add to Home Screen
+
+### Diverse Question Formats
+
+- Single-choice and multiple-select questions
+- True or false
+- Fill-in-the-blank
+- Scenario-based questions
+- Matching and ordering exercises
+
+### Rich Learning Resources
+
+- Detailed explanations for every question, breaking down each option
+- Comparison tables, conceptual diagrams and product screenshots
+- Practical exam tips and study guide update notes
+- Curated Microsoft Learn references and recommended YouTube videos
+
+### Performance Analysis
+
+- Overall test scores and a breakdown by topic
+- Detailed post-test answer review
+- Saved practice history to track progress and find weak areas (on PL-300 this needs the optional sign-in)
+
+### Accessibility & User Experience
+
+- Works on mobile, tablet and desktop
+- Practice history stays in your own browser, and you can clear it any time (PL-900 has a Clear my history button; for PL-300, clear your browser data)
+- Built-in option to report a question issue
+
 ## What This Practice Test Covers
 
 The practice questions are designed around the key areas of the PL-300 certification, including:
