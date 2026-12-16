@@ -1,7 +1,7 @@
 // Minimal service worker: caches the app shell so the site is installable
 // and works offline for a repeat visitor. Bump CACHE_NAME when app files change
 // to force clients to pick up the new version.
-const CACHE_NAME = "pl300-shell-v104";
+const CACHE_NAME = "pl300-shell-v105";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -33,7 +33,8 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      // Only this site's own old shell caches are removed. PL-900 shares this web address and keeps its caches (pl900-shell-*, pl900-pictures).
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("pl300-shell-") && k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

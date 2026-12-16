@@ -944,8 +944,11 @@ function formatMatchingTable(text) {
   if (leftItems.length !== rightItems.length && !/\bmatch/i.test(text)) return null;
 
   const cell = (item, mark) => (item ? `<td><strong>${item.marker || mark}.</strong> ${item.text}</td>` : "<td></td>");
+  // Items with no marker of their own get numbers 1, 2, 3 when the other side is lettered (the answer choices read "1 - D"), letters otherwise.
+  const rightLettered = rightItems.some((it) => it.marker && /^[A-Za-z]$/.test(it.marker));
+  const leftMark = (i) => (rightLettered ? String(i + 1) : String.fromCharCode(65 + i));
   const rows = Array.from({ length: Math.max(leftItems.length, rightItems.length) }, (_, i) =>
-    `<tr>${cell(leftItems[i], String.fromCharCode(65 + i))}${cell(rightItems[i], String(i + 1))}</tr>`
+    `<tr>${cell(leftItems[i], leftMark(i))}${cell(rightItems[i], String(i + 1))}</tr>`
   ).join("");
 
   return `
@@ -3237,7 +3240,7 @@ function renderResults(reviewItems, attempt) {
 
   document.getElementById("backToDashBtn").textContent = DB.getUser()
     ? "Back to dashboard"
-    : "Done - Move to Next Test";
+    : "Back to Home";
 
   // Section breakdown
   const bySection = {};

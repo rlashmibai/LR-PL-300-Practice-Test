@@ -912,6 +912,11 @@ li.typed-num { list-style: none; }
   #historyTable td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 3px 0; }
   #historyTable td::before { content: attr(data-label); color: var(--text-muted); font-weight: 600; }
 }
+/* Phones: the two matching columns get the same width. */
+@media (max-width: 640px) {
+  .match-table { table-layout: fixed; }
+  .match-table th, .match-table td { width: 50%; }
+}
 @media (max-width: 360px) {
   .match-table { font-size: 0.875rem; }
   .match-table td { padding: 8px 5px; }
