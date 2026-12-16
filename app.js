@@ -736,7 +736,15 @@ function formatSentences(text) {
   const sentences = safe
     .split(/(?<!\bvs\.)(?<!(?:^|[\s(])[A-Za-z]\.)(?<!\b\d{1,2}\.)(?<=[a-zA-Z0-9\)"']\.)\s+(?=[A-Z])/g)
     .map((s) => s.trim())
-    .filter(Boolean);
+    .filter(Boolean)
+    // Never split inside <strong>: "<strong>A. Title</strong>" stays one piece.
+    .reduce((out, s) => {
+      const last = out[out.length - 1];
+      const open = last && (last.match(/<strong>/g) || []).length > (last.match(/<\/strong>/g) || []).length;
+      if (open) out[out.length - 1] = `${last} ${s}`;
+      else out.push(s);
+      return out;
+    }, []);
   if (sentences.length < 2) return `<p>${linkify(text)}</p>`;
 
   const restore = (s) => linkify(s.replace(/\x00A(\d+)\x00/g, (_, i2) => anchors[Number(i2)]));
@@ -928,7 +936,7 @@ function splitMatchItems(raw) {
 // anything messier falls back to the simple line-per-item layout below, which
 // is always safe.
 function formatMatchingTable(text) {
-  const labelMatches = [...text.matchAll(/\b([A-Z][a-zA-Z]*(?:\s[a-zA-Z]+){0,2}):\s/g)];
+  const labelMatches = [...text.matchAll(/\b([A-Z][a-zA-Z]*(?:\s(?:\/\s)?[a-zA-Z]+){0,2}):\s/g)];
   if (labelMatches.length !== 2) return null;
 
   const introText = text.slice(0, labelMatches[0].index).trim();
@@ -1775,7 +1783,7 @@ function formatExplanationInner(raw) {
   // nesting for a block-level <pre>, and the sentence-splitting heuristics
   // would otherwise break mid-formula on any "." inside the code.
   const preTags = [];
-  text = text.replace(/<pre class="dax-code">[\s\S]*?<\/pre>|<table class="expl-table">[\s\S]*?<\/table>|<figure class="learn-pic">[\s\S]*?<\/figure>/g, (m) => {
+  text = text.replace(/<pre class="dax-code">[\s\S]*?<\/pre>|<(ul|ol) class="expl-steps">[\s\S]*?<\/\1>|<table class="expl-table">[\s\S]*?<\/table>|<figure class="learn-pic">[\s\S]*?<\/figure>/g, (m) => {
     preTags.push(m);
     return `\x00PRE${preTags.length - 1}\x00`;
   });
@@ -1791,10 +1799,13 @@ function formatExplanationInner(raw) {
     if (h === "DAX:") text = text.replace(/(^|\n|[.?!]\s+)DAX:/g, (_, lead) => lead + insert);
     else if (h === "Tip:") text = text.replace(/(?<!Layman[’']s )Tip:/g, () => insert);
     else if (h === "Behavior:") text = text.replace(/(^|\n)Behavior:/g, (_, lead) => lead + insert);
+    else if (h === "Role:") text = text.replace(/(^|\n|[.?!]\s+)Role:/g, (_, lead) => lead + insert);
     // "Points to Remember:" and "Function: DATESYTD" stay together.
-    else if (h === "Remember:") text = text.replace(/(^|\n|[.?!]\s+)Remember:/g, (_, lead) => lead + insert);
+    else if (h === "Remember:") text = text.replace(/(^|\n|[.?!]\s+)Remember:(?=\s*(?:[A-Z\n]|$))/g, (_, lead) => lead + insert);
     else if (h === "Remember,") text = text.replace(/Remember,(?=[ \t]*(?:\n|$))/g, () => insert);
     else if (h === "Function:") text = text.replace(/(?<![A-H]\. )Function:(?=[ \t]*(?:\n|$))/g, () => insert);
+    // "Keep in Mind about Switch:" is one title.
+    else if (h === "Keep in Mind") text = text.replace(new RegExp(`(?<!${LIST_MARKER})Keep in Mind(?![ \\t]+about\\b)`, "g"), () => insert);
     else {
       const word = h.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       text = text.replace(new RegExp(`(?<!${LIST_MARKER})${word}`, "g"), () => insert);
@@ -1808,6 +1819,10 @@ function formatExplanationInner(raw) {
   EXPL_HEADER_PATTERNS.forEach((re) => {
     text = text.replace(re, (m, ...rest) => {
       const at = rest[rest.length - 2];
+      if (/Here['\u2019]s $/i.test(text.slice(Math.max(0, at - 8), at))) return m;
+      // Part of a sentence, not a heading: "Recognizing why the other options ..." and "Exam Tips to solve ..."
+      if (/^why\b/.test(m) && /[A-Za-z,] $/.test(text.slice(Math.max(0, at - 2), at))) return m;
+      if (/Exam Tips?$/.test(m) && /^ (?:to|for|about|on) [a-z]/i.test(text.slice(at + m.length, at + m.length + 9))) return m;
       return new RegExp(`${LIST_MARKER}$`).test(text.slice(0, at)) ? m : `\n\n\x02${m.trim()}\x02\n\n`;
     });
   });
@@ -1963,6 +1978,11 @@ function formatExplanationInner(raw) {
 
   html = html.replace(/\x00PRE(\d+)\x00/g, (_, i) => preTags[Number(i)]);
   html = html.replace(/\x00IMG(\d+)\x00/g, (_, i) => imgTags[Number(i)]);
+
+  // A heading that was written in bold leaves half a <strong> on each side of it; put it back together.
+  html = html.replace(/<p><strong><\/p><h4 class="expl-heading">([^<]*)<\/h4><p>([^<]*)<\/strong><\/p>/g,
+    (_, head, rest) => `<h4 class="expl-heading">${rest ? `${head} ${rest}` : head}</h4>`);
+  html = html.replace(/<strong><\/li><\/ul><h4 class="expl-heading">([^<]*)<\/h4><p><\/strong><\/p>/g, '</li></ul><h4 class="expl-heading">$1</h4>');
 
   // Consecutive reference links separated by only a space (common in
   // "References"/"Recommended Video" sections with several links in a row)
@@ -2628,7 +2648,12 @@ function isAnswerCorrect(q, given) {
     return given.length === q.correct.length && given.every((v, i) => v === q.correct[i]);
   }
   if (q.type === "fillblank") {
-    return given[0].trim().toLowerCase() === q.correct[0].trim().toLowerCase();
+    const want = q.correct[0].trim().toLowerCase();
+    if (want.includes(",")) {
+      const parts = (s) => s.toLowerCase().split(/\s*(?:,|;|\band\b)\s*/).map((x) => x.trim()).filter(Boolean).sort().join("|");
+      return parts(given[0]) === parts(want);
+    }
+    return given[0].trim().toLowerCase() === want;
   }
   const a = [...given].sort();
   const b = [...q.correct].sort();
@@ -3061,9 +3086,17 @@ function renderQuestion() {
       clue.textContent = `Clue: ${q.clue}`;
       body.appendChild(clue);
     }
+    if (q.correct[0].includes(",")) {
+      const two = document.createElement("div");
+      two.className = "question-meta";
+      two.style.marginBottom = "8px";
+      two.textContent = "Type both answers, separated by a comma.";
+      body.appendChild(two);
+    }
     const input = document.createElement("input");
     input.type = "text";
-    input.placeholder = "Type your answer";
+    input.setAttribute("aria-label", "Your answer");
+    input.placeholder = q.correct[0].includes(",") ? "Type both answers, separated by a comma" : "Type your answer";
     input.value = selected[0] || "";
     input.disabled = locked;
     if (locked) {
