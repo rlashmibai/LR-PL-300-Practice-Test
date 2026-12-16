@@ -2,7 +2,7 @@
 
 ## About This Project
 
-LR PL-300 Practice Test is a static website (HTML, CSS, JavaScript) with no backend server and no database. It doesn't collect passwords, doesn't store personal data on any server, and doesn't process payments. Optional sign-in (name and email, to save score history) is stored only in the visitor's own browser via `localStorage`, never transmitted anywhere.
+LR PL-300 Practice Test is a static website (HTML, CSS, JavaScript) with no backend server and no database. It doesn't collect passwords, doesn't store personal data on any server, and doesn't process payments. There is no sign-in; score history is stored only in the visitor's own browser via `localStorage`, never transmitted anywhere.
 
 Because of this, many typical web app vulnerability categories (SQL injection, auth bypass, server-side data leaks) don't apply here. That said, we still take reports of anything that could put visitors at risk seriously, including:
 

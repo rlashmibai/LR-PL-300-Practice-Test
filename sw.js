@@ -1,7 +1,9 @@
 // Minimal service worker: caches the app shell so the site is installable
 // and works offline for a repeat visitor. Bump CACHE_NAME when app files change
 // to force clients to pick up the new version.
-const CACHE_NAME = "pl300-shell-v107";
+const CACHE_NAME = "pl300-shell-v108";
+// Question pictures seen once. Kept across releases so they are not downloaded again each time.
+const PICTURE_CACHE = "pl300-pictures";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -11,8 +13,11 @@ const APP_SHELL = [
   "./manifest.json",
   "./get-certified-banner.webp",
   "./PL300-Data-Analyst-badge.webp",
+  "./images/profile.webp",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
+  "./icons/icon-maskable-512.png",
+  "./icons/apple-touch-icon.png",
 ];
 
 self.addEventListener("install", (event) => {
@@ -51,6 +56,23 @@ self.addEventListener("fetch", (event) => {
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          return res;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+  // A picture seen once is kept, so it also shows offline. All pictures are not
+  // downloaded up front: they are too large for a visitor's mobile data.
+  if (url.pathname.includes("/images/")) {
+    event.respondWith(
+      fetch(event.request)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(PICTURE_CACHE).then((cache) => cache.put(event.request, copy));
+          }
           return res;
         })
         .catch(() => caches.match(event.request))

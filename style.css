@@ -59,11 +59,41 @@ input, textarea {
   font-size: 1.25rem; font-weight: 800; opacity: 0.95; text-align: center;
   flex: 1; padding: 0 16px; letter-spacing: -0.01em;
 }
-@media (max-width: 1100px), (max-height: 500px) {
+/* The long middle title only fits on a wide, reasonably tall screen. */
+@media (max-width: 1279px), (max-height: 500px) {
   .app-header-title { display: none; }
 }
 
-.app-header-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+/* Header buttons: one row on a laptop; a menu behind the ☰ button on phones and
+   upright tablets (1000px and narrower), where they no longer fit. */
+.header-menu { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.header-menu-btn { display: none; }
+.app-header .header-start-btn { background: #8f5b06; }
+.app-header .header-start-btn:hover { background: #7a4d05; }
+.install-app-btn[hidden] { display: none !important; }
+/* No Start or Install button in the header while a test is running or paused. */
+body.test-active #headerStartBtn, body.test-active #headerInstallBtn { display: none !important; }
+@media (max-width: 1000px) {
+  .header-menu-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; flex-shrink: 0; padding: 0;
+    background: rgba(255, 255, 255, 0.12); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 12px;
+    font-size: 1.4rem; line-height: 1; cursor: pointer; font-family: inherit;
+  }
+  .header-menu-btn:hover { background: rgba(255, 255, 255, 0.22); }
+  .header-menu {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 10px;
+    padding: 14px 16px 16px; background: var(--accent-dark);
+    box-shadow: 0 12px 18px rgba(0, 0, 0, 0.25);
+  }
+  .header-menu.open { display: flex; }
+  /* Same width, centred text, finger-sized. */
+  .header-menu .header-nav-btn {
+    width: 100%; min-height: 48px; padding: 12px 16px; font-size: 1rem; text-align: center;
+  }
+}
 
 .header-nav-btn {
   background: rgba(255, 255, 255, 0.12);
@@ -79,10 +109,6 @@ input, textarea {
 }
 .header-nav-btn:hover { background: rgba(255, 255, 255, 0.22); }
 
-.app-header .user-chip {
-  font-size: 0.85rem;
-  opacity: 0.9;
-}
 @media (max-width: 640px) {
   .header-nav-btn { padding: 7px 12px; font-size: 0.88rem; }
 }
@@ -116,10 +142,31 @@ h3 { margin: 18px 0 8px; font-size: 1rem; }
 .card ul, .card ol { margin: 8px 0; padding-left: 22px; line-height: 1.55; }
 .card li { margin-bottom: 4px; }
 
+/* Body text is left aligned: justified text leaves wide gaps on phones. */
+.card p,
+.split-body p,
+.testimonial-text {
+  text-align: left;
+  hyphens: none;
+}
+
 .hero-card { background: linear-gradient(135deg, var(--accent-light), #ffffff); border-color: var(--accent); }
-.hero-card > h1, .hero-card > .hero-sub { text-align: center; }
+.hero-card > h1, .hero-card > h2, .hero-card > .hero-sub { text-align: center; }
 .hero-card > h1 { margin-top: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.01em; }
+.nowrap { white-space: nowrap; }
 .hero-badges { justify-content: center; }
+
+/* Photo beside the text on About Me and Contact Me; above it on a phone. */
+.profile-row { display: flex; gap: 28px; align-items: center; }
+.profile-photo {
+  width: 200px; height: 200px; flex-shrink: 0; object-fit: cover;
+  border-radius: 50%; border: 3px solid var(--accent);
+}
+.profile-row > div > :first-child { margin-top: 0; }
+@media (max-width: 640px) {
+  .profile-row { flex-direction: column; gap: 12px; }
+  .profile-photo { width: 160px; height: 160px; }
+}
 .hero-grid { display: grid; grid-template-columns: minmax(240px, 360px) 1fr; gap: 28px; align-items: center; margin-bottom: 28px; }
 .hero-grid-second { margin-bottom: 20px; }
 .hero-image { width: 100%; height: auto; object-fit: contain; border-radius: 10px; border: 1px solid var(--border); display: block; background: #fff; }
@@ -129,9 +176,12 @@ h3 { margin: 18px 0 8px; font-size: 1rem; }
 .hero-text-list { margin: 0; padding-left: 22px; }
 .hero-text-list li { margin-bottom: 4px; }
 .hero-closing { padding-top: 4px; }
-.hero-closing .btn-row { flex-wrap: nowrap; gap: 16px; }
+.hero-closing .btn-row { flex-wrap: nowrap; gap: 16px; justify-content: center; }
+.hero-closing .btn-row .btn, .home-bottom-cta .btn { min-width: 200px; }
+/* Phones: the Start and Install buttons stack, same width, centred. */
 @media (max-width: 560px) {
-  .hero-closing .btn-row { flex-wrap: wrap; }
+  .hero-closing .btn-row, .home-bottom-cta { flex-direction: column; align-items: stretch; flex-wrap: wrap; }
+  .hero-closing .btn-row .btn, .home-bottom-cta .btn { width: 100%; min-width: 0; }
 }
 @media (max-width: 760px) {
   .hero-grid { grid-template-columns: 1fr; }
@@ -201,14 +251,10 @@ h3 { margin: 18px 0 8px; font-size: 1rem; }
   .screenshot-grid { grid-template-columns: 1fr; }
 }
 
-/* With sign-in / without sign-in comparison */
-.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.compare-col { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
-.compare-col-title { font-weight: 800; margin-bottom: 10px; color: var(--accent-dark); }
+/* Ticked list ("No Sign-In Needed") */
 .compare-list { list-style: none; padding-left: 0; margin: 0; }
 .compare-list li { padding-left: 24px; position: relative; margin-bottom: 8px; font-size: 0.9rem; line-height: 1.4; }
 .compare-list li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
-@media (max-width: 640px) { .compare-grid { grid-template-columns: 1fr; } }
 
 .copyright-note { text-align: center; font-size: 0.8rem; color: var(--text-muted); margin: 8px 0 0; }
 
@@ -273,6 +319,14 @@ body { display: flex; flex-direction: column; }
   text-align: center;
 }
 .hero-badge:nth-child(even) { background: #8f5b06; }
+/* Phones: the four badges stack, same width, text centred, nothing cut off. */
+@media (max-width: 560px) {
+  .hero-badges { flex-direction: column; align-items: stretch; gap: 8px; margin-bottom: 22px; }
+  .hero-badge {
+    justify-content: center; width: 100%; box-sizing: border-box; min-height: 56px;
+    border-radius: 18px; padding: 9px 14px; font-size: 0.9rem; line-height: 1.3;
+  }
+}
 .feature-list {
   list-style: none; padding-left: 0; margin: 8px 0 0;
   display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px;
@@ -410,6 +464,34 @@ input[type="text"], input[type="email"], textarea {
    it doesn't crowd the copyright note directly below it. */
 .home-bottom-cta { justify-content: center; margin-top: 24px; margin-bottom: 24px; }
 
+/* iPhone / iPad "Add to Home Screen" steps and the "installed" note */
+.install-steps { margin: 0 0 18px; padding-left: 22px; line-height: 1.6; }
+.install-toast {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 1100;
+  max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 12px; text-align: center;
+  background: var(--accent-dark); color: #fff; font-weight: 600; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+.install-toast[hidden] { display: none; }
+
+/* "Install Shortcut App?" bar: bottom of the screen, never over a running test. */
+.install-bar {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 950;
+  width: max-content; max-width: calc(100% - 20px); box-sizing: border-box;
+  display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+  background: var(--accent-dark); color: #fff; border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.install-bar[hidden], body.test-active .install-bar { display: none; }
+.install-bar-text { font-weight: 700; margin-right: 4px; }
+.install-bar .btn { padding: 8px 18px; min-height: 40px; }
+/* Room so the bar never covers the end of the page or the back-to-top button. */
+body.install-bar-open:not(.test-active) { padding-bottom: 80px; }
+body.install-bar-open:not(.test-active) .back-to-top { bottom: 84px; }
+@media (max-width: 560px) {
+  .install-bar { left: 10px; right: 10px; bottom: 10px; transform: none; width: auto; max-width: none; gap: 8px; padding: 10px; }
+  .install-bar-text { flex: 1; font-size: 0.95rem; line-height: 1.3; }
+  .install-bar .btn { padding: 8px 14px; }
+}
+
 .section-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 .section-item {
   display: flex; justify-content: space-between; align-items: center;
@@ -420,6 +502,8 @@ input[type="text"], input[type="email"], textarea {
 table { width: 100%; border-collapse: collapse; margin-top: 10px; }
 th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
 th { color: var(--text-muted); font-weight: 600; }
+/* The past-attempts table stays inside its card. */
+.table-scroll { overflow-x: auto; }
 
 .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
 .badge.pass { background: #dff6dd; color: var(--green); }
@@ -832,7 +916,6 @@ th { color: var(--text-muted); font-weight: 600; }
   .app-header { padding: 10px 12px; gap: 8px; }
   .app-brand { font-size: 0.95rem; min-width: 0; line-height: 1.25; white-space: nowrap; }
   .brand-rest { display: none; }
-  .app-header-right { gap: 6px; }
   .header-nav-btn { padding: 7px 10px; }
 
   /* Finger-sized tap areas. */
@@ -903,7 +986,6 @@ li.typed-num { list-style: none; }
 /* Phones: finger-sized controls, 14px text, a smaller back-to-top button, no name box in
    the header, and past attempts stacked so nothing is wider than the screen. */
 @media (max-width: 640px) {
-  .app-header .user-chip { display: none; }
   .btn.small, .explanation-title, .explanation-body .expl-heading, .option-expl-text .expl-heading,
   .dax-code, .match-table th, .footer-link-btn, .app-footer, .stat-label, .stat-count-label,
   .section-item .count, .screenshot-item figcaption, .test-tile-sub { font-size: 0.875rem; }
@@ -964,7 +1046,7 @@ li.typed-num { list-style: none; }
 /* Room under the footer so the back-to-top button does not cover its links */
 .app-footer { padding-bottom: 60px; }
 /* Easier to tap: links inside home page text */
-.who-tagline ~ p a, .hero-card a, #view-home p a { padding: 6px 0; }
+.who-tagline ~ p a, .hero-card a:not(.btn), #view-home p a { padding: 6px 0; }
 /* Code boxes on tablets and small laptops */
 @media (min-width: 900px) and (max-width: 1100px) {
   .dax-code { padding-left: 8px; padding-right: 8px; font-size: 0.82rem; }

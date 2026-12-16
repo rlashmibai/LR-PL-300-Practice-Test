@@ -51,8 +51,7 @@ function logTestStart(mode, param) {
 }
 
 // Fires once per fresh page load when a guest lands on the home view — not on every
-// in-app navigation back to it (e.g. clicking the header logo, logging out). Signed-in
-// users skip straight to their dashboard on load and are never counted here.
+// in-app navigation back to it (e.g. clicking the header logo).
 function logHomePageVisit() {
   if (!TEST_START_LOG_URL || TEST_START_LOG_URL.startsWith("PASTE_")) return;
   try {
@@ -86,31 +85,142 @@ const MODULE_NAMES = {
   6: "Complete DAX Mastery",
 };
 
-// ---------- Data layer (localStorage today, Firestore later) ----------
+// ---------- Data layer: score history, kept only in this browser ----------
+const HISTORY_KEY = "pl300_history";
 const DB = {
-  getUser() {
-    const raw = localStorage.getItem("pl300_user");
-    return raw ? JSON.parse(raw) : null;
+  getHistory() {
+    try {
+      const list = JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]");
+      return Array.isArray(list) ? list : [];
+    } catch (err) {
+      return [];
+    }
   },
-  setUser(user) {
-    localStorage.setItem("pl300_user", JSON.stringify(user));
+  saveAttempt(attempt) {
+    try {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify([attempt, ...this.getHistory()]));
+    } catch (err) {
+      // Storage full or blocked -- the score still shows, it just isn't kept.
+    }
   },
-  clearUser() {
-    localStorage.removeItem("pl300_user");
+  clearHistory() {
+    try {
+      localStorage.removeItem(HISTORY_KEY);
+    } catch (err) {}
   },
-  historyKey(email) {
-    return `pl300_history_${email.toLowerCase()}`;
-  },
-  getHistory(email) {
-    const raw = localStorage.getItem(this.historyKey(email));
-    return raw ? JSON.parse(raw) : [];
-  },
-  saveAttempt(email, attempt) {
-    const history = this.getHistory(email);
-    history.unshift(attempt);
-    localStorage.setItem(this.historyKey(email), JSON.stringify(history));
+  // The site used to ask for a name and email and keep one history per email.
+  // Merge those into the single list, then delete the old entries (the stored
+  // name and email included). Old entries go only after the merged list is saved.
+  migrateSignInData() {
+    try {
+      const oldKeys = Object.keys(localStorage).filter((k) => k.startsWith("pl300_history_"));
+      if (oldKeys.length) {
+        const merged = this.getHistory();
+        oldKeys.forEach((k) => {
+          try {
+            const list = JSON.parse(localStorage.getItem(k));
+            if (Array.isArray(list)) merged.push(...list);
+          } catch (err) {}
+        });
+        merged.sort((a, b) => b.date - a.date);
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(merged));
+        oldKeys.forEach((k) => localStorage.removeItem(k));
+      }
+      localStorage.removeItem("pl300_user");
+    } catch (err) {}
   },
 };
+
+// ---------- Header ☰ menu (phones and upright tablets) ----------
+function closeHeaderMenu() {
+  const menu = document.getElementById("headerMenu");
+  const btn = document.getElementById("headerMenuBtn");
+  menu.classList.remove("open");
+  btn.setAttribute("aria-expanded", "false");
+  btn.textContent = "☰";
+}
+
+// ---------- Install App button (desktop shortcut / Home Screen icon) ----------
+let installPrompt = null; // set when the browser says this site can be installed
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const IS_IOS_OTHER_BROWSER = IS_IOS && /CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
+
+function isInstalledApp() {
+  return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+}
+
+// Chrome and Edge announce that the site can be installed. iPhone and iPad never do,
+// so they always get the button, which shows the Add to Home Screen steps. Nothing
+// is shown in other browsers or inside the installed app.
+function updateInstallButtons() {
+  const show = !isInstalledApp() && (!!installPrompt || IS_IOS);
+  document.querySelectorAll(".install-app-btn").forEach((b) => { b.hidden = !show; });
+  // The small "Install Shortcut App?" bar, until the visitor answers it.
+  const bar = document.getElementById("installBar");
+  bar.hidden = !show || installBarAnswered;
+  document.body.classList.toggle("install-bar-open", !bar.hidden);
+}
+
+// Answered bars stay away until the tab is closed; nothing is kept after that.
+let installBarAnswered = false;
+try { installBarAnswered = sessionStorage.getItem("pl300_install_bar") === "answered"; } catch (e) { /* storage blocked */ }
+
+function answerInstallBar() {
+  installBarAnswered = true;
+  try { sessionStorage.setItem("pl300_install_bar", "answered"); } catch (e) { /* storage blocked */ }
+  updateInstallButtons();
+}
+
+function showInstallToast(message) {
+  const toast = document.getElementById("installToast");
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(showInstallToast.timer);
+  showInstallToast.timer = setTimeout(() => { toast.hidden = true; }, 6000);
+}
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault(); // keep the browser's own prompt back until the visitor clicks Install App
+  installPrompt = e;
+  updateInstallButtons();
+});
+window.addEventListener("appinstalled", () => {
+  installPrompt = null;
+  updateInstallButtons();
+  showInstallToast("Installed. Open LR PL300 from your desktop or Home Screen.");
+});
+
+async function onInstallClick() {
+  if (installPrompt) {
+    const promptEvent = installPrompt;
+    installPrompt = null; // a browser prompt can only be used once
+    promptEvent.prompt(); // must run straight from the click
+    await promptEvent.userChoice;
+    updateInstallButtons();
+  } else if (IS_IOS) {
+    // Apple lets no website install itself, so show the steps.
+    openInstallHelp();
+  }
+}
+
+function openInstallHelp() {
+  const overlay = document.getElementById("installHelpOverlay");
+  const close = () => {
+    overlay.classList.add("hidden");
+    overlay.onclick = null;
+    document.getElementById("installHelpCloseBtn").onclick = null;
+    document.removeEventListener("keydown", onKeydown);
+  };
+  const onKeydown = (e) => { if (e.key === "Escape") close(); };
+  document.getElementById("installStep1").innerHTML = IS_IOS_OTHER_BROWSER
+    ? "Tap the <strong>Share</strong> button (the square with an arrow) in the address bar at the top."
+    : "Tap the <strong>Share</strong> button (the square with an arrow).";
+  overlay.classList.remove("hidden");
+  overlay.onclick = (e) => { if (e.target === overlay) close(); };
+  document.getElementById("installHelpCloseBtn").onclick = close;
+  document.addEventListener("keydown", onKeydown);
+  document.getElementById("installHelpCloseBtn").focus();
+}
 
 // ---------- App state ----------
 let ALL_QUESTIONS = [];
@@ -134,6 +244,10 @@ function show(viewId, fromHistory) {
   document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
   document.getElementById(viewId).classList.add("active");
   document.querySelector(".container").classList.toggle("wide", viewId === "view-test");
+  // No Start or Install button in the header while a test is running or paused,
+  // so a stray click can't walk away from it (see body.test-active in style.css).
+  document.body.classList.toggle("test-active", viewId === "view-test" || viewId === "view-paused-test");
+  closeHeaderMenu();
   // Switching views doesn't reset scroll position on its own — without this,
   // starting a test (or any other view switch) from partway down a long page
   // (e.g. the Choose Test grid) leaves the new view rendering mid-page instead
@@ -154,6 +268,7 @@ function show(viewId, fromHistory) {
 }
 
 function closeOpenPopups() {
+  document.getElementById("installHelpOverlay").classList.add("hidden");
   if (!document.getElementById("modeModalOverlay").classList.contains("hidden")) {
     document.getElementById("modeModalCancelBtn").click();
   }
@@ -163,17 +278,14 @@ function closeOpenPopups() {
 
 // Shows a view the browser's Back/Forward landed on. Views that only make
 // sense right after doing something (a running test, results, the paused
-// screen, the dashboard when signed out) fall back to the normal start page.
+// screen) fall back to the home page.
 function showViewFromHistory(viewId) {
-  const user = DB.getUser();
   let v = viewId && document.getElementById(viewId) ? viewId : null;
   if (v === "view-test") v = null;
   else if (v === "view-results" && !resultsReady) v = null;
   else if (v === "view-paused-test" && !loadPausedSession()) v = null;
-  else if (v === "view-dashboard" && !user) v = null;
-  if (!v) v = user ? "view-dashboard" : "view-home";
-  if (v === "view-dashboard") renderDashboard();
-  if (v === "view-choose-test") renderTestGrid("chooseTestGrid");
+  if (!v) v = "view-home";
+  if (v === "view-choose-test") renderPracticePage();
   if (v === "view-paused-test") {
     const saved = loadPausedSession();
     document.getElementById("pausedTestName").textContent = saved.testName || saved.mode;
@@ -260,12 +372,6 @@ document.addEventListener("keydown", (e) => {
     last.focus();
   }
 });
-
-function setUserChip() {
-  const user = DB.getUser();
-  const chip = document.getElementById("userChip");
-  chip.textContent = user ? `${user.name} · ${user.email}` : "";
-}
 
 function stripHtml(html) {
   return html.replace(/<[^>]+>/g, "");
@@ -2223,17 +2329,13 @@ async function boot() {
     questionsLoadFailed = true;
   }
 
-  const user = DB.getUser();
-  if (user) setUserChip();
+  DB.migrateSignInData();
   const pausedSession = loadPausedSession();
   if (pausedSession) {
     // A test was left paused (or an accidental refresh caught it mid-test) --
     // that decision (resume or discard) takes priority over the normal
-    // home/dashboard landing page.
+    // home page.
     showPausedTestScreen(pausedSession);
-  } else if (user) {
-    renderDashboard();
-    show("view-dashboard");
   } else {
     show("view-home");
     logHomePageVisit();
@@ -2246,8 +2348,7 @@ async function boot() {
     if (session && document.getElementById("view-test").classList.contains("active")) {
       goHomeFromTest();
     } else {
-      show(DB.getUser() ? "view-dashboard" : "view-home");
-      if (DB.getUser()) renderDashboard();
+      show("view-home");
     }
   };
   document.getElementById("appHomeLink").addEventListener("click", goHome);
@@ -2260,6 +2361,37 @@ async function boot() {
   // Header About / Contact links, available from anywhere in the app
   document.getElementById("headerAboutBtn").addEventListener("click", () => openPage("view-about"));
   document.getElementById("headerContactBtn").addEventListener("click", () => openPage("view-contact"));
+
+  // ☰ menu button, and closing the menu by choosing an item, clicking elsewhere or Escape
+  const menuBtn = document.getElementById("headerMenuBtn");
+  menuBtn.addEventListener("click", () => {
+    const menu = document.getElementById("headerMenu");
+    const open = !menu.classList.contains("open");
+    menu.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.textContent = open ? "✕" : "☰";
+  });
+  document.getElementById("headerMenu").addEventListener("click", (e) => {
+    if (e.target.closest("button")) closeHeaderMenu();
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".app-header")) closeHeaderMenu();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && document.getElementById("headerMenu").classList.contains("open")) {
+      closeHeaderMenu();
+      menuBtn.focus();
+    }
+  });
+
+  // Install App buttons (header menu, top and bottom of the home page) and the bar
+  document.querySelectorAll(".install-app-btn").forEach((b) => b.addEventListener("click", onInstallClick));
+  document.getElementById("installBarYesBtn").addEventListener("click", () => {
+    onInstallClick(); // first, so the browser's install box opens straight from this click
+    answerInstallBar();
+  });
+  document.getElementById("installBarNoBtn").addEventListener("click", answerInstallBar);
+  updateInstallButtons();
   document.getElementById("aboutGoHomeBtn").addEventListener("click", goHome);
   document.getElementById("contactGoHomeBtn").addEventListener("click", goHome);
   document.getElementById("contactForm").addEventListener("submit", onContactSubmit);
@@ -2274,27 +2406,18 @@ async function boot() {
   document.getElementById("privacyGoHomeBtn").addEventListener("click", goHome);
   document.getElementById("cookiesGoHomeBtn").addEventListener("click", goHome);
 
-  document.getElementById("welcomeForm").addEventListener("submit", onWelcomeSubmit);
-  document.getElementById("logoutBtn").addEventListener("click", () => {
-    DB.clearUser();
-    setUserChip();
-    show("view-home");
-  });
-
-  // Home page -> Choose Test page (no sign-in required to start any test)
-  const goToChooseTest = () => {
-    renderTestGrid("chooseTestGrid");
-    show("view-choose-test");
-  };
+  // Home page -> practice page
+  const goToChooseTest = () => showPracticePage();
   document.getElementById("homeReadyBtn").addEventListener("click", goToChooseTest);
-  document.getElementById("homeGoToLoginBtn").addEventListener("click", () => show("view-welcome"));
-  // Same two buttons repeated at the bottom of the home page (after the
-  // screenshots, above the copyright note) so a visitor who scrolls all the
-  // way down doesn't have to scroll back up to start.
+  // Same button repeated at the bottom of the home page, and in the header.
   document.getElementById("homeReadyBtnBottom").addEventListener("click", goToChooseTest);
-  document.getElementById("homeGoToLoginBtnBottom").addEventListener("click", () => show("view-welcome"));
+  document.getElementById("headerStartBtn").addEventListener("click", () => openPage("view-choose-test"));
   document.getElementById("chooseTestGoHomeBtn").addEventListener("click", () => show("view-home"));
-  document.getElementById("chooseTestLoginBtn").addEventListener("click", () => show("view-welcome"));
+  document.getElementById("clearHistoryBtn").addEventListener("click", async () => {
+    if (!(await showConfirm("Delete all your past attempts from this browser? This cannot be undone."))) return;
+    DB.clearHistory();
+    renderPracticePage();
+  });
 
   document.getElementById("submitTestBtn").addEventListener("click", onSubmitTest);
   document.getElementById("prevQBtn").addEventListener("click", () => gotoQuestion(session.index - 1));
@@ -2346,12 +2469,7 @@ async function boot() {
   document.getElementById("testPauseBtn").addEventListener("click", () => pauseTest());
   document.getElementById("testCancelBtn").addEventListener("click", () => cancelTest());
   document.getElementById("backToDashBtn").addEventListener("click", () => {
-    if (DB.getUser()) {
-      renderDashboard();
-      show("view-dashboard");
-    } else {
-      show("view-home");
-    }
+    showPracticePage();
     // The results page can be scrolled well down (full question review);
     // switching views doesn't reset scroll position on its own, so without
     // this the destination view renders starting mid-page instead of at top.
@@ -2386,6 +2504,7 @@ async function openPage(viewId) {
     clearInterval(session.timerHandle);
     clearPausedSession();
   }
+  if (viewId === "view-choose-test") renderPracticePage();
   show(viewId);
 }
 
@@ -2393,35 +2512,14 @@ async function goHomeFromTest() {
   if (!(await showConfirm("Leave this test? Your progress on this attempt will be lost."))) return;
   clearInterval(session && session.timerHandle);
   clearPausedSession();
-  show(DB.getUser() ? "view-dashboard" : "view-home");
-  if (DB.getUser()) renderDashboard();
+  show("view-home");
 }
 
 async function cancelTest() {
   if (!(await showConfirm("Cancel this test? Your progress on this attempt will be lost."))) return;
   clearInterval(session && session.timerHandle);
   clearPausedSession();
-  if (DB.getUser()) {
-    renderDashboard();
-    show("view-dashboard");
-  } else {
-    show("view-home");
-  }
-}
-
-// ---------- Welcome / guest login ----------
-function onWelcomeSubmit(e) {
-  e.preventDefault();
-  const name = document.getElementById("nameInput").value.trim();
-  const email = document.getElementById("emailInput").value.trim();
-  if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
-    alert("Please enter your name and a valid email address.");
-    return;
-  }
-  DB.setUser({ name, email });
-  setUserChip();
-  renderDashboard();
-  show("view-dashboard");
+  showPracticePage();
 }
 
 // ---------- Contact form (delivered via FormSubmit.co — free, no backend needed) ----------
@@ -2583,11 +2681,13 @@ function openModeModal(n) {
   choices[0].focus();
 }
 
-function renderDashboard() {
-  const user = DB.getUser();
-  document.getElementById("dashGreeting").textContent = `Welcome back, ${user.name}!`;
+function showPracticePage() {
+  renderPracticePage();
+  show("view-choose-test");
+}
 
-  renderTestGrid("dashTestGrid");
+function renderPracticePage() {
+  renderTestGrid("chooseTestGrid");
 
   // Section buttons — topic practice always uses immediate (practice-test) feedback
   const sections = getSections();
@@ -2609,7 +2709,8 @@ function renderDashboard() {
   });
 
   // History table
-  const history = DB.getHistory(user.email);
+  const history = DB.getHistory();
+  document.getElementById("clearHistoryBtn").style.display = history.length ? "" : "none";
   const tbody = document.getElementById("historyBody");
   tbody.innerHTML = "";
   if (history.length === 0) {
@@ -2820,19 +2921,6 @@ function showPausedTestScreen(saved) {
   show("view-paused-test");
 }
 
-// The normal landing view for the current sign-in state -- used after
-// Start Over, and by boot() when there's no paused test waiting. Doesn't
-// call logHomePageVisit() itself; that's only for an actual fresh page load
-// (boot()'s own else-branch), not every in-app navigation back to home.
-function showLandingView() {
-  if (DB.getUser()) {
-    renderDashboard();
-    show("view-dashboard");
-  } else {
-    show("view-home");
-  }
-}
-
 // Stops the timer, saves a final snapshot, and leaves the test without
 // discarding anything -- unlike Cancel/"leave this test" (which explicitly
 // warn progress will be lost), Pause is non-destructive so it needs no
@@ -2853,7 +2941,7 @@ function resumePausedTest() {
     // can't safely reconstruct the exact same test, so bail out cleanly
     // instead of resuming with holes in the question list.
     clearPausedSession();
-    showLandingView();
+    showPracticePage();
     alert("Sorry, this paused test can no longer be resumed. Please start a new test.");
     return;
   }
@@ -2896,7 +2984,7 @@ function startOverPausedTest() {
       return startTest("section", saved.testName, saved.feedbackMode);
     }
   }
-  showLandingView();
+  showPracticePage();
 }
 
 function updateTimerDisplay() {
@@ -3252,10 +3340,7 @@ function finishTest() {
     })),
   };
 
-  const user = DB.getUser();
-  if (user) {
-    DB.saveAttempt(user.email, attempt);
-  } // else: guest session (started from the home page with no sign-in) — score still shows, just isn't saved
+  DB.saveAttempt(attempt);
 
   renderResults(reviewItems, attempt);
   resultsReady = true;
@@ -3270,10 +3355,6 @@ function renderResults(reviewItems, attempt) {
   const badge = document.getElementById("passBadge");
   badge.textContent = pct >= PASS_PERCENT ? "Pass" : "Below passing (70%)";
   badge.className = "badge " + (pct >= PASS_PERCENT ? "pass" : "fail");
-
-  document.getElementById("backToDashBtn").textContent = DB.getUser()
-    ? "Back to dashboard"
-    : "Back to Home";
 
   // Section breakdown
   const bySection = {};

@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LR PL300 Practice Test</title>
-  <meta name="description" content="Free PL-300 (Microsoft Power BI Data Analyst) practice test created by Lashmi Bai Ravindrapandian, with instant explanations and score history." />
+  <title>Free PL-300 Power BI Data Analyst Practice Test &amp; Mock Test</title>
+  <meta name="description" content="Free PL-300 practice test and mock test for Microsoft Power BI Data Analyst: 600 questions with explanations, 12 practice tests, timed mode, no sign-up." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://rlashmibai.github.io/LR-PL-300-Practice-Test/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://rlashmibai.github.io/LR-PL-300-Practice-Test/" />
-  <meta property="og:title" content="LR PL300 Practice Test" />
-  <meta property="og:description" content="Free PL-300 (Microsoft Power BI Data Analyst) practice test created by Lashmi Bai Ravindrapandian, with instant explanations and score history." />
+  <meta property="og:title" content="Free PL-300 Power BI Data Analyst Practice Test &amp; Mock Test" />
+  <meta property="og:description" content="Free PL-300 practice test and mock test for Microsoft Power BI Data Analyst: 600 questions with explanations, 12 practice tests, timed mode, no sign-up." />
   <meta property="og:image" content="https://rlashmibai.github.io/LR-PL-300-Practice-Test/get-certified-banner.webp" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="LR PL300 Practice Test" />
-  <meta name="twitter:description" content="Free PL-300 (Microsoft Power BI Data Analyst) practice test created by Lashmi Bai Ravindrapandian, with instant explanations and score history." />
+  <meta name="twitter:title" content="Free PL-300 Power BI Data Analyst Practice Test &amp; Mock Test" />
+  <meta name="twitter:description" content="Free PL-300 practice test and mock test for Microsoft Power BI Data Analyst: 600 questions with explanations, 12 practice tests, timed mode, no sign-up." />
   <meta name="twitter:image" content="https://rlashmibai.github.io/LR-PL-300-Practice-Test/get-certified-banner.webp" />
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0F5FA3" />
   <link rel="icon" href="icons/icon-192.png" />
-  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="LR PL300" />
@@ -31,13 +31,22 @@
 <body>
   <header class="app-header">
     <div class="app-brand" id="appHomeLink" role="button" tabindex="0">🏠 LR PL300<span class="brand-rest"> Practice Test</span></div>
-    <div class="app-header-title">Microsoft Power BI PL-300 Data Analyst Practice Test</div>
-    <div class="app-header-right">
+    <div class="app-header-title">Microsoft Power BI PL-300 Data Analyst</div>
+    <button class="header-menu-btn" id="headerMenuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="headerMenu">☰</button>
+    <nav class="header-menu" id="headerMenu" aria-label="Main menu">
+      <button class="header-nav-btn header-start-btn" id="headerStartBtn" type="button">Start Free Practice Test</button>
+      <button class="header-nav-btn install-app-btn" id="headerInstallBtn" type="button" hidden>Install App</button>
       <button class="header-nav-btn" id="headerAboutBtn" type="button">About Me</button>
       <button class="header-nav-btn" id="headerContactBtn" type="button">Contact Me</button>
-      <div class="user-chip" id="userChip"></div>
-    </div>
+    </nav>
   </header>
+  <div id="installToast" class="install-toast" role="status" hidden></div>
+  <!-- Small offer at the bottom of the screen; shown only when the site can be installed. -->
+  <div id="installBar" class="install-bar" role="region" aria-label="Install app" hidden>
+    <span class="install-bar-text">Install Shortcut App?</span>
+    <button type="button" id="installBarYesBtn" class="btn brand-b">Yes</button>
+    <button type="button" id="installBarNoBtn" class="btn secondary">No</button>
+  </div>
 
   <button id="backToTopBtn" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">▲</button>
 
@@ -47,8 +56,8 @@
     <section id="view-home" class="view active">
 
       <div class="card hero-card">
-        <h1>Welcome to LR PL300 Practice Test</h1>
-        <p class="hero-sub">PL-300 Microsoft Power BI Data Analyst Practice Test</p>
+        <h1>Free PL-300 Power BI Data Analyst Practice Test</h1>
+        <p class="hero-sub">Welcome to LR PL300 Practice Test: <span class="nowrap">PL-300</span> practice questions and timed mock tests</p>
         <div class="hero-badges">
           <span class="hero-badge">🆓 100% Free</span>
           <span class="hero-badge">📚 600 Practice Questions</span>
@@ -77,6 +86,8 @@
               <li>Detailed explanations for every question</li>
               <li>Practice by each of the 6 PL-300 course modules</li>
               <li>Module-wise score breakdown</li>
+              <li>Score history saved in your browser, no sign-in</li>
+              <li>Mobile and desktop support</li>
             </ul>
           </div>
         </div>
@@ -85,28 +96,8 @@
           <p>Start practicing and see where you stand before taking the official Microsoft PL-300 exam.</p>
           <p>This practice test is aligned to the official Microsoft <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300" target="_blank" rel="noopener">PL-300 study guide</a>, updated as per the latest study guide as on April 20, 2026.</p>
           <div class="btn-row">
-            <button id="homeReadyBtn" class="btn brand-a">Ready to start? (Instant Free Access) →</button>
-            <button id="homeGoToLoginBtn" class="btn brand-b">Sign in to save your progress instead →</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="split-card pair-a">
-        <div class="split-head"><span class="split-icon">🏆</span> Why Learners Trust This Practice Test</div>
-        <div class="split-body">
-          <div class="stats-row">
-            <div class="stat-item stat-count-item">
-              <div class="stat-count">85+</div>
-              <div class="stat-count-label">learners said the practice questions closely matched the style of the actual exam</div>
-            </div>
-            <div class="stat-item stat-count-item">
-              <div class="stat-count">100+</div>
-              <div class="stat-count-label">learners passed on their first attempt</div>
-            </div>
-            <div class="stat-item stat-count-item">
-              <div class="stat-count">90+</div>
-              <div class="stat-count-label">learners found the explanations very helpful</div>
-            </div>
+            <button id="homeReadyBtn" class="btn brand-a">Start Free Practice Test</button>
+            <button type="button" class="btn brand-b install-app-btn" hidden>Install App</button>
           </div>
         </div>
       </div>
@@ -153,7 +144,7 @@
             <div class="feature-card-item">
               <div class="fci-icon">🆓</div>
               <div class="fci-title">100% Free, No Account Needed</div>
-              <div class="fci-desc">Start practicing instantly, no sign-up wall, ever. If you do sign in to save your history, your email is never stored on a server, it just stays in your own browser.</div>
+              <div class="fci-desc">Start practicing instantly, no sign-up wall, ever. No name or email is asked for, and your score history stays in your own browser.</div>
             </div>
             <div class="feature-card-item">
               <div class="fci-icon">📱</div>
@@ -180,7 +171,30 @@
       </div>
 
       <div class="split-card pair-a">
-        <div class="split-head"><span class="split-icon">🛡️</span> How Responsible AI is Built into LR PL300 Practice Test</div>
+        <div class="split-head"><span class="split-icon">🎯</span> Who Is This Practice Test For?</div>
+        <div class="split-body">
+          <p class="who-tagline">Ready to Validate Your PL-300 Preparation?<br />Have you completed the PL-300 Microsoft Learning Path and want to self-assess?<br />Are you aiming to pass the PL-300 exam on your first try?<br />Want to check your readiness and topic coverage for PL-300?<br />Looking for simplified explanations of complex Power BI concepts?</p>
+          <p><strong>Aspiring Power BI Data Analysts:</strong> Individuals who are new to Power BI and want to gain a foundational understanding of data preparation, modeling, visualization, and analysis via practice test.</p>
+          <p>Those who have completed the Microsoft <a href="https://learn.microsoft.com/en-us/training/courses/pl-300t00" target="_blank" rel="noopener">Learning Path</a> and wish to self-assess before the official exam can utilize this practice test.</p>
+        </div>
+      </div>
+
+      <div class="split-card pair-b">
+        <div class="split-head"><span class="split-icon">⚖️</span> No Sign-In Needed</div>
+        <div class="split-body">
+          <ul class="compare-list">
+            <li>Take any Timed or Practice test right away</li>
+            <li>Practice by each of the 6 PL-300 course modules</li>
+            <li>See your score and full answer review after every test</li>
+            <li>Your past attempts are saved in this browser, and you can clear them any time</li>
+            <li>No name, email or account needed</li>
+            <li>History stays on this device; it does not move to another phone or laptop</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="split-card pair-a">
+        <div class="split-head"><span class="split-icon">🛡️</span> What You Can Expect from LR PL300 Practice Test</div>
         <div class="split-body">
           <div class="rai-grid">
             <div class="feature-card-item">
@@ -189,11 +203,11 @@
             </div>
             <div class="feature-card-item">
               <div class="fci-title">Transparency</div>
-              <div class="fci-desc">The site is built with Claude Code, and the footer says so. The Disclaimer explains what AI did and did not do.</div>
+              <div class="fci-desc">This is an independent practice test, not affiliated with Microsoft. The Disclaimer explains how to use it.</div>
             </div>
             <div class="feature-card-item">
               <div class="fci-title">Accountability</div>
-              <div class="fci-desc">The questions come from my own study notes. AI suggests fixes, and I review every change and decide what goes live.</div>
+              <div class="fci-desc">Spotted a mistake? Report it with Report Question or the Contact page.</div>
             </div>
             <div class="feature-card-item">
               <div class="fci-title">Privacy</div>
@@ -205,81 +219,25 @@
             </div>
             <div class="feature-card-item">
               <div class="fci-title">Reliability and Safety</div>
-              <div class="fci-desc">Answers and explanations were fact-checked against Microsoft Learn.</div>
+              <div class="fci-desc">Answers and explanations were checked against Microsoft Learn.</div>
             </div>
             <div class="feature-card-item">
               <div class="fci-title">Bias</div>
-              <div class="fci-desc">Questions and explanations were tested for bias. There is no personalised ranking or favoured users, and scoring is identical for everyone.</div>
+              <div class="fci-desc">There is no personalised ranking or favoured users, and scoring is identical for everyone.</div>
             </div>
             <div class="feature-card-item">
               <div class="fci-title">Compliance</div>
-              <div class="fci-desc">Explanations point to official Microsoft Learn pages, and retiring features, like the Q&amp;A visual in December 2026, are flagged.</div>
+              <div class="fci-desc">Explanations point to official Microsoft Learn pages, and outdated terms and retiring features are flagged.</div>
             </div>
             <div class="feature-card-item">
               <div class="fci-title">Data Protection</div>
-              <div class="fci-desc">If you sign in, your name, email and scores stay in your own browser only. Clear your browser data any time and they are gone.</div>
+              <div class="fci-desc">Your scores stay in your own browser only. Clear your history any time and they are gone.</div>
             </div>
           </div>
         </div>
       </div>
 
       <div class="split-card pair-b">
-        <div class="split-head"><span class="split-icon">🖥️</span> See It In Action - What You See Is What You Get</div>
-        <div class="split-body">
-          <div class="screenshot-grid">
-            <figure class="screenshot-item">
-              <img src="images/wysiwyg-overview.png" alt="The full test-taking view with question sidebar, live progress, and answer overview" loading="lazy" />
-              <figcaption>The full test-taking view: question sidebar, live progress, and an at-a-glance overview grid</figcaption>
-            </figure>
-            <figure class="screenshot-item">
-              <img src="images/test-list.png" alt="One list of 12 Practice Tests, 50 questions each" loading="lazy" />
-              <figcaption>12 full-length Practice Tests, 50 questions each, in one list</figcaption>
-            </figure>
-            <figure class="screenshot-item">
-              <img src="images/mode-popup.png" alt="Pop-up to choose Practice Mode or Timed Mode for a test" loading="lazy" />
-              <figcaption>Pick Practice mode for an instant explanation after each question, or Timed mode, about 100 minutes each, just like the real exam</figcaption>
-            </figure>
-            <figure class="screenshot-item">
-              <img src="images/wysiwyg-answers.png" alt="Every answer option shown with its own explanation, correct and incorrect" loading="lazy" />
-              <figcaption>Every option gets its own explanation, not just the correct answer</figcaption>
-            </figure>
-            <figure class="screenshot-item">
-              <img src="images/wysiwyg-qa.png" alt="An explanation written in a question-and-answer Keep in Mind format" loading="lazy" />
-              <figcaption>Some explanations are laid out in a Q&amp;A "Keep in Mind" format for extra clarity</figcaption>
-            </figure>
-            <figure class="screenshot-item">
-              <img src="images/wysiwyg-references.png" alt="References and recommended YouTube videos inside an explanation" loading="lazy" />
-              <figcaption>References and recommended YouTube videos included right inside the explanation, not just an answer key</figcaption>
-            </figure>
-            <figure class="screenshot-item">
-              <img src="images/wysiwyg-scores.png" alt="Score breakdown by PL-300 exam module after a test" loading="lazy" />
-              <figcaption>See your score broken down by exam module after every test</figcaption>
-            </figure>
-            <figure class="screenshot-item">
-              <img src="images/wysiwyg-dax.png" alt="A DAX CALCULATE practice question with the correct answer explained line by line" loading="lazy" />
-              <figcaption>Real DAX practice problems, with the correct answer broken down line by line</figcaption>
-            </figure>
-            <figure class="screenshot-item">
-              <img src="images/wysiwyg-exam-tips.png" alt="An Exam Tips call-out with a comparison table of Power BI concepts" loading="lazy" />
-              <figcaption>Exam Tips call-outs and comparison tables built right into the explanations</figcaption>
-            </figure>
-            <figure class="screenshot-item">
-              <img src="images/wysiwyg-product-screenshot.png" alt="A real Power BI service screenshot embedded inside an explanation" loading="lazy" />
-              <figcaption>Real product screenshots embedded in the explanation for hands-on Power BI service topics</figcaption>
-            </figure>
-            <figure class="screenshot-item">
-              <img src="images/wysiwyg-practice-by-topic.png" alt="List of PL-300 course modules, each with a Practice this topic button" loading="lazy" />
-              <figcaption>Practice by each of the 6 PL-300 course modules whenever you want to drill one area</figcaption>
-            </figure>
-            <figure class="screenshot-item">
-              <img src="images/wysiwyg-custom-explanation.png" alt="A custom comparison table of data modeling tasks versus data transformation tasks" loading="lazy" />
-              <figcaption>Custom comparison tables built right into explanations to make tricky distinctions click</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
-
-      <div class="split-card pair-a">
         <div class="split-head"><span class="split-icon">💡</span> Why This Practice Test Exists</div>
         <div class="split-body">
           <p>This practice test comes straight from my own PL-300 journey -the mistakes I made, the concepts that confused me, and everything I wish someone had explained clearly before I sat the exam. Passing PL-300 takes real command of Power BI fundamentals: data prep, modeling, visualization, analysis, and deployment. This test is built to get you there.</p>
@@ -309,42 +267,7 @@
         </div>
       </div>
 
-      <div class="split-card pair-b">
-        <div class="split-head"><span class="split-icon">🎯</span> Who Is This Practice Test For?</div>
-        <div class="split-body">
-          <p class="who-tagline">Ready to Validate Your PL-300 Preparation?<br />Have you completed the PL-300 Microsoft Learning Path and want to self-assess?<br />Are you aiming to pass the PL-300 exam on your first try?<br />Want to check your readiness and topic coverage for PL-300?<br />Looking for simplified explanations of complex Power BI concepts?</p>
-          <p><strong>Aspiring Power BI Data Analysts:</strong> Individuals who are new to Power BI and want to gain a foundational understanding of data preparation, modeling, visualization, and analysis via practice test.</p>
-          <p>Those who have completed the Microsoft <a href="https://learn.microsoft.com/en-us/training/courses/pl-300t00" target="_blank" rel="noopener">Learning Path</a> and wish to self-assess before the official exam can utilize this practice test.</p>
-        </div>
-      </div>
-
       <div class="split-card pair-a">
-        <div class="split-head"><span class="split-icon">⚖️</span> With Sign-In vs Without Sign-In</div>
-        <div class="split-body">
-          <div class="compare-grid">
-            <div class="compare-col">
-              <div class="compare-col-title">Without Sign-In</div>
-              <ul class="compare-list">
-                <li>Take any Timed or Practice test right away</li>
-                <li>See your score and full answer review after every test</li>
-                <li>No name, email, or account needed</li>
-                <li>Nothing is saved once you close the tab</li>
-              </ul>
-            </div>
-            <div class="compare-col">
-              <div class="compare-col-title">With Sign-In</div>
-              <ul class="compare-list">
-                <li>Everything available without sign-in, plus:</li>
-                <li>Score history saved across visits</li>
-                <li>Options to practice by major exam topics</li>
-                <li>Just a name + email, no password, stored only in your own browser</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="split-card pair-b">
         <div class="split-head"><span class="split-icon">📚</span> Complete Topic Coverage</div>
         <div class="split-body">
           <p>This practice test is organized into the 6 modules of the PL-300 Microsoft Learning path:</p>
@@ -359,7 +282,7 @@
         </div>
       </div>
 
-      <div class="split-card pair-a">
+      <div class="split-card pair-b">
         <div class="split-head"><span class="split-icon">🧩</span> A Mix of Question Formats</div>
         <div class="split-body">
           <p>To mirror how the real PL-300 exam is structured, this practice test uses a variety of question formats:</p>
@@ -372,7 +295,7 @@
         </div>
       </div>
 
-      <div class="split-card pair-b">
+      <div class="split-card pair-a">
         <div class="split-head"><span class="split-icon">🎁</span> Bonus Resources Included</div>
         <div class="split-body">
           <ul>
@@ -383,7 +306,83 @@
         </div>
       </div>
 
+      <div class="split-card pair-b">
+        <div class="split-head"><span class="split-icon">🖥️</span> See It In Action - What You See Is What You Get</div>
+        <div class="split-body">
+          <div class="screenshot-grid">
+            <figure class="screenshot-item">
+              <img src="images/wysiwyg-overview.png" alt="The full test-taking view with question sidebar, live progress, and answer overview" loading="lazy" />
+              <figcaption>Question view with progress</figcaption>
+            </figure>
+            <figure class="screenshot-item">
+              <img src="images/test-list.png" alt="One list of 12 Practice Tests, 50 questions each" loading="lazy" />
+              <figcaption>12 tests, 50 questions each</figcaption>
+            </figure>
+            <figure class="screenshot-item">
+              <img src="images/mode-popup.png" alt="Pop-up to choose Practice Mode or Timed Mode for a test" loading="lazy" />
+              <figcaption>Practice or Timed mode</figcaption>
+            </figure>
+            <figure class="screenshot-item">
+              <img src="images/wysiwyg-answers.png" alt="Every answer option shown with its own explanation, correct and incorrect" loading="lazy" />
+              <figcaption>Every option explained</figcaption>
+            </figure>
+            <figure class="screenshot-item">
+              <img src="images/wysiwyg-qa.png" alt="An explanation written in a question-and-answer Keep in Mind format" loading="lazy" />
+              <figcaption>Q&amp;A style explanations</figcaption>
+            </figure>
+            <figure class="screenshot-item">
+              <img src="images/wysiwyg-references.png" alt="References and recommended YouTube videos inside an explanation" loading="lazy" />
+              <figcaption>References and videos</figcaption>
+            </figure>
+            <figure class="screenshot-item">
+              <img src="images/wysiwyg-scores.png" alt="Score breakdown by PL-300 exam module after a test" loading="lazy" />
+              <figcaption>Score by exam module</figcaption>
+            </figure>
+            <figure class="screenshot-item">
+              <img src="images/wysiwyg-dax.png" alt="A DAX CALCULATE practice question with the correct answer explained line by line" loading="lazy" />
+              <figcaption>DAX practice questions</figcaption>
+            </figure>
+            <figure class="screenshot-item">
+              <img src="images/wysiwyg-exam-tips.png" alt="An Exam Tips call-out with a comparison table of Power BI concepts" loading="lazy" />
+              <figcaption>Exam tips and tables</figcaption>
+            </figure>
+            <figure class="screenshot-item">
+              <img src="images/wysiwyg-product-screenshot.png" alt="A real Power BI service screenshot embedded inside an explanation" loading="lazy" />
+              <figcaption>Product screenshots</figcaption>
+            </figure>
+            <figure class="screenshot-item">
+              <img src="images/wysiwyg-practice-by-topic.png" alt="List of PL-300 course modules, each with a Practice this topic button" loading="lazy" />
+              <figcaption>Practice by topic</figcaption>
+            </figure>
+            <figure class="screenshot-item">
+              <img src="images/wysiwyg-custom-explanation.png" alt="A custom comparison table of data modeling tasks versus data transformation tasks" loading="lazy" />
+              <figcaption>Comparison tables</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+
       <div class="split-card pair-a">
+        <div class="split-head"><span class="split-icon">🏆</span> Why Learners Trust This Practice Test</div>
+        <div class="split-body">
+          <div class="stats-row">
+            <div class="stat-item stat-count-item">
+              <div class="stat-count">85+</div>
+              <div class="stat-count-label">learners said the practice questions closely matched the style of the actual exam</div>
+            </div>
+            <div class="stat-item stat-count-item">
+              <div class="stat-count">100+</div>
+              <div class="stat-count-label">learners passed on their first attempt</div>
+            </div>
+            <div class="stat-item stat-count-item">
+              <div class="stat-count">90+</div>
+              <div class="stat-count-label">learners found the explanations very helpful</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-card pair-b">
         <div class="split-head"><span class="split-icon">💬</span> How People Have Benefitted from PL-300 Exam</div>
         <div class="split-body">
         <div class="testimonial-grid">
@@ -418,7 +417,7 @@
         </div>
       </div>
 
-      <div class="split-card pair-b">
+      <div class="split-card pair-a">
         <div class="split-head"><span class="split-icon">🔄</span> What Changed: April 20, 2026 Study Guide Update</div>
         <div class="split-body">
           <p>This practice test is aligned to the PL-300 study guide as updated on April 20, 2026:</p>
@@ -439,12 +438,26 @@
         </div>
       </div>
 
-      <div class="btn-row home-bottom-cta">
-        <button id="homeReadyBtnBottom" class="btn brand-a">Ready to start? (Instant Free Access) →</button>
-        <button id="homeGoToLoginBtnBottom" class="btn brand-b">Sign in to save your progress instead →</button>
+      <div class="split-card pair-b">
+        <div class="split-head"><span class="split-icon">❓</span> PL-300 Practice Test: Common Questions</div>
+        <div class="split-body">
+          <h3>Is this PL-300 practice test free?</h3>
+          <p>Yes. All 600 PL-300 practice questions, their explanations and the 12 practice tests are free, with no sign-up and no subscription.</p>
+          <h3>Is there a PL-300 mock test with a timer?</h3>
+          <p>Yes. Pick any practice test and choose Timed Mode to take it as a PL-300 mock test. Practice Mode shows the answer and explanation after each question.</p>
+          <h3>Which PL-300 topics do the questions cover?</h3>
+          <p>Getting started with Microsoft data analytics, preparing data, modeling data, designing reports, managing and securing Power BI, and DAX, following the study guide of April 20, 2026.</p>
+          <h3>Are these real PL-300 exam questions or dumps?</h3>
+          <p>No. They are original questions for study and practice, not official Microsoft exam questions.</p>
+        </div>
       </div>
 
-      <p class="copyright-note">&copy; 2026 Lashmi Bai Ravindrapandian. All rights reserved. &middot; Last Updated: 1st Aug 2026</p>
+      <div class="btn-row home-bottom-cta">
+        <button id="homeReadyBtnBottom" class="btn brand-a">Start Free Practice Test</button>
+        <button type="button" class="btn brand-b install-app-btn" hidden>Install App</button>
+      </div>
+
+      <p class="copyright-note">&copy; 2026 Lashmi Bai Ravindrapandian. All rights reserved. &middot; Last Updated: Aug 2026</p>
 
     </section>
 
@@ -453,7 +466,7 @@
       <div class="card hero-card">
         <h2>PL-300 Microsoft Power BI Data Analyst Practice Test</h2>
         <p class="hero-sub">Prepare smarter, not harder.</p>
-        <p>Pick any test below to jump straight in, no sign-in required. All 12 tests are 50 questions each, every one blending all six PL-300 topic areas (including DAX) for realistic, well-rounded practice.</p>
+        <p>Pick any test below to jump straight in, or practice one topic. All 12 tests are 50 questions each, every one blending all six PL-300 topic areas (including DAX) for realistic, well-rounded practice.</p>
       </div>
 
       <div class="card tint-blue">
@@ -462,30 +475,31 @@
         <div class="test-grid" id="chooseTestGrid"></div>
       </div>
 
+      <div class="card">
+        <h2>Practice by topic</h2>
+        <div id="sectionList" class="section-list"></div>
+      </div>
+
+      <div class="card">
+        <h2>Your past attempts</h2>
+        <p id="historyEmpty" style="color:var(--text-muted)">No attempts yet. Take a test to see your history here.</p>
+        <div class="table-scroll">
+        <table id="historyTable" style="display:none">
+          <thead><tr><th>Date</th><th>Test</th><th>Score</th><th>Result</th><th>Time</th></tr></thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="clearHistoryBtn" class="btn ghost" style="display:none">Clear my history</button>
+        </div>
+      </div>
+
       <div class="btn-row">
         <button id="chooseTestGoHomeBtn" class="btn ghost">← Back to home</button>
-        <button id="chooseTestLoginBtn" class="btn ghost">Sign in to save your progress →</button>
       </div>
     </section>
 
-    <!-- Welcome / guest login -->
-    <section id="view-welcome" class="view">
-      <div class="card">
-        <h2>Start practicing for PL-300</h2>
-        <p>No account or password needed, just enter your name and email so we can save your scores and let you pick up where you left off.</p>
-        <form id="welcomeForm">
-          <label for="nameInput">Name</label>
-          <input type="text" id="nameInput" placeholder="Your name" required />
-          <label for="emailInput">Email</label>
-          <input type="email" id="emailInput" placeholder="you@example.com" required />
-          <div class="btn-row">
-            <button type="submit" class="btn">Continue</button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- Paused test -- shown instead of the home/dashboard page whenever a
+    <!-- Paused test -- shown instead of the home page whenever a
          paused test exists, until the visitor picks Resume or Start Over. -->
     <section id="view-paused-test" class="view">
       <div class="card paused-test-card" style="text-align:center;">
@@ -497,36 +511,6 @@
           <button type="button" class="btn brand-a paused-resume-btn">▶ Resume Test</button>
           <button type="button" class="btn ghost paused-start-over-btn">Start Over</button>
         </div>
-      </div>
-    </section>
-
-    <!-- Dashboard -->
-    <section id="view-dashboard" class="view">
-      <div class="card">
-        <h2 id="dashGreeting">Welcome!</h2>
-        <div class="btn-row">
-          <button id="logoutBtn" class="btn ghost">Sign out</button>
-        </div>
-      </div>
-
-      <div class="card tint-blue">
-        <h2>📝 Practice Tests</h2>
-        <p>Pick a test, then choose Practice Mode or Timed Mode.</p>
-        <div class="test-grid" id="dashTestGrid"></div>
-      </div>
-
-      <div class="card">
-        <h2>Practice by topic</h2>
-        <div id="sectionList" class="section-list"></div>
-      </div>
-
-      <div class="card">
-        <h2>Your past attempts</h2>
-        <p id="historyEmpty" style="color:var(--text-muted)">No attempts yet. Take a test to see your history here.</p>
-        <table id="historyTable" style="display:none">
-          <thead><tr><th>Date</th><th>Test</th><th>Score</th><th>Result</th><th>Time</th></tr></thead>
-          <tbody id="historyBody"></tbody>
-        </table>
       </div>
     </section>
 
@@ -613,7 +597,7 @@
       </div>
 
       <div class="btn-row">
-        <button id="backToDashBtn" class="btn">Back to dashboard</button>
+        <button id="backToDashBtn" class="btn">Back to practice tests</button>
       </div>
     </section>
 
@@ -623,11 +607,14 @@
         <h2>About Me - Lashmi Bai Ravindrapandian</h2>
       </div>
 
-      <div class="card">
-        <p>I'm <strong>Lashmi Bai Ravindrapandian</strong>, a Strategic PMO and Digital Transformation Leader with 14+ years of experience helping organizations deliver large transformation programs.</p>
-        <p>Over the years, I have partnered closely with business and technology leaders to drive delivery excellence, strengthen governance, lead product management initiatives, and simplify operations.</p>
-        <p>Passionate about developing future-ready organizations where People, Process, Technology and AI work together to accelerate innovation and transformation.</p>
-        <p>Whether it is identifying customer pain points, building products from concept to launch, scaling teams, driving enterprise change, or using AI and automation, I focus on creating solutions that deliver meaningful business impact.</p>
+      <div class="card profile-row">
+        <img class="profile-photo" src="images/profile.webp" alt="Lashmi Bai Ravindrapandian" width="200" height="200" />
+        <div>
+          <p>I'm <strong>Lashmi Bai Ravindrapandian</strong>, a Strategic PMO and Digital Transformation Leader with 14+ years of experience helping organizations deliver large transformation programs.</p>
+          <p>Over the years, I have partnered closely with business and technology leaders to drive delivery excellence, strengthen governance, lead product management initiatives, and simplify operations.</p>
+          <p>Passionate about developing future-ready organizations where People, Process, Technology and AI work together to accelerate innovation and transformation.</p>
+          <p>Whether it is identifying customer pain points, building products from concept to launch, scaling teams, driving enterprise change, or using AI and automation, I focus on creating solutions that deliver meaningful business impact.</p>
+        </div>
       </div>
 
       <div class="split-card pair-a">
@@ -635,7 +622,7 @@
         <div class="split-body">
           <p>As I worked toward the <strong>PL-300 Microsoft Power BI Data Analyst certification</strong>, I wanted to understand Power BI's data preparation, modeling, visualization, and analysis capabilities more deeply. While studying, I realized that learning the material was only one part of the preparation. The real challenge was applying that knowledge to questions and recognizing where there were still gaps.</p>
           <p>When I was preparing, good free practice resources were hard to find. That is why I created this practice test: to bridge that gap for others on the same journey.</p>
-          <p>I curated all 600 questions using my own study notes, then used <strong>GitHub and Claude Code</strong> to build and develop the application.</p>
+          <p>I curated all 600 questions using my own study notes.</p>
           <p>I hope it helps you prepare with confidence and makes your PL-300 journey a little easier.</p>
         </div>
       </div>
@@ -645,7 +632,7 @@
         <div class="split-body">
           <p>I believe good learning resources should be accessible to anyone who is willing to put in the effort to learn.</p>
           <p>There are many excellent courses and resources available, but I wanted to create something that could sit alongside them as a simple, practical practice tool without another subscription or paywall.</p>
-          <p>So this practice test is completely free, with no ads and no hidden costs. Sign-in is optional and only exists for those who want to save their scores and practice history across visits.</p>
+          <p>So this practice test is completely free, with no ads and no hidden costs. There is no sign-in, and your scores and practice history are saved in your own browser.</p>
           <p>I built this as a learning resource, and I hope it becomes a useful part of your preparation. Use it to practice, find your gaps, and walk into your PL-300 exam feeling prepared and confident.</p>
           <p>Good luck with your certification journey.</p>
         </div>
@@ -661,11 +648,16 @@
       <div class="card hero-card">
         <div class="eyebrow">Get In Touch</div>
         <h2>Contact &amp; Feedback</h2>
-        <p>Spotted a wrong answer, a broken link, or just want to say hello? Passed your PL-300 exam and want to share your experience? I'd love to hear from you.</p>
-        <p>Send a message below and it goes straight to my inbox.</p>
-        <p>Your feedback helps me improve the practice test and can help other learners preparing for the Microsoft Power BI Data Analyst (PL-300) exam.</p>
-        <div class="btn-row">
-          <a href="https://www.linkedin.com/in/lashmibairavindrapandian" target="_blank" rel="noopener" class="btn linkedin-btn">🔗 Connect on LinkedIn</a>
+        <div class="profile-row">
+          <img class="profile-photo" src="images/profile.webp" alt="Lashmi Bai Ravindrapandian" width="200" height="200" />
+          <div>
+            <p>Spotted a wrong answer, a broken link, or just want to say hello? Passed your PL-300 exam and want to share your experience? I'd love to hear from you.</p>
+            <p>Send a message below and it goes straight to my inbox.</p>
+            <p>Your feedback helps me improve the practice test and can help other learners preparing for the Microsoft Power BI Data Analyst (PL-300) exam.</p>
+            <div class="btn-row">
+              <a href="https://www.linkedin.com/in/lashmibairavindrapandian" target="_blank" rel="noopener" class="btn linkedin-btn">🔗 Connect on LinkedIn</a>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -698,8 +690,9 @@
       <div class="card">
         <p>LR PL300 Practice Test is an independent PL-300 certification preparation resource created by Lashmi Bai Ravindrapandian. It is not affiliated with, endorsed by, sponsored by, or otherwise connected to Microsoft Corporation.</p>
         <p>Microsoft, Power BI, Power BI Desktop, Power BI Service, Power Query, DAX, PL-300, and other referenced names are trademarks of Microsoft Corporation, used for identification purposes only.</p>
-        <p>All 600 questions, options, and explanations are original and personally written by me, based on my study and PL-300 preparation. They are not AI-generated. Claude Code and GitHub were used only to build, manage, and publish the website, not to create the exam content.</p>
-        <p>I make every effort to keep this practice test updated with changes to the Microsoft PL-300 exam, Power BI, and related technologies. However, Microsoft may update its exam content and products at any time. Please verify the information against Microsoft's official resources before taking the exam.</p>
+        <p>The questions and explanations are for study and practice only. They are not official Microsoft exam questions, and a score here does not guarantee that you will pass the exam. They may contain mistakes; if you find one, please report it.</p>
+        <p>Claude Code was used to develop this website.</p>
+        <p>This practice test follows the PL-300 study guide of April 20, 2026. Last updated: Aug 2026. Microsoft may change its exam and products at any time, so please check Microsoft's official resources before taking the exam.</p>
       </div>
       <div class="btn-row">
         <button id="disclaimerGoHomeBtn" class="btn ghost">← Back to home</button>
@@ -714,12 +707,12 @@
       </div>
       <div class="card">
         <h3>What this site collects</h3>
-        <p>You can take every practice test on this site with no sign-in at all. If you choose to sign in to save your score history, all that's asked for is a name and email address, no password. That name/email and your score history are stored only in your own browser's local storage (localStorage). They are never transmitted to, or stored on, any server or database run by this site, because this site doesn't have one, it's a static page.</p>
-        <p>That also means your data lives only on the device and browser you signed in with. Clearing your browser data, or switching devices/browsers, will clear it too, and there's no way for me to recover it for you.</p>
+        <p>You can use every practice test on this site without signing in, and no name or email is asked for to practice. Your score history and any paused test are saved only in your own browser's local storage (localStorage). They are never sent to, or stored on, any server or database run by this site, because this site doesn't have one, it's a static page.</p>
+        <p>That also means your history lives only on that device and browser, and anyone using the same browser can see it. You can delete it with the Clear my history button. Clearing your browser data, or switching devices or browsers, will lose it too, and there's no way for me to recover it for you.</p>
         <h3>Contact form</h3>
         <p>If you use the Contact page, the name, email, and message you submit are sent via FormSubmit.co, a third-party form-delivery service, to reach the site owner's inbox. That information is used only to respond to you, never for marketing, and never sold or shared with anyone else.</p>
         <h3>No ads, no tracking</h3>
-        <p>This site runs no advertising and no third-party analytics or advertising-tracking scripts. The only external resources loaded are Google Fonts (for the site's typeface) and, each time you start a practice test, a single anonymous ping to a private Google Sheet the site owner uses to see roughly how many tests are being started. That ping contains only a timestamp, which test was opened, and your browser's timezone (for example "Asia/Kolkata", used to see roughly which regions visitors come from), no name, email, IP address, or other personal data, and it is never tied to you individually.</p>
+        <p>This site uses no advertisements, third-party analytics, or tracking scripts. Aside from loading Google Fonts for typography, it logs only an anonymous timestamp, the page or test accessed, and your browser's timezone to gauge overall traffic—never names, emails, IP addresses, or personal data.</p>
         <h3>Changes to this policy</h3>
         <p>If this policy ever changes, the update will be posted on this page.</p>
       </div>
@@ -736,7 +729,7 @@
       </div>
       <div class="card">
         <p>This site does not use cookies for tracking, advertising, or analytics.</p>
-        <p>To remember an optional sign-in (name and email) and your score history between visits, the site uses your browser's local storage (localStorage) rather than cookies. That data stays on your device and is never sent to a server.</p>
+        <p>To remember your score history and any paused test between visits, the site uses your browser's local storage (localStorage) rather than cookies. That data stays on your device and is never sent to a server.</p>
         <p>The site's font is loaded from Google Fonts. Loading a font from Google's CDN can involve a minimal technical request to Google's servers; Google's own privacy policy covers how that request is handled on their end.</p>
         <p>Because no tracking or advertising cookies are used, this site doesn't need a cookie-consent banner, but this page exists so you always know exactly what is and isn't happening with your data.</p>
       </div>
@@ -748,7 +741,7 @@
   </div>
 
   <footer class="app-footer">
-    <div class="app-footer-left">Created and designed with love by Lashmi Bai Ravindrapandian · Built with Claude Code</div>
+    <div class="app-footer-left">Created and designed with love by Lashmi Bai Ravindrapandian · Built using Claude Code</div>
     <div class="app-footer-right">
       <button id="footerDisclaimerBtn" class="footer-link-btn" type="button">Disclaimer</button>
       <button id="footerPrivacyBtn" class="footer-link-btn" type="button">Privacy Policy</button>
@@ -759,6 +752,22 @@
   <!-- Custom confirm dialog: replaces the native browser confirm() for
        leave/cancel/submit-test prompts, which felt jarring and inconsistent
        with the rest of the app (especially on mobile). -->
+  <!-- iPhone and iPad: Apple gives no one-tap install, so this shows the steps. -->
+  <div id="installHelpOverlay" class="modal-overlay hidden">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="installHelpTitle">
+      <h3 id="installHelpTitle">Add LR PL300 to your Home Screen</h3>
+      <ol class="install-steps">
+        <li id="installStep1">Tap the <strong>Share</strong> button (the square with an arrow).</li>
+        <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+        <li>Tap <strong>Add</strong>.</li>
+      </ol>
+      <p class="modal-message" id="installStepNote">Not in the list? Open this page in Safari and repeat the steps.</p>
+      <div class="btn-row modal-actions">
+        <button type="button" id="installHelpCloseBtn" class="btn">Got it</button>
+      </div>
+    </div>
+  </div>
+
   <div id="confirmModalOverlay" class="modal-overlay hidden">
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="confirmModalMessage">
       <p class="modal-message" id="confirmModalMessage"></p>
