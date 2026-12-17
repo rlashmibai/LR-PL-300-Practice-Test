@@ -1083,6 +1083,8 @@ figure.learn-pic figcaption { font-size: 0.8rem; color: var(--text-muted); }
 
 /* A long typed answer wraps in the results review */
 .verdict-answer { overflow-wrap: anywhere; }
+.verdict-choice { margin-top: 6px; padding-left: 10px; border-left: 3px solid rgba(0, 0, 0, 0.18); }
+.tap-hint[hidden] { display: none !important; }
 /* Tablets and short wide screens: the same 14px minimum for small labels as on phones */
 @media (max-width: 1099px), (max-height: 500px) {
   .btn.small, .header-nav-btn, .test-tile-sub, .nav-grid button, .nav-grid-legend, .test-sidebar-header,

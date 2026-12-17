@@ -2220,6 +2220,10 @@ function addTapHints(root) {
     hint.className = "tap-hint";
     hint.textContent = "🔍 Tap the picture to enlarge";
     img.after(hint);
+    // Only a picture that is shown smaller than its real size needs the hint.
+    const check = () => { hint.hidden = img.naturalWidth > 0 && img.clientWidth >= img.naturalWidth - 1; };
+    check();
+    img.addEventListener("load", check);
   });
 }
 // A table with very long names (DAX functions, say) may still be wider than the
@@ -3410,14 +3414,17 @@ function renderResults(reviewItems, attempt) {
     const q = r.question;
     const div = document.createElement("div");
     div.className = "review-item";
+    // Each picked choice gets its own block, laid out like the choices below it.
+    const picked = (ids) =>
+      q.options.filter((o) => ids.includes(o.id)).map((o) => `<div class="verdict-choice">${formatTrueFalseOptionText(o.text)}</div>`).join("");
     const givenText =
       q.type === "fillblank"
         ? r.given[0] || "(no answer)"
-        : q.options.filter((o) => r.given.includes(o.id)).map((o) => o.text).join(", ") || "(no answer)";
+        : picked(r.given) || "(no answer)";
     const correctText =
       q.type === "fillblank"
         ? q.correct[0]
-        : q.options.filter((o) => q.correct.includes(o.id)).map((o) => o.text).join(", ");
+        : picked(q.correct);
     const hasOptionExpl =
       (q.type === "single" || q.type === "multi" || q.type === "truefalse") &&
       Array.isArray(q.options) &&
