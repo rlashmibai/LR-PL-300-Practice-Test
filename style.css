@@ -1093,8 +1093,8 @@ figure.learn-pic figcaption { font-size: 0.8rem; color: var(--text-muted); }
 }
 /* A data table inside a question: normal weight, so it fits a phone */
 .question-text .expl-table td { font-weight: 400; }
-/* Phones: long code lines wrap, so nothing hides off the side */
-@media (max-width: 640px) { .dax-code { white-space: pre-wrap; word-break: break-all; } }
+/* Phones and tablets: long code lines wrap, so nothing hides off the side */
+@media (max-width: 1099px), (max-height: 500px) { .dax-code { white-space: pre-wrap; overflow-wrap: anywhere; } }
 /* Most phones: match columns follow their words, so long function names stay whole.
    Below 375px there is no room for that, so the two columns stay equal. */
 @media (min-width: 375px) and (max-width: 420px) {

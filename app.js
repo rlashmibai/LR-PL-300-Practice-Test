@@ -2252,7 +2252,28 @@ function describePictures(root) {
     if (!img.alt) img.alt = img.closest(".question-text") ? "Picture for this question" : "Picture in the explanation";
   });
 }
+// A long code line wraps after a bracket or comma, or before "[", so names stay whole where they fit.
+function markCodeBreaks(root) {
+  const boxes = root.matches(".dax-code") ? [root] : root.querySelectorAll(".dax-code");
+  boxes.forEach((box) => {
+    if (box.querySelector("wbr")) return;
+    const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    while (walker.nextNode()) texts.push(walker.currentNode);
+    texts.forEach((node) => {
+      const parts = node.data.split(/(?<=[(,])|(?=\[)/);
+      if (parts.length < 2) return;
+      const out = document.createDocumentFragment();
+      parts.forEach((part, i) => {
+        if (i) out.append(document.createElement("wbr"));
+        out.append(part);
+      });
+      node.replaceWith(out);
+    });
+  });
+}
 new MutationObserver((records) => {
+  records.forEach((r) => r.addedNodes.forEach((n) => { if (n.nodeType === 1) markCodeBreaks(n); }));
   if (records.some((r) => [...r.addedNodes].some((n) => n.nodeType === 1 && (n.matches(".match-table") || n.querySelector(".match-table"))))) {
     requestAnimationFrame(fitTables);
   }
