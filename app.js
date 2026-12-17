@@ -1311,7 +1311,10 @@ function formatCuedStatementList(text) {
   const m = text.match(/^([\s\S]*?(?:true or false|right or wrong)\s*[:.]?\s*(?:<br\s*\/?>){0,4})([\s\S]*)$/i);
   if (!m) return null;
   const intro = m[1];
+  // A statement may end on a number ("... Amount > 1000."), which splitIntoSentences
+  // leaves joined; two or more digits, so a typed "1." marker is never split.
   const statements = splitIntoSentences(m[2])
+    .flatMap((s) => s.split(/(?<=\d{2,}\.)\s+(?=[A-Z])/))
     .map((s) => s.trim())
     .filter(Boolean);
   if (statements.length < 2) return null;
@@ -2178,8 +2181,8 @@ function openImageZoom(img) {
   const big = document.createElement("img");
   big.src = img.src;
   big.alt = img.alt;
-  // Never wider than the picture itself; at least screen width, at most 800px.
-  const wanted = Math.min(img.naturalWidth || 800, 800);
+  // Never wider than the picture itself; at least screen width, at most 1600px (it pans).
+  const wanted = Math.min(img.naturalWidth || 800, 1600);
   big.style.width = `${Math.max(wanted, Math.min(window.innerWidth - 24, img.naturalWidth || wanted))}px`;
   const close = document.createElement("button");
   close.type = "button";
@@ -2491,8 +2494,12 @@ async function boot() {
 
   // Floating back-to-top button — shows once you've scrolled, works on every page
   const backToTopBtn = document.getElementById("backToTopBtn");
+  let lastY = window.scrollY;
   window.addEventListener("scroll", () => {
-    backToTopBtn.classList.toggle("visible", window.scrollY > 400);
+    // On a phone it stays out of the way while you scroll down.
+    const down = window.scrollY > lastY;
+    lastY = window.scrollY;
+    backToTopBtn.classList.toggle("visible", lastY > 400 && !(PHONE_WIDTH.matches && down));
   });
   backToTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 }
@@ -2664,6 +2671,9 @@ function openModeModal(n) {
   document.getElementById("modeModalTest").textContent = testSetLabel(n);
   overlay.classList.remove("hidden");
   const choices = [...overlay.querySelectorAll(".mode-choice")];
+  const opener = document.activeElement;
+  // Closing without starting a test puts the keyboard back on the test tile.
+  const dismiss = () => { cleanup(); if (opener && opener.focus) opener.focus(); };
   const cleanup = () => {
     overlay.classList.add("hidden");
     choices.forEach((b) => (b.onclick = null));
@@ -2671,12 +2681,12 @@ function openModeModal(n) {
     document.getElementById("modeModalCancelBtn").onclick = null;
     document.removeEventListener("keydown", onKeydown);
   };
-  const onKeydown = (e) => { if (e.key === "Escape") cleanup(); };
+  const onKeydown = (e) => { if (e.key === "Escape") dismiss(); };
   choices.forEach((b) => {
     b.onclick = () => { cleanup(); startTest("testset", n, b.dataset.mode); };
   });
-  overlay.onclick = (e) => { if (e.target === overlay) cleanup(); };
-  document.getElementById("modeModalCancelBtn").onclick = cleanup;
+  overlay.onclick = (e) => { if (e.target === overlay) dismiss(); };
+  document.getElementById("modeModalCancelBtn").onclick = dismiss;
   document.addEventListener("keydown", onKeydown);
   choices[0].focus();
 }
