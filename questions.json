@@ -16089,7 +16089,7 @@
       },
       {
         "id": "b",
-        "text": "Fasle",
+        "text": "False",
         "explanation": "The CONCATENATEX function is not designed to create hierarchical structures or levels in Power BI reports. To achieve the goal of displaying a hierarchy with two levels (product and category), the two levels must be columns of one table (for example, bring the Category column into the Product table with RELATED in a calculated column, then build the hierarchy from those two columns). PATH and PATHITEM are used for parent-child hierarchies."
       }
     ],
