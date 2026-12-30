@@ -89,6 +89,10 @@ Claude Code helped with the development and implementation, while I shaped the r
 
 For me, this project became both a PL-300 preparation tool and an opportunity to explore how AI-assisted development can help turn an idea into a practical learning application.
 
+## Connected Tools
+
+**Microsoft Learn MCP connector:** connected in my Claude app. MCP (Model Context Protocol) is a standard that lets an AI assistant work with another service, and this connector lets it search official Microsoft Learn documentation when I ask.
+
 ## About the Creator
 
 Lashmi Bai Ravindrapandian is a Strategic PMO and Digital Transformation Leader with 14+ years of experience helping organizations deliver large transformation programs.
