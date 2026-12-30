@@ -21,13 +21,12 @@ const TEST_START_LOG_URL = "https://script.google.com/macros/s/AKfycbw9mgiX8xqx6
 
 // Lets the site owner tell their own testing and Claude Code's dev-server testing apart
 // from real visitors in the log sheet — never sends an IP or any identifying data for
-// anyone. Real visitors get no "source" field at all (this returns undefined, and
-// JSON.stringify drops undefined-valued keys entirely).
+// anyone. Everyone else is logged with the fixed label "visitor".
 function beaconSource() {
   const isDevHost = location.hostname === "localhost" || location.hostname === "127.0.0.1";
   if (isDevHost) return "claude-dev";
   if (localStorage.getItem("lr_owner_mode") === "1") return "owner";
-  return undefined;
+  return "visitor";
 }
 
 // Rough region only (e.g. "Asia/Kolkata") from the browser's own timezone setting — no IP
