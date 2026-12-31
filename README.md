@@ -95,7 +95,7 @@ For me, this project became both a PL-300 preparation tool and an opportunity to
 
 ## About the Creator
 
-Lashmi Bai Ravindrapandian is a Strategic PMO and Digital Transformation Leader with 14+ years of experience helping organizations deliver large transformation programs.
+Lashmi Bai Ravindrapandian is a Strategic PMO & Product Manager with 14+ years of experience helping organizations deliver large transformation programs.
 
 Over the years, I have partnered closely with business and technology leaders to drive delivery excellence, strengthen governance, lead product management initiatives, and simplify operations.
 
